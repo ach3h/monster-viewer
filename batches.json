@@ -1,7 +1,7 @@
 {
  "project": "废土锈蚀机械怪物 · 角色预览",
  "project_en": "Wasteland Rust Monsters · Sprite-Stacking Viewer",
- "generated_at": "2026-12-17T12:29:39+08:00",
+ "generated_at": "2026-12-17T14:32:30+08:00",
  "total_batches": 14,
  "total_monsters": 139,
  "duplicate_ids": [],
@@ -29,7 +29,7 @@
    "voxels": 50634,
    "palette": "palette_D",
    "viewer": "./batches/batch_01/viewer.html",
-   "viewer_bytes": 140974,
+   "viewer_bytes": 141322,
    "contact_sheet": "./batches/batch_01/contact_sheet.webp",
    "contact_thumb": "./batches/batch_01/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -117,7 +117,7 @@
      "voxels": 6250
     }
    ],
-   "source_sha256": "58f7e35e7bd71729",
+   "source_sha256": "717368c49ca9ad70",
    "source_sheet_sha256": "df43387c696b217f"
   },
   {
@@ -147,7 +147,7 @@
    "voxels": 141707,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_02/viewer.html",
-   "viewer_bytes": 203137,
+   "viewer_bytes": 203485,
    "contact_sheet": "./batches/batch_02/contact_sheet.webp",
    "contact_thumb": "./batches/batch_02/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -260,7 +260,7 @@
      "attack": "蕨叶旋风：原地急旋，甩出铁灰蕨叶碎片"
     }
    ],
-   "source_sha256": "2d02c9455c6df094",
+   "source_sha256": "1d862038481d9b67",
    "source_sheet_sha256": "1387045224e0c511"
   },
   {
@@ -289,7 +289,7 @@
    "voxels": 69137,
    "palette": "palette_D",
    "viewer": "./batches/batch_03/viewer.html",
-   "viewer_bytes": 191877,
+   "viewer_bytes": 192225,
    "contact_sheet": "./batches/batch_03/contact_sheet.webp",
    "contact_thumb": "./batches/batch_03/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -383,7 +383,7 @@
      "voxels": 5091
     }
    ],
-   "source_sha256": "f6931bc43118649b",
+   "source_sha256": "dec4073b76492a99",
    "source_sheet_sha256": "b4e837649cefd353"
   },
   {
@@ -410,7 +410,7 @@
    "voxels": 99577,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_04/viewer.html",
-   "viewer_bytes": 177664,
+   "viewer_bytes": 178012,
    "contact_sheet": "./batches/batch_04/contact_sheet.webp",
    "contact_thumb": "./batches/batch_04/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -504,7 +504,7 @@
      "voxels": 14466
     }
    ],
-   "source_sha256": "f84d13daa13a2878",
+   "source_sha256": "aa934437fbc1f310",
    "source_sheet_sha256": "db1e4dcaddfdf219"
   },
   {
@@ -533,7 +533,7 @@
    "voxels": 118565,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_05/viewer.html",
-   "viewer_bytes": 220153,
+   "viewer_bytes": 220501,
    "contact_sheet": "./batches/batch_05/contact_sheet.webp",
    "contact_thumb": "./batches/batch_05/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -627,7 +627,7 @@
      "voxels": 10823
     }
    ],
-   "source_sha256": "dbd6ced6c5e1ca61",
+   "source_sha256": "4b80c94e96d7ff86",
    "source_sheet_sha256": "809c91067f05f741"
   },
   {
@@ -655,7 +655,7 @@
    "voxels": 104617,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_06/viewer.html",
-   "viewer_bytes": 208459,
+   "viewer_bytes": 208807,
    "contact_sheet": "./batches/batch_06/contact_sheet.webp",
    "contact_thumb": "./batches/batch_06/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -749,7 +749,7 @@
      "voxels": 16522
     }
    ],
-   "source_sha256": "41da52d0def33755",
+   "source_sha256": "f99166549d160e54",
    "source_sheet_sha256": "13fa6e8c7e1941de"
   },
   {
@@ -777,7 +777,7 @@
    "voxels": 111753,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_07/viewer.html",
-   "viewer_bytes": 184978,
+   "viewer_bytes": 185326,
    "contact_sheet": "./batches/batch_07/contact_sheet.webp",
    "contact_thumb": "./batches/batch_07/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -871,7 +871,7 @@
      "voxels": 25056
     }
    ],
-   "source_sha256": "6529c39ee1812cc8",
+   "source_sha256": "68bd63726780f017",
    "source_sheet_sha256": "432fd2669b0b6657"
   },
   {
@@ -900,7 +900,7 @@
    "voxels": 66704,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_08/viewer.html",
-   "viewer_bytes": 190378,
+   "viewer_bytes": 190726,
    "contact_sheet": "./batches/batch_08/contact_sheet.webp",
    "contact_thumb": "./batches/batch_08/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -994,7 +994,7 @@
      "voxels": 7045
     }
    ],
-   "source_sha256": "ad274302e42f9b0e",
+   "source_sha256": "0f1ec1ac69a9f5e8",
    "source_sheet_sha256": "5e9b30ed75549d63"
   },
   {
@@ -1023,7 +1023,7 @@
    "voxels": 142236,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_09/viewer.html",
-   "viewer_bytes": 203573,
+   "viewer_bytes": 203921,
    "contact_sheet": "./batches/batch_09/contact_sheet.webp",
    "contact_thumb": "./batches/batch_09/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -1117,7 +1117,7 @@
      "voxels": 6170
     }
    ],
-   "source_sha256": "e5404ebf594f200c",
+   "source_sha256": "5c30828dbb0ed93e",
    "source_sheet_sha256": "ae6470e48407fd7b"
   },
   {
@@ -1144,7 +1144,7 @@
    "voxels": 77448,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_10/viewer.html",
-   "viewer_bytes": 166772,
+   "viewer_bytes": 167120,
    "contact_sheet": "./batches/batch_10/contact_sheet.webp",
    "contact_thumb": "./batches/batch_10/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -1238,7 +1238,7 @@
      "voxels": 16238
     }
    ],
-   "source_sha256": "f45054aaed689c20",
+   "source_sha256": "7249a7021a0517ac",
    "source_sheet_sha256": "e20b25285e12daee"
   },
   {
@@ -1267,7 +1267,7 @@
    "voxels": 114084,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_11/viewer.html",
-   "viewer_bytes": 223369,
+   "viewer_bytes": 223717,
    "contact_sheet": "./batches/batch_11/contact_sheet.webp",
    "contact_thumb": "./batches/batch_11/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -1361,7 +1361,7 @@
      "voxels": 5734
     }
    ],
-   "source_sha256": "c7a78ae04e4cb5d2",
+   "source_sha256": "5122f4b385059a62",
    "source_sheet_sha256": "bc9bbd4e44d6514d"
   },
   {
@@ -1387,7 +1387,7 @@
    "voxels": 105353,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_12/viewer.html",
-   "viewer_bytes": 194076,
+   "viewer_bytes": 194424,
    "contact_sheet": "./batches/batch_12/contact_sheet.webp",
    "contact_thumb": "./batches/batch_12/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -1481,7 +1481,7 @@
      "voxels": 5829
     }
    ],
-   "source_sha256": "b34d22226b7f2029",
+   "source_sha256": "d73874835eb801a2",
    "source_sheet_sha256": "5cfb6ed0e205c539"
   },
   {
@@ -1509,7 +1509,7 @@
    "voxels": 91576,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_13/viewer.html",
-   "viewer_bytes": 193712,
+   "viewer_bytes": 194060,
    "contact_sheet": "./batches/batch_13/contact_sheet.webp",
    "contact_thumb": "./batches/batch_13/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -1603,7 +1603,7 @@
      "voxels": 12765
     }
    ],
-   "source_sha256": "b777a177814a7f8c",
+   "source_sha256": "6c1140ef729be84d",
    "source_sheet_sha256": "8da46a053ebb5098"
   },
   {
@@ -1630,7 +1630,7 @@
    "voxels": 151820,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_14/viewer.html",
-   "viewer_bytes": 242358,
+   "viewer_bytes": 242706,
    "contact_sheet": "./batches/batch_14/contact_sheet.webp",
    "contact_thumb": "./batches/batch_14/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -1716,7 +1716,7 @@
      "voxels": 8352
     }
    ],
-   "source_sha256": "a022e263b7295904",
+   "source_sha256": "74cf62b80c2bf780",
    "source_sheet_sha256": "7cd971aeac96811f"
   }
  ]

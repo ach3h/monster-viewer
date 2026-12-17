@@ -107,6 +107,17 @@ def run_viewport(browser, base, name, vp, data, out, prefix):
         v["frame_title"] = frame.title() if frame else None
         v["frame_canvases"] = frame.evaluate("document.querySelectorAll('canvas').length") if frame else 0
         v["frame_errs"] = frame.evaluate("window.__errs") if frame else ["no frame"]
+        # canvas 1:1 check: CSS box aspect == backing-store aspect, same integer scale on x/y, fully inside its container
+        v["canvas"] = frame.evaluate("""() => [...document.querySelectorAll('canvas')].filter(c => c.offsetParent !== null && c.width > 0 && c.height > 0).map(c => {
+          const b = c.getBoundingClientRect(), p = c.parentElement.getBoundingClientRect();
+          const sx = b.width / c.width, sy = b.height / c.height;
+          return {id: c.id, px: [c.width, c.height], css: [+b.width.toFixed(2), +b.height.toFixed(2)],
+                  aspect_px: +(c.width / c.height).toFixed(4), aspect_css: +(b.width / b.height).toFixed(4),
+                  sx: +sx.toFixed(4), sy: +sy.toFixed(4),
+                  inside: b.left >= p.left - 1 && b.right <= p.right + 1 && b.top >= p.top - 1 && b.bottom <= p.bottom + 1};
+        })""") if frame else []
+        v["canvas_ok"] = bool(v["canvas"]) and all(abs(c["sx"] - c["sy"]) < 0.01 and abs(c["aspect_px"] - c["aspect_css"]) / c["aspect_px"] < 0.01
+                                                    and abs(c["sx"] - round(c["sx"])) < 0.01 and round(c["sx"]) >= 1 and c["inside"] for c in v["canvas"])
         v["selected_tab"] = pg.evaluate("document.querySelector('.vtab[aria-selected=true]')?.dataset.tab")
         v["open_new"] = pg.get_attribute("#openNew", "href")
         v["layout"] = pg.evaluate("""() => {
@@ -120,7 +131,7 @@ def run_viewport(browser, base, name, vp, data, out, prefix):
         L = v["layout"]
         v["console_errors"] = cons[c0:]
         v["page_errors"] = perr[p0:]
-        v["ok"] = (v["status"] == 200 and v["frame_canvases"] > 0 and not v["frame_errs"] and not v["console_errors"]
+        v["ok"] = (v["status"] == 200 and v["frame_canvases"] > 0 and v["canvas_ok"] and not v["frame_errs"] and not v["console_errors"]
                    and not v["page_errors"] and v["selected_tab"] == b["id"] and v["open_new"] == b["viewer"]
                    and abs(L["frame_top"] - L["bar_h"]) <= 2 and abs(L["frame_bottom"] - L["vh"]) <= 1
                    and L["frame_w"] == L["vw"] and not L["outer_scroll"])
