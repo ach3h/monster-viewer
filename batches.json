@@ -1,9 +1,9 @@
 {
  "project": "废土锈蚀机械怪物 · 角色预览",
  "project_en": "Wasteland Rust Monsters · Sprite-Stacking Viewer",
- "generated_at": "2026-12-17T12:14:09+08:00",
- "total_batches": 11,
- "total_monsters": 110,
+ "generated_at": "2026-12-17T12:29:39+08:00",
+ "total_batches": 14,
+ "total_monsters": 139,
  "duplicate_ids": [],
  "batches": [
   {
@@ -117,7 +117,8 @@
      "voxels": 6250
     }
    ],
-   "source_sha256": "58f7e35e7bd71729"
+   "source_sha256": "58f7e35e7bd71729",
+   "source_sheet_sha256": "df43387c696b217f"
   },
   {
    "id": "02",
@@ -259,7 +260,8 @@
      "attack": "蕨叶旋风：原地急旋，甩出铁灰蕨叶碎片"
     }
    ],
-   "source_sha256": "2d02c9455c6df094"
+   "source_sha256": "2d02c9455c6df094",
+   "source_sheet_sha256": "1387045224e0c511"
   },
   {
    "id": "03",
@@ -381,7 +383,8 @@
      "voxels": 5091
     }
    ],
-   "source_sha256": "f6931bc43118649b"
+   "source_sha256": "f6931bc43118649b",
+   "source_sheet_sha256": "b4e837649cefd353"
   },
   {
    "id": "04",
@@ -501,7 +504,8 @@
      "voxels": 14466
     }
    ],
-   "source_sha256": "f84d13daa13a2878"
+   "source_sha256": "f84d13daa13a2878",
+   "source_sheet_sha256": "db1e4dcaddfdf219"
   },
   {
    "id": "05",
@@ -623,7 +627,8 @@
      "voxels": 10823
     }
    ],
-   "source_sha256": "dbd6ced6c5e1ca61"
+   "source_sha256": "dbd6ced6c5e1ca61",
+   "source_sheet_sha256": "809c91067f05f741"
   },
   {
    "id": "06",
@@ -744,7 +749,8 @@
      "voxels": 16522
     }
    ],
-   "source_sha256": "41da52d0def33755"
+   "source_sha256": "41da52d0def33755",
+   "source_sheet_sha256": "13fa6e8c7e1941de"
   },
   {
    "id": "07",
@@ -865,7 +871,8 @@
      "voxels": 25056
     }
    ],
-   "source_sha256": "6529c39ee1812cc8"
+   "source_sha256": "6529c39ee1812cc8",
+   "source_sheet_sha256": "432fd2669b0b6657"
   },
   {
    "id": "08",
@@ -987,7 +994,8 @@
      "voxels": 7045
     }
    ],
-   "source_sha256": "ad274302e42f9b0e"
+   "source_sha256": "ad274302e42f9b0e",
+   "source_sheet_sha256": "5e9b30ed75549d63"
   },
   {
    "id": "09",
@@ -1012,10 +1020,10 @@
     "L": 2,
     "XL": 1
    },
-   "voxels": 141714,
+   "voxels": 142236,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_09/viewer.html",
-   "viewer_bytes": 202052,
+   "viewer_bytes": 203573,
    "contact_sheet": "./batches/batch_09/contact_sheet.webp",
    "contact_thumb": "./batches/batch_09/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -1042,7 +1050,7 @@
      "name_en": "Valvedrip",
      "tier": "S",
      "layers": 32,
-     "voxels": 6846
+     "voxels": 5928
     },
     {
      "id": "c082",
@@ -1066,7 +1074,7 @@
      "name_en": "Steelpole",
      "tier": "M",
      "layers": 40,
-     "voxels": 14472
+     "voxels": 16067
     },
     {
      "id": "c085",
@@ -1074,7 +1082,7 @@
      "name_en": "Spinecrawler",
      "tier": "M",
      "layers": 40,
-     "voxels": 6626
+     "voxels": 6471
     },
     {
      "id": "c086",
@@ -1109,7 +1117,8 @@
      "voxels": 6170
     }
    ],
-   "source_sha256": "8352347104abc545"
+   "source_sha256": "e5404ebf594f200c",
+   "source_sheet_sha256": "ae6470e48407fd7b"
   },
   {
    "id": "10",
@@ -1132,10 +1141,10 @@
     "S": 6,
     "M": 4
    },
-   "voxels": 74871,
+   "voxels": 77448,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_10/viewer.html",
-   "viewer_bytes": 165963,
+   "viewer_bytes": 166772,
    "contact_sheet": "./batches/batch_10/contact_sheet.webp",
    "contact_thumb": "./batches/batch_10/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -1178,7 +1187,7 @@
      "name_en": "Bilgecap",
      "tier": "S",
      "layers": 32,
-     "voxels": 4400
+     "voxels": 6977
     },
     {
      "id": "c094",
@@ -1229,7 +1238,8 @@
      "voxels": 16238
     }
    ],
-   "source_sha256": "a5022e8738a4ec9f"
+   "source_sha256": "f45054aaed689c20",
+   "source_sheet_sha256": "e20b25285e12daee"
   },
   {
    "id": "11",
@@ -1254,10 +1264,10 @@
     "XL": 1,
     "S": 1
    },
-   "voxels": 113026,
+   "voxels": 114084,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_11/viewer.html",
-   "viewer_bytes": 224439,
+   "viewer_bytes": 223369,
    "contact_sheet": "./batches/batch_11/contact_sheet.webp",
    "contact_thumb": "./batches/batch_11/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -1340,7 +1350,7 @@
      "name_en": "Pipechew",
      "tier": "M",
      "layers": 40,
-     "voxels": 9518
+     "voxels": 10576
     },
     {
      "id": "c109",
@@ -1351,7 +1361,363 @@
      "voxels": 5734
     }
    ],
-   "source_sha256": "eea57c01aaf65812"
+   "source_sha256": "c7a78ae04e4cb5d2",
+   "source_sheet_sha256": "bc9bbd4e44d6514d"
+  },
+  {
+   "id": "12",
+   "title": "废土锈蚀怪物 · 第 12 批 Sprite Stacking 观察器",
+   "count": 10,
+   "id_range": "c110–c119",
+   "ids": [
+    "c110",
+    "c111",
+    "c112",
+    "c113",
+    "c114",
+    "c115",
+    "c116",
+    "c117",
+    "c118",
+    "c119"
+   ],
+   "tiers": {
+    "M": 10
+   },
+   "voxels": 105353,
+   "palette": "palette_D (20 colours)",
+   "viewer": "./batches/batch_12/viewer.html",
+   "viewer_bytes": 194076,
+   "contact_sheet": "./batches/batch_12/contact_sheet.webp",
+   "contact_thumb": "./batches/batch_12/contact_sheet_thumb.webp",
+   "thumb_size": [
+    720,
+    1168
+   ],
+   "source_sheet_size": [
+    1750,
+    2840
+   ],
+   "notes": [],
+   "monsters": [
+    {
+     "id": "c110",
+     "name_zh": "纽扣布偶",
+     "name_en": "Buttonrag",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 11606
+    },
+    {
+     "id": "c111",
+     "name_zh": "尖项圈犬",
+     "name_en": "Collarbark",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 14814
+    },
+    {
+     "id": "c112",
+     "name_zh": "压扁蜥",
+     "name_en": "Pressgecko",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 11742
+    },
+    {
+     "id": "c113",
+     "name_zh": "插座猪",
+     "name_en": "Plugpig",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 12680
+    },
+    {
+     "id": "c114",
+     "name_zh": "扳尾猴",
+     "name_en": "Wrenchtail",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 9422
+    },
+    {
+     "id": "c115",
+     "name_zh": "捕兽夹熊",
+     "name_en": "Trapmaw",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 10106
+    },
+    {
+     "id": "c116",
+     "name_zh": "滚筒怪",
+     "name_en": "Tumblebin",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 8788
+    },
+    {
+     "id": "c117",
+     "name_zh": "喇叭嘴鸭",
+     "name_en": "Honkbill",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 8790
+    },
+    {
+     "id": "c118",
+     "name_zh": "钟裙偶",
+     "name_en": "Bellmaiden",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 11576
+    },
+    {
+     "id": "c119",
+     "name_zh": "独轮灯卫",
+     "name_en": "Wheelamp",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 5829
+    }
+   ],
+   "source_sha256": "b34d22226b7f2029",
+   "source_sheet_sha256": "5cfb6ed0e205c539"
+  },
+  {
+   "id": "13",
+   "title": "废土锈蚀怪物 · 第 13 批 Sprite Stacking 观察器",
+   "count": 10,
+   "id_range": "c120–c129",
+   "ids": [
+    "c120",
+    "c121",
+    "c122",
+    "c123",
+    "c124",
+    "c125",
+    "c126",
+    "c127",
+    "c128",
+    "c129"
+   ],
+   "tiers": {
+    "M": 4,
+    "S": 3,
+    "L": 3
+   },
+   "voxels": 91576,
+   "palette": "palette_D (20 colours)",
+   "viewer": "./batches/batch_13/viewer.html",
+   "viewer_bytes": 193712,
+   "contact_sheet": "./batches/batch_13/contact_sheet.webp",
+   "contact_thumb": "./batches/batch_13/contact_sheet_thumb.webp",
+   "thumb_size": [
+    720,
+    1168
+   ],
+   "source_sheet_size": [
+    1750,
+    2840
+   ],
+   "notes": [],
+   "monsters": [
+    {
+     "id": "c120",
+     "name_zh": "铁砧拳手",
+     "name_en": "Anvilfist",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 9666
+    },
+    {
+     "id": "c121",
+     "name_zh": "灯鳍鹅",
+     "name_en": "Lampfin",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 8025
+    },
+    {
+     "id": "c122",
+     "name_zh": "订书钳虾",
+     "name_en": "Staplecraw",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 8508
+    },
+    {
+     "id": "c123",
+     "name_zh": "面罩摔角手",
+     "name_en": "Visorslam",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 5860
+    },
+    {
+     "id": "c124",
+     "name_zh": "惊灯鱼",
+     "name_en": "Flashfin",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 7544
+    },
+    {
+     "id": "c125",
+     "name_zh": "风向鱼",
+     "name_en": "Vanefish",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 4942
+    },
+    {
+     "id": "c126",
+     "name_zh": "铁甲蛞蝓",
+     "name_en": "Platyslug",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 4942
+    },
+    {
+     "id": "c127",
+     "name_zh": "拾荒袋",
+     "name_en": "Scavsack",
+     "tier": "L",
+     "layers": 48,
+     "voxels": 22438
+    },
+    {
+     "id": "c128",
+     "name_zh": "车门骑士",
+     "name_en": "Doorknight",
+     "tier": "L",
+     "layers": 48,
+     "voxels": 6886
+    },
+    {
+     "id": "c129",
+     "name_zh": "齿轮术士",
+     "name_en": "Cogwizard",
+     "tier": "L",
+     "layers": 48,
+     "voxels": 12765
+    }
+   ],
+   "source_sha256": "b777a177814a7f8c",
+   "source_sheet_sha256": "8da46a053ebb5098"
+  },
+  {
+   "id": "14",
+   "title": "废土锈蚀怪物 · 第 14 批（终章）Sprite Stacking 观察器",
+   "count": 9,
+   "id_range": "c130–c138",
+   "ids": [
+    "c130",
+    "c131",
+    "c132",
+    "c133",
+    "c134",
+    "c135",
+    "c136",
+    "c137",
+    "c138"
+   ],
+   "tiers": {
+    "L": 6,
+    "XL": 2,
+    "S": 1
+   },
+   "voxels": 151820,
+   "palette": "palette_D (20 colours)",
+   "viewer": "./batches/batch_14/viewer.html",
+   "viewer_bytes": 242358,
+   "contact_sheet": "./batches/batch_14/contact_sheet.webp",
+   "contact_thumb": "./batches/batch_14/contact_sheet_thumb.webp",
+   "thumb_size": [
+    720,
+    1053
+   ],
+   "source_sheet_size": [
+    1750,
+    2560
+   ],
+   "notes": [],
+   "monsters": [
+    {
+     "id": "c130",
+     "name_zh": "泳圈懒汉",
+     "name_en": "Tubeloafer",
+     "tier": "L",
+     "layers": 48,
+     "voxels": 19034
+    },
+    {
+     "id": "c131",
+     "name_zh": "瓶盖元帅",
+     "name_en": "Capmarshal",
+     "tier": "L",
+     "layers": 48,
+     "voxels": 11448
+    },
+    {
+     "id": "c132",
+     "name_zh": "调频巫",
+     "name_en": "Dialseer",
+     "tier": "L",
+     "layers": 48,
+     "voxels": 14830
+    },
+    {
+     "id": "c133",
+     "name_zh": "路牌角斗士",
+     "name_en": "Signclad",
+     "tier": "L",
+     "layers": 48,
+     "voxels": 13151
+    },
+    {
+     "id": "c134",
+     "name_zh": "伞骨恶魔",
+     "name_en": "Ribfiend",
+     "tier": "L",
+     "layers": 48,
+     "voxels": 6684
+    },
+    {
+     "id": "c135",
+     "name_zh": "履带甲虫炮",
+     "name_en": "Treadbeetle",
+     "tier": "L",
+     "layers": 48,
+     "voxels": 27557
+    },
+    {
+     "id": "c136",
+     "name_zh": "铁座魔王",
+     "name_en": "Rustthrone",
+     "tier": "XL",
+     "layers": 56,
+     "voxels": 29241
+    },
+    {
+     "id": "c137",
+     "name_zh": "锈壳巨鲸",
+     "name_en": "Hulkwhale",
+     "tier": "XL",
+     "layers": 56,
+     "voxels": 21523
+    },
+    {
+     "id": "c138",
+     "name_zh": "发条礼盒",
+     "name_en": "Wrapspring",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 8352
+    }
+   ],
+   "source_sha256": "a022e263b7295904",
+   "source_sheet_sha256": "7cd971aeac96811f"
   }
  ]
 }

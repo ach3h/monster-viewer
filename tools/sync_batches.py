@@ -133,6 +133,7 @@ def build_entry(num, info, outdir):
         "notes": [str(s) for s in (m.get("skipped") or [])],
         "monsters": monsters,
         "source_sha256": sha(html)[:16],
+        "source_sheet_sha256": sha(info["sheet"])[:16],
     }
     if isinstance(m.get("count"), int) and m["count"] != len(monsters):
         entry["notes"].append(f"manifest.count={m['count']} 与列表长度 {len(monsters)} 不一致")
@@ -176,7 +177,7 @@ def main():
     batches = dict(existing)
     for num in sorted(found):
         entry, copied = build_entry(num, found[num], os.path.join(ROOT, "batches", f"batch_{num}"))
-        status = "新增" if num not in existing else ("更新" if copied or existing[num].get("source_sha256") != entry["source_sha256"] else "未变")
+        status = "新增" if num not in existing else ("更新" if copied or existing[num].get("source_sha256") != entry["source_sha256"] or existing[num].get("source_sheet_sha256") not in (None, entry["source_sheet_sha256"]) else "未变")
         batches[num] = entry
         print(f"  batch_{num}: {status} · {entry['count']} 只 · {entry['id_range']} · HTML {entry['viewer_bytes']/1024:.1f} KB")
 
