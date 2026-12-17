@@ -32,6 +32,49 @@ def check_imgs(pg):
     return pg.evaluate("[...document.images].map(i => ({src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0}))")
 
 
+CANVAS_JS = """() => [...document.querySelectorAll('canvas')].filter(c => c.offsetParent !== null && c.width > 0 && c.height > 0).map(c => {
+  const b = c.getBoundingClientRect(), p = c.parentElement.getBoundingClientRect();
+  const sx = b.width / c.width, sy = b.height / c.height;
+  return {id: c.id, px: [c.width, c.height], css: [+b.width.toFixed(2), +b.height.toFixed(2)],
+          aspect_px: +(c.width / c.height).toFixed(4), aspect_css: +(b.width / b.height).toFixed(4),
+          sx: +sx.toFixed(4), sy: +sy.toFixed(4),
+          inside: b.left >= p.left - 1 && b.right <= p.right + 1 && b.top >= p.top - 1 && b.bottom <= p.bottom + 1};
+})"""
+
+
+def canvas_ok(cs):
+    return bool(cs) and all(abs(c["sx"] - c["sy"]) < 0.01 and abs(c["aspect_px"] - c["aspect_css"]) / c["aspect_px"] < 0.01
+                            and abs(c["sx"] - round(c["sx"])) < 0.01 and round(c["sx"]) >= 1 and c["inside"] for c in cs)
+
+
+def check_battle(ctx, base, name, out, prefix, cons, perr, bad):
+    """宏大战场混战演示 ./battle/：200、加载完成、canvas 有画面、1:1 无变形、0 报错"""
+    c0, p0, b0 = len(cons), len(perr), len(bad)
+    pg = ctx.new_page()
+    pg.on("console", lambda m: cons.append(f"[battle {m.type}] {m.text}") if m.type == "error" else None)
+    pg.on("pageerror", lambda e: perr.append("battle: " + str(e)))
+    pg.on("response", lambda r: bad.append(f"{r.status} {r.url}") if r.status >= 400 else None)
+    resp = pg.goto(base + "/battle/", wait_until="load")
+    r = {"status": resp.status if resp else None}
+    pg.wait_for_function("getComputedStyle(document.getElementById('loading')).display === 'none'", timeout=60000)
+    time.sleep(4)  # 让混战跑几秒
+    r["title"] = pg.title()
+    r["load_failed"] = "加载失败" in pg.inner_text("#loading")
+    r["canvas"] = pg.evaluate(CANVAS_JS)
+    r["canvas_ok"] = canvas_ok(r["canvas"])
+    # 画面非空：采样像素的颜色种类
+    r["distinct_colors"] = pg.evaluate("""() => { const c = [...document.querySelectorAll('canvas')].find(x => x.offsetParent !== null);
+      const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; const s = new Set();
+      for (let i = 0; i < d.length; i += 4 * 97) s.add(d[i] << 16 | d[i+1] << 8 | d[i+2]); return s.size; }""")
+    r["errs"] = pg.evaluate("window.__errs")
+    pg.screenshot(path=os.path.join(out, f"{prefix}-{name}-battle.png"))
+    r["console_errors"], r["page_errors"], r["bad_responses"] = cons[c0:], perr[p0:], bad[b0:]
+    r["ok"] = (r["status"] == 200 and not r["load_failed"] and r["canvas_ok"] and r["distinct_colors"] > 50
+               and not r["errs"] and not r["console_errors"] and not r["page_errors"] and not r["bad_responses"])
+    pg.close()
+    return r
+
+
 def run_viewport(browser, base, name, vp, data, out, prefix):
     ctx = browser.new_context(viewport=vp, device_scale_factor=1 if name == "desktop" else 2,
                               is_mobile=name == "mobile", has_touch=name == "mobile",
@@ -76,13 +119,15 @@ def run_viewport(browser, base, name, vp, data, out, prefix):
           return {n: cs.length, width: Math.round(c.width), grid_width: Math.round(g.width), left: Math.round(c.left - g.left),
                   height: Math.round(c.height), prev_height: Math.round(prev.height)};
         }"""),
+        "battle_href": pg.get_attribute("#battleLink", "href") if pg.locator("#battleLink").count() else None,
         "open_hrefs": pg.evaluate("[...document.querySelectorAll('[data-open]')].map(a => a.getAttribute('href'))"),
     }
     exp = [b["id"] for b in data["batches"]]
     hub["ok"] = (hub["cards"] == len(exp) and hub["card_ids"] == exp and not hub["imgs_broken"]
                  and hub["stat_batches"] == str(len(exp)) and hub["stat_monsters"] == str(data["total_monsters"])
                  and hub["columns"] == (2 if name == "desktop" else 1) and not hub["h_overflow"]
-                 and all(h.startswith("./batches/") for h in hub["open_hrefs"]))
+                 and all(h.startswith("./batches/") for h in hub["open_hrefs"])
+                 and (hub["battle_href"] == "./battle/" or not os.path.exists(os.path.join(ROOT, "battle"))))
     lc = hub["last_card"]
     if name == "desktop" and lc["n"] % 2 == 1:
         hub["last_card"]["full_row"] = abs(lc["width"] - lc["grid_width"]) <= 2 and lc["left"] == 0
@@ -157,8 +202,11 @@ def run_viewport(browser, base, name, vp, data, out, prefix):
                         and p2.evaluate("document.getElementById('hub').hidden")}
     time.sleep(0.8)
     p2.close()
+    if os.path.exists(os.path.join(ROOT, "battle", "index.html")):
+        res["battle"] = check_battle(ctx, base, name, out, prefix, cons, perr, bad)
     res["console_errors"], res["page_errors"], res["bad_responses"] = cons, perr, bad
     res["pass"] = (hub["ok"] and all(v["ok"] for v in views) and res["back_to_hub"]["ok"] and res["deep_link"]["ok"]
+                   and res.get("battle", {"ok": True})["ok"]
                    and not cons and not perr and not bad)
     ctx.close()
     return res

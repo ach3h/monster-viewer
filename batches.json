@@ -1,7 +1,7 @@
 {
  "project": "废土锈蚀机械怪物 · 角色预览",
  "project_en": "Wasteland Rust Monsters · Sprite-Stacking Viewer",
- "generated_at": "2026-12-17T14:32:30+08:00",
+ "generated_at": "2026-12-17T15:39:47+08:00",
  "total_batches": 14,
  "total_monsters": 139,
  "duplicate_ids": [],
@@ -897,10 +897,10 @@
     "XL": 1,
     "S": 6
    },
-   "voxels": 66704,
+   "voxels": 60449,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_08/viewer.html",
-   "viewer_bytes": 190726,
+   "viewer_bytes": 204157,
    "contact_sheet": "./batches/batch_08/contact_sheet.webp",
    "contact_thumb": "./batches/batch_08/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -927,7 +927,7 @@
      "name_en": "Fintherm",
      "tier": "M",
      "layers": 40,
-     "voxels": 7908
+     "voxels": 3863
     },
     {
      "id": "c072",
@@ -943,7 +943,7 @@
      "name_en": "Steelpinion",
      "tier": "XL",
      "layers": 56,
-     "voxels": 9884
+     "voxels": 9498
     },
     {
      "id": "c074",
@@ -951,7 +951,7 @@
      "name_en": "Gulpsac",
      "tier": "S",
      "layers": 32,
-     "voxels": 8384
+     "voxels": 6560
     },
     {
      "id": "c075",
@@ -994,8 +994,8 @@
      "voxels": 7045
     }
    ],
-   "source_sha256": "0f1ec1ac69a9f5e8",
-   "source_sheet_sha256": "5e9b30ed75549d63"
+   "source_sha256": "825ae8498a744f00",
+   "source_sheet_sha256": "3e5baa6518965f6f"
   },
   {
    "id": "09",

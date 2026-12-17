@@ -12,6 +12,9 @@
   batches/batch_XX/contact_sheet_thumb.webp 卡片缩略图
   batches.json                             由各批 manifest.json 生成
 
+保留目录：脚本只写 batches/batch_XX/ 与 batches.json，从不删除文件；
+站点根目录下的 battle/（宏大战场混战演示，battle/index.html）等其他内容不会被改动或删除。
+
 用法：
   python3 tools/sync_batches.py                 # 同步所有已完整的批次
   python3 tools/sync_batches.py --only 05,06    # 只同步指定批次（其余保留在 batches.json 里）
@@ -24,6 +27,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_SOURCE = "/workspace/cyber-monsters-stack"
+PRESERVE = ("battle",)  # 站点根目录下由人工维护、同步时绝不触碰的目录
 THUMB_W = 720
 FULL_MAX_W = 1800
 
@@ -175,6 +179,7 @@ def main():
         return 0
 
     batches = dict(existing)
+    preserved = [p for p in PRESERVE if os.path.exists(os.path.join(ROOT, p))]
     for num in sorted(found):
         entry, copied = build_entry(num, found[num], os.path.join(ROOT, "batches", f"batch_{num}"))
         status = "新增" if num not in existing else ("更新" if copied or existing[num].get("source_sha256") != entry["source_sha256"] or existing[num].get("source_sheet_sha256") not in (None, entry["source_sheet_sha256"]) else "未变")
@@ -197,6 +202,9 @@ def main():
         json.dump(data, f, ensure_ascii=False, indent=1)
         f.write("\n")
     print(f"batches.json：{len(ordered)} 批 · {len(all_ids)} 只" + (f" · 重复编号 {dup}" if dup else ""))
+    for p in preserved:
+        assert os.path.exists(os.path.join(ROOT, p)), f"保留目录 {p}/ 丢失"
+        print(f"保留目录 {p}/ 未改动")
     return 0
 
 

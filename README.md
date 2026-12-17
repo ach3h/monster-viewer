@@ -13,6 +13,7 @@ batches/batch_XX/
   viewer.html              该批单文件离线交互 HTML（原样复制）
   contact_sheet.webp       总览图原图（WebP）
   contact_sheet_thumb.webp 卡片缩略图（宽 720）
+battle/index.html          宏大战场混战演示（32 种 3D 怪物自动混战，单文件离线；人工维护，同步脚本不会改动或删除）
 tools/sync_batches.py      增量导入脚本
 tools/verify.py            本地 Playwright 验证（桌面 1440×900 + 手机 390×844）
 .nojekyll
@@ -31,12 +32,21 @@ python3 tools/verify.py                     # 本地验证（加 --url https://a
 
 依赖：Python 3 + Pillow；验证需要 Playwright（优先使用 /usr/bin/google-chrome）。
 
+## 宏大战场混战演示（battle/）
+
+`battle/index.html` 复制自 `/workspace/cyber-monsters-stack/grand_battle/wasteland-grand-battle-demo.html`，部署后访问 https://achlab.top/monsters/battle/ 。
+它不归 `sync_batches.py` 管：脚本只写 `batches/` 和 `batches.json`，不会删除 `battle/`。源文件更新后手动重新复制即可：
+
+```bash
+cp /workspace/cyber-monsters-stack/grand_battle/wasteland-grand-battle-demo.html battle/index.html
+```
+
 ## 部署（需用户确认后再执行）
 
 建议目标：阿里云 `/var/www/games/monsters/`（对应 https://achlab.top/monsters/），GitHub 仓库 `ach3h/monster-viewer`（可选 GitHub Pages）。只需上传站点文件：
 
 ```bash
-tar czf - index.html batches.json .nojekyll css js batches | \
+tar czf - index.html batches.json .nojekyll css js batches battle | \
   ssh -i /home/box/.ssh/aliyun_deploy_ed25519 admin@43.108.10.135 'mkdir -p /var/www/games/monsters && tar xzf - -C /var/www/games/monsters'
 ```
 
