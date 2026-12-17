@@ -1,7 +1,7 @@
 {
  "project": "废土锈蚀机械怪物 · 角色预览",
  "project_en": "Wasteland Rust Monsters · Sprite-Stacking Viewer",
- "generated_at": "2026-12-17T15:39:47+08:00",
+ "generated_at": "2026-12-17T16:01:22+08:00",
  "total_batches": 14,
  "total_monsters": 139,
  "duplicate_ids": [],
@@ -144,10 +144,10 @@
     "L": 1,
     "XL": 1
    },
-   "voxels": 141707,
+   "voxels": 117709,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_02/viewer.html",
-   "viewer_bytes": 203485,
+   "viewer_bytes": 200403,
    "contact_sheet": "./batches/batch_02/contact_sheet.webp",
    "contact_thumb": "./batches/batch_02/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -193,7 +193,7 @@
      "name_en": "Scrapgrub",
      "tier": "M",
      "layers": 40,
-     "voxels": 9787,
+     "voxels": 3363,
      "attack": "废铁袋抡砸：把铆钉废铁袋抡过头顶砸地"
     },
     {
@@ -211,7 +211,7 @@
      "name_en": "Slabcolossus",
      "tier": "XL",
      "layers": 56,
-     "voxels": 39075,
+     "voxels": 25974,
      "attack": "巨拳震地：双拳高举重砸地面，碎石与能量冲击波"
     },
     {
@@ -238,7 +238,7 @@
      "name_en": "Boltroot",
      "tier": "S",
      "layers": 32,
-     "voxels": 5437,
+     "voxels": 3018,
      "attack": "根爪连挥：左右根爪交替横扫"
     },
     {
@@ -247,7 +247,7 @@
      "name_en": "Stumprig",
      "tier": "S",
      "layers": 32,
-     "voxels": 6385,
+     "voxels": 4331,
      "attack": "警灯脉冲：顶灯蓄能爆闪，铁臂下砸"
     },
     {
@@ -260,7 +260,7 @@
      "attack": "蕨叶旋风：原地急旋，甩出铁灰蕨叶碎片"
     }
    ],
-   "source_sha256": "1d862038481d9b67",
+   "source_sha256": "8327dea20c899ff0",
    "source_sheet_sha256": "1387045224e0c511"
   },
   {
@@ -286,10 +286,10 @@
     "L": 1,
     "XL": 1
    },
-   "voxels": 69137,
+   "voxels": 63590,
    "palette": "palette_D",
    "viewer": "./batches/batch_03/viewer.html",
-   "viewer_bytes": 192225,
+   "viewer_bytes": 185855,
    "contact_sheet": "./batches/batch_03/contact_sheet.webp",
    "contact_thumb": "./batches/batch_03/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -356,7 +356,7 @@
      "name_en": "Ironmask",
      "tier": "L",
      "layers": 48,
-     "voxels": 11031
+     "voxels": 5484
     },
     {
      "id": "c027",
@@ -383,7 +383,7 @@
      "voxels": 5091
     }
    ],
-   "source_sha256": "dec4073b76492a99",
+   "source_sha256": "bdba97c702d55470",
    "source_sheet_sha256": "b4e837649cefd353"
   },
   {
@@ -407,10 +407,10 @@
     "S": 5,
     "M": 5
    },
-   "voxels": 99577,
+   "voxels": 84292,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_04/viewer.html",
-   "viewer_bytes": 178012,
+   "viewer_bytes": 182103,
    "contact_sheet": "./batches/batch_04/contact_sheet.webp",
    "contact_thumb": "./batches/batch_04/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -429,7 +429,7 @@
      "name_en": "Drillhorn",
      "tier": "S",
      "layers": 32,
-     "voxels": 7173
+     "voxels": 3768
     },
     {
      "id": "c031",
@@ -493,7 +493,7 @@
      "name_en": "Hammerslate",
      "tier": "M",
      "layers": 40,
-     "voxels": 11075
+     "voxels": 4753
     },
     {
      "id": "c039",
@@ -501,10 +501,10 @@
      "name_en": "Hunchcrag",
      "tier": "M",
      "layers": 40,
-     "voxels": 14466
+     "voxels": 8908
     }
    ],
-   "source_sha256": "aa934437fbc1f310",
+   "source_sha256": "f4307da6a54bc013",
    "source_sheet_sha256": "db1e4dcaddfdf219"
   },
   {
@@ -530,10 +530,10 @@
     "XL": 2,
     "S": 5
    },
-   "voxels": 118565,
+   "voxels": 106637,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_05/viewer.html",
-   "viewer_bytes": 220501,
+   "viewer_bytes": 226709,
    "contact_sheet": "./batches/batch_05/contact_sheet.webp",
    "contact_thumb": "./batches/batch_05/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -552,7 +552,7 @@
      "name_en": "Maskape",
      "tier": "M",
      "layers": 40,
-     "voxels": 8069
+     "voxels": 6598
     },
     {
      "id": "c041",
@@ -568,7 +568,7 @@
      "name_en": "Huskmortar",
      "tier": "L",
      "layers": 48,
-     "voxels": 15652
+     "voxels": 11105
     },
     {
      "id": "c043",
@@ -576,7 +576,7 @@
      "name_en": "Quarryhulk",
      "tier": "XL",
      "layers": 56,
-     "voxels": 17234
+     "voxels": 14911
     },
     {
      "id": "c044",
@@ -616,7 +616,7 @@
      "name_en": "Jawtrap",
      "tier": "S",
      "layers": 32,
-     "voxels": 8441
+     "voxels": 4854
     },
     {
      "id": "c049",
@@ -627,7 +627,7 @@
      "voxels": 10823
     }
    ],
-   "source_sha256": "4b80c94e96d7ff86",
+   "source_sha256": "193215349b723e7a",
    "source_sheet_sha256": "809c91067f05f741"
   },
   {
@@ -652,10 +652,10 @@
     "M": 6,
     "L": 2
    },
-   "voxels": 104617,
+   "voxels": 99242,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_06/viewer.html",
-   "viewer_bytes": 208807,
+   "viewer_bytes": 213339,
    "contact_sheet": "./batches/batch_06/contact_sheet.webp",
    "contact_thumb": "./batches/batch_06/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -682,7 +682,7 @@
      "name_en": "Sawmane",
      "tier": "S",
      "layers": 32,
-     "voxels": 4194
+     "voxels": 2198
     },
     {
      "id": "c052",
@@ -730,7 +730,7 @@
      "name_en": "Heatribbon",
      "tier": "M",
      "layers": 40,
-     "voxels": 6111
+     "voxels": 2732
     },
     {
      "id": "c058",
@@ -749,7 +749,7 @@
      "voxels": 16522
     }
    ],
-   "source_sha256": "f99166549d160e54",
+   "source_sha256": "af4af331cfc954d4",
    "source_sheet_sha256": "13fa6e8c7e1941de"
   },
   {
@@ -774,10 +774,10 @@
     "S": 6,
     "M": 3
    },
-   "voxels": 111753,
+   "voxels": 109678,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_07/viewer.html",
-   "viewer_bytes": 185326,
+   "viewer_bytes": 187206,
    "contact_sheet": "./batches/batch_07/contact_sheet.webp",
    "contact_thumb": "./batches/batch_07/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -852,7 +852,7 @@
      "name_en": "Hoodfalcon",
      "tier": "M",
      "layers": 40,
-     "voxels": 5097
+     "voxels": 3022
     },
     {
      "id": "c068",
@@ -871,7 +871,7 @@
      "voxels": 25056
     }
    ],
-   "source_sha256": "68bd63726780f017",
+   "source_sha256": "131770dbea7dd356",
    "source_sheet_sha256": "432fd2669b0b6657"
   },
   {
@@ -1020,10 +1020,10 @@
     "L": 2,
     "XL": 1
    },
-   "voxels": 142236,
+   "voxels": 113472,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_09/viewer.html",
-   "viewer_bytes": 203921,
+   "viewer_bytes": 215924,
    "contact_sheet": "./batches/batch_09/contact_sheet.webp",
    "contact_thumb": "./batches/batch_09/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -1106,7 +1106,7 @@
      "name_en": "Tankfrog",
      "tier": "XL",
      "layers": 56,
-     "voxels": 56388
+     "voxels": 31391
     },
     {
      "id": "c089",
@@ -1114,10 +1114,10 @@
      "name_en": "Wickling",
      "tier": "S",
      "layers": 32,
-     "voxels": 6170
+     "voxels": 2403
     }
    ],
-   "source_sha256": "5c30828dbb0ed93e",
+   "source_sha256": "be2c676371109d11",
    "source_sheet_sha256": "ae6470e48407fd7b"
   },
   {
@@ -1264,10 +1264,10 @@
     "XL": 1,
     "S": 1
    },
-   "voxels": 114084,
+   "voxels": 111248,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_11/viewer.html",
-   "viewer_bytes": 223717,
+   "viewer_bytes": 228450,
    "contact_sheet": "./batches/batch_11/contact_sheet.webp",
    "contact_thumb": "./batches/batch_11/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -1294,7 +1294,7 @@
      "name_en": "Flueback",
      "tier": "L",
      "layers": 48,
-     "voxels": 9926
+     "voxels": 7090
     },
     {
      "id": "c102",
@@ -1361,7 +1361,7 @@
      "voxels": 5734
     }
    ],
-   "source_sha256": "5122f4b385059a62",
+   "source_sha256": "617c3b96eeee87c0",
    "source_sheet_sha256": "bc9bbd4e44d6514d"
   },
   {
@@ -1384,10 +1384,10 @@
    "tiers": {
     "M": 10
    },
-   "voxels": 105353,
+   "voxels": 91904,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_12/viewer.html",
-   "viewer_bytes": 194424,
+   "viewer_bytes": 197429,
    "contact_sheet": "./batches/batch_12/contact_sheet.webp",
    "contact_thumb": "./batches/batch_12/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -1414,7 +1414,7 @@
      "name_en": "Collarbark",
      "tier": "M",
      "layers": 40,
-     "voxels": 14814
+     "voxels": 6726
     },
     {
      "id": "c112",
@@ -1422,7 +1422,7 @@
      "name_en": "Pressgecko",
      "tier": "M",
      "layers": 40,
-     "voxels": 11742
+     "voxels": 6381
     },
     {
      "id": "c113",
@@ -1481,7 +1481,7 @@
      "voxels": 5829
     }
    ],
-   "source_sha256": "d73874835eb801a2",
+   "source_sha256": "37b73ed19ecce87a",
    "source_sheet_sha256": "5cfb6ed0e205c539"
   },
   {
