@@ -26,7 +26,7 @@ tools/verify.py            本地 Playwright 验证（桌面 1440×900 + 手机 
 python3 tools/sync_batches.py --dry-run     # 看哪些批次可同步
 python3 tools/sync_batches.py               # 同步所有已完整的批次
 python3 tools/sync_batches.py --only 09     # 只同步指定批次
-python3 tools/verify.py                     # 本地验证，报告和截图写到 /workspace/monster-viewer-release/
+python3 tools/verify.py                     # 本地验证（加 --url https://achlab.top/monsters --prefix live 测线上），报告和截图写到 /workspace/monster-viewer-release/
 ```
 
 依赖：Python 3 + Pillow；验证需要 Playwright（优先使用 /usr/bin/google-chrome）。

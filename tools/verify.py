@@ -2,6 +2,7 @@
 """本地验证：起临时静态服务，用 Playwright 在桌面 1440x900 与手机 390x844 下实测总览页与每一批的内嵌预览。
 
 用法：python3 tools/verify.py [--out /workspace/monster-viewer-release] [--prefix local]
+      python3 tools/verify.py --url https://achlab.top/monsters --prefix live   # 测线上
 退出码 0 = 全部通过。
 """
 import argparse, functools, http.server, json, os, socketserver, sys, threading, time
@@ -156,11 +157,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="/workspace/monster-viewer-release")
     ap.add_argument("--prefix", default="local")
+    ap.add_argument("--url", default="", help="测线上地址（如 https://achlab.top/monsters），不起本地服务")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     data = json.load(open(os.path.join(ROOT, "batches.json"), encoding="utf-8"))
-    httpd = serve()
-    base = f"http://127.0.0.1:{httpd.server_address[1]}"
+    httpd = None if a.url else serve()
+    base = a.url.rstrip("/") if a.url else f"http://127.0.0.1:{httpd.server_address[1]}"
     report = {"base": base, "batches": [b["id"] for b in data["batches"]], "total_monsters": data["total_monsters"],
               "time": time.strftime("%Y-%m-%d %H:%M:%S %z")}
     try:
@@ -171,8 +173,9 @@ def main():
                 report[name] = run_viewport(br, base, name, vp, data, a.out, a.prefix)
             br.close()
     finally:
-        httpd.shutdown(); httpd.server_close()
-    report["server_closed"] = True
+        if httpd:
+            httpd.shutdown(); httpd.server_close()
+    report["server_closed"] = httpd is not None
     report["pass"] = all(report[n]["pass"] for n in VIEWPORTS)
     with open(os.path.join(a.out, f"{a.prefix}-verify.json"), "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=1)
