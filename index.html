@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14100d">
+<title>废土锈蚀机械怪物 · 角色预览</title>
+<meta name="description" content="原创废土锈蚀机械怪物 Sprite-Stacking 体素角色交互预览：360° 旋转、4 视角、层间展开、动作演示与切片下载。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%23241c16%22/%3E%3Crect x=%223%22 y=%224%22 width=%2210%22 height=%228%22 fill=%22%23b5581f%22/%3E%3Crect x=%225%22 y=%226%22 width=%222%22 height=%222%22 fill=%22%23ffd21a%22/%3E%3Crect x=%229%22 y=%226%22 width=%222%22 height=%222%22 fill=%22%23ffd21a%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<div id="hub" class="hub">
+  <header class="hero">
+    <div class="hero-plate">
+      <div class="hazard" aria-hidden="true"></div>
+      <p class="kicker mono">WASTELAND RUST MONSTERS // SPRITE-STACKING</p>
+      <h1>废土锈蚀机械怪物 <span>· 角色预览</span></h1>
+      <p class="lede">原创体素怪物图鉴。每一批都是零外链的单文件离线观察器：360° 旋转、4 视角、层间展开、6 种动作演示，还能下载切片条。</p>
+      <dl class="stats mono" id="stats">
+        <div><dt>批次</dt><dd id="statBatches">--</dd></div>
+        <div><dt>怪物</dt><dd id="statMonsters">--</dd></div>
+        <div><dt>编号</dt><dd id="statRange">--</dd></div>
+      </dl>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="section-head">
+      <h2 class="mono">// BATCH INDEX</h2>
+      <p class="hint">点卡片进入交互预览，顶部切换条可一键换批。</p>
+    </div>
+    <div id="grid" class="grid" aria-live="polite"></div>
+    <p id="loadErr" class="err" hidden></p>
+  </main>
+  <footer class="foot mono">
+    <span>DATA ← batches.json</span><span id="genAt"></span>
+  </footer>
+</div>
+
+<div id="viewer" class="viewer" hidden>
+  <nav class="vbar" aria-label="批次切换">
+    <a class="vbtn back" href="#" id="backBtn" title="返回总览">◂ <span class="lbl">总览</span></a>
+    <div class="vtabs mono" id="vtabs" role="tablist"></div>
+    <div class="vmeta mono" id="vmeta"></div>
+    <a class="vbtn" id="openNew" href="#" target="_blank" rel="noopener" title="新标签独立打开">↗ <span class="lbl">独立打开</span></a>
+  </nav>
+  <div class="vstage">
+    <div class="vloading mono" id="vloading">LOADING…</div>
+    <iframe id="frame" title="批次交互预览" allow="fullscreen"></iframe>
+  </div>
+</div>
+<script src="./js/app.js"></script>
+</body>
+</html>

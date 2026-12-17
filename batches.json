@@ -1,0 +1,1115 @@
+{
+ "project": "废土锈蚀机械怪物 · 角色预览",
+ "project_en": "Wasteland Rust Monsters · Sprite-Stacking Viewer",
+ "generated_at": "2026-12-17T12:09:02+08:00",
+ "total_batches": 9,
+ "total_monsters": 90,
+ "duplicate_ids": [],
+ "batches": [
+  {
+   "id": "01",
+   "title": "废土锈蚀机械怪 · 第 01 批 · Sprite Stacking 观察器",
+   "count": 9,
+   "id_range": "c000–c001 · c003–c009",
+   "ids": [
+    "c000",
+    "c001",
+    "c003",
+    "c004",
+    "c005",
+    "c006",
+    "c007",
+    "c008",
+    "c009"
+   ],
+   "tiers": {
+    "S": 7,
+    "M": 2
+   },
+   "voxels": 50634,
+   "palette": "palette_D",
+   "viewer": "./batches/batch_01/viewer.html",
+   "viewer_bytes": 140974,
+   "contact_sheet": "./batches/batch_01/contact_sheet.webp",
+   "contact_thumb": "./batches/batch_01/contact_sheet_thumb.webp",
+   "thumb_size": [
+    720,
+    1120
+   ],
+   "source_sheet_size": [
+    1500,
+    2334
+   ],
+   "notes": [
+    "c002 Rivetball (redraw, batch 02)"
+   ],
+   "monsters": [
+    {
+     "id": "c000",
+     "name_zh": "裂晶残骸",
+     "name_en": "Shardwreck",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 5434
+    },
+    {
+     "id": "c001",
+     "name_zh": "铁根花",
+     "name_en": "Rootcrank",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 2269
+    },
+    {
+     "id": "c003",
+     "name_zh": "焊花鬼",
+     "name_en": "Sparkwisp",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 3891
+    },
+    {
+     "id": "c004",
+     "name_zh": "淤管鱼",
+     "name_en": "Sludgefin",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 4100
+    },
+    {
+     "id": "c005",
+     "name_zh": "废铁雏",
+     "name_en": "Scrapchick",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 6382
+    },
+    {
+     "id": "c006",
+     "name_zh": "霉帽钳",
+     "name_en": "Moldjaw",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 8434
+    },
+    {
+     "id": "c007",
+     "name_zh": "滚甲虫",
+     "name_en": "Rollplate",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 5856
+    },
+    {
+     "id": "c008",
+     "name_zh": "驮炮兽",
+     "name_en": "Packgunner",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 8018
+    },
+    {
+     "id": "c009",
+     "name_zh": "掘地蜥",
+     "name_en": "Dredgewyrm",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 6250
+    }
+   ],
+   "source_sha256": "58f7e35e7bd71729"
+  },
+  {
+   "id": "02",
+   "title": "废土锈蚀怪物 · 第 02 批 · Sprite Stacking 观察器",
+   "count": 11,
+   "id_range": "c002 · c010–c019",
+   "ids": [
+    "c002",
+    "c010",
+    "c011",
+    "c012",
+    "c013",
+    "c014",
+    "c015",
+    "c016",
+    "c017",
+    "c018",
+    "c019"
+   ],
+   "tiers": {
+    "S": 6,
+    "M": 3,
+    "L": 1,
+    "XL": 1
+   },
+   "voxels": 141707,
+   "palette": "palette_D (20 colours)",
+   "viewer": "./batches/batch_02/viewer.html",
+   "viewer_bytes": 203137,
+   "contact_sheet": "./batches/batch_02/contact_sheet.webp",
+   "contact_thumb": "./batches/batch_02/contact_sheet_thumb.webp",
+   "thumb_size": [
+    720,
+    1284
+   ],
+   "source_sheet_size": [
+    1750,
+    3120
+   ],
+   "notes": [],
+   "monsters": [
+    {
+     "id": "c002",
+     "name_zh": "铆钉罐",
+     "name_en": "Rivetcan",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 11214,
+     "attack": "掀盖冲击波：压缩蓄力后铁盖弹飞旋转，放出警示黄冲击环"
+    },
+    {
+     "id": "c010",
+     "name_zh": "锈钳蟹",
+     "name_en": "Clampcrab",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 13187,
+     "attack": "双钳连夹：后撤蓄力，左右铁钳交替猛夹迸出锈火花"
+    },
+    {
+     "id": "c011",
+     "name_zh": "苔锈菇",
+     "name_en": "Mossrust",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 16413,
+     "attack": "菇盖喷孢：伞盖鼓胀喷出煤灰孢子环，双臂前砸"
+    },
+    {
+     "id": "c012",
+     "name_zh": "拾荒矮鬼",
+     "name_en": "Scrapgrub",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 9787,
+     "attack": "废铁袋抡砸：把铆钉废铁袋抡过头顶砸地"
+    },
+    {
+     "id": "c013",
+     "name_zh": "碾路猪",
+     "name_en": "Boarcrusher",
+     "tier": "L",
+     "layers": 48,
+     "voxels": 20624,
+     "attack": "犁鼻冲锋：刨地喷烟后低头犁鼻全速冲撞"
+    },
+    {
+     "id": "c014",
+     "name_zh": "预制板巨像",
+     "name_en": "Slabcolossus",
+     "tier": "XL",
+     "layers": 56,
+     "voxels": 39075,
+     "attack": "巨拳震地：双拳高举重砸地面，碎石与能量冲击波"
+    },
+    {
+     "id": "c015",
+     "name_zh": "锈齿蠕",
+     "name_en": "Gearcrawler",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 4320,
+     "attack": "昂首啃咬：身体波动蓄力，铁头前扑啃咬"
+    },
+    {
+     "id": "c016",
+     "name_zh": "钢丝草",
+     "name_en": "Wirebrush",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 9896,
+     "attack": "钢丝针雨：顶部钢丝炸开向四周射出铁针"
+    },
+    {
+     "id": "c017",
+     "name_zh": "螺栓根",
+     "name_en": "Boltroot",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 5437,
+     "attack": "根爪连挥：左右根爪交替横扫"
+    },
+    {
+     "id": "c018",
+     "name_zh": "枯桩机",
+     "name_en": "Stumprig",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 6385,
+     "attack": "警灯脉冲：顶灯蓄能爆闪，铁臂下砸"
+    },
+    {
+     "id": "c019",
+     "name_zh": "罐头蕨",
+     "name_en": "Cannedfern",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 5369,
+     "attack": "蕨叶旋风：原地急旋，甩出铁灰蕨叶碎片"
+    }
+   ],
+   "source_sha256": "2d02c9455c6df094"
+  },
+  {
+   "id": "03",
+   "title": "废土锈蚀怪物 · 第 03 批 · Sprite Stacking 观察器",
+   "count": 10,
+   "id_range": "c020–c029",
+   "ids": [
+    "c020",
+    "c021",
+    "c022",
+    "c023",
+    "c024",
+    "c025",
+    "c026",
+    "c027",
+    "c028",
+    "c029"
+   ],
+   "tiers": {
+    "S": 4,
+    "M": 4,
+    "L": 1,
+    "XL": 1
+   },
+   "voxels": 69137,
+   "palette": "palette_D",
+   "viewer": "./batches/batch_03/viewer.html",
+   "viewer_bytes": 191877,
+   "contact_sheet": "./batches/batch_03/contact_sheet.webp",
+   "contact_thumb": "./batches/batch_03/contact_sheet_thumb.webp",
+   "thumb_size": [
+    720,
+    1227
+   ],
+   "source_sheet_size": [
+    1520,
+    2590
+   ],
+   "notes": [],
+   "monsters": [
+    {
+     "id": "c020",
+     "name_zh": "诱饵果",
+     "name_en": "Baitfruit",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 11940
+    },
+    {
+     "id": "c021",
+     "name_zh": "逃壳蛋",
+     "name_en": "Runshell",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 2479
+    },
+    {
+     "id": "c022",
+     "name_zh": "荆丝猫",
+     "name_en": "Thornprowl",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 6340
+    },
+    {
+     "id": "c023",
+     "name_zh": "喇叭蠕",
+     "name_en": "Blarecrawl",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 10028
+    },
+    {
+     "id": "c024",
+     "name_zh": "钻针蜂",
+     "name_en": "Drillhornet",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 4544
+    },
+    {
+     "id": "c025",
+     "name_zh": "镐喙鸟",
+     "name_en": "Pickbeak",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 4054
+    },
+    {
+     "id": "c026",
+     "name_zh": "铁面枯木",
+     "name_en": "Ironmask",
+     "tier": "L",
+     "layers": 48,
+     "voxels": 11031
+    },
+    {
+     "id": "c027",
+     "name_zh": "铁翼蝶",
+     "name_en": "Tinwing",
+     "tier": "XL",
+     "layers": 56,
+     "voxels": 3373
+    },
+    {
+     "id": "c028",
+     "name_zh": "岩壳瓢",
+     "name_en": "Pebblebug",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 10257
+    },
+    {
+     "id": "c029",
+     "name_zh": "三叠岩",
+     "name_en": "Cairntrio",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 5091
+    }
+   ],
+   "source_sha256": "f6931bc43118649b"
+  },
+  {
+   "id": "04",
+   "title": "废土锈蚀怪物 · 第 04 批 Sprite Stacking 观察器",
+   "count": 10,
+   "id_range": "c030–c039",
+   "ids": [
+    "c030",
+    "c031",
+    "c032",
+    "c033",
+    "c034",
+    "c035",
+    "c036",
+    "c037",
+    "c038",
+    "c039"
+   ],
+   "tiers": {
+    "S": 5,
+    "M": 5
+   },
+   "voxels": 99577,
+   "palette": "palette_D (20 colours)",
+   "viewer": "./batches/batch_04/viewer.html",
+   "viewer_bytes": 177664,
+   "contact_sheet": "./batches/batch_04/contact_sheet.webp",
+   "contact_thumb": "./batches/batch_04/contact_sheet_thumb.webp",
+   "thumb_size": [
+    720,
+    1168
+   ],
+   "source_sheet_size": [
+    1750,
+    2840
+   ],
+   "notes": [],
+   "monsters": [
+    {
+     "id": "c030",
+     "name_zh": "钻角岩兽",
+     "name_en": "Drillhorn",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 7173
+    },
+    {
+     "id": "c031",
+     "name_zh": "乱线虫",
+     "name_en": "Frayworm",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 14940
+    },
+    {
+     "id": "c032",
+     "name_zh": "喷气蝠",
+     "name_en": "Jetbat",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 2051
+    },
+    {
+     "id": "c033",
+     "name_zh": "砖块仔",
+     "name_en": "Brickling",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 6189
+    },
+    {
+     "id": "c034",
+     "name_zh": "井盖兵",
+     "name_en": "Lidguard",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 3865
+    },
+    {
+     "id": "c035",
+     "name_zh": "独臂矿蟹",
+     "name_en": "Fiddlelode",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 9787
+    },
+    {
+     "id": "c036",
+     "name_zh": "锥刺岩",
+     "name_en": "Spirecone",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 16284
+    },
+    {
+     "id": "c037",
+     "name_zh": "瞪眼岩",
+     "name_en": "Gazestone",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 13747
+    },
+    {
+     "id": "c038",
+     "name_zh": "锤首岩兽",
+     "name_en": "Hammerslate",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 11075
+    },
+    {
+     "id": "c039",
+     "name_zh": "驼背岩魔",
+     "name_en": "Hunchcrag",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 14466
+    }
+   ],
+   "source_sha256": "f84d13daa13a2878"
+  },
+  {
+   "id": "05",
+   "title": "废土锈蚀怪物 · 第 05 批 Sprite Stacking 观察器",
+   "count": 10,
+   "id_range": "c040–c049",
+   "ids": [
+    "c040",
+    "c041",
+    "c042",
+    "c043",
+    "c044",
+    "c045",
+    "c046",
+    "c047",
+    "c048",
+    "c049"
+   ],
+   "tiers": {
+    "M": 1,
+    "L": 2,
+    "XL": 2,
+    "S": 5
+   },
+   "voxels": 118565,
+   "palette": "palette_D (20 colours)",
+   "viewer": "./batches/batch_05/viewer.html",
+   "viewer_bytes": 220153,
+   "contact_sheet": "./batches/batch_05/contact_sheet.webp",
+   "contact_thumb": "./batches/batch_05/contact_sheet_thumb.webp",
+   "thumb_size": [
+    720,
+    1227
+   ],
+   "source_sheet_size": [
+    1520,
+    2590
+   ],
+   "notes": [],
+   "monsters": [
+    {
+     "id": "c040",
+     "name_zh": "面罩岩猿",
+     "name_en": "Maskape",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 8069
+    },
+    {
+     "id": "c041",
+     "name_zh": "履带舌怪",
+     "name_en": "Beltlick",
+     "tier": "L",
+     "layers": 48,
+     "voxels": 12630
+    },
+    {
+     "id": "c042",
+     "name_zh": "椰壳炮兵",
+     "name_en": "Huskmortar",
+     "tier": "L",
+     "layers": 48,
+     "voxels": 15652
+    },
+    {
+     "id": "c043",
+     "name_zh": "采石巨工",
+     "name_en": "Quarryhulk",
+     "tier": "XL",
+     "layers": 56,
+     "voxels": 17234
+    },
+    {
+     "id": "c044",
+     "name_zh": "锅炉龙",
+     "name_en": "Boilerwyrm",
+     "tier": "XL",
+     "layers": 56,
+     "voxels": 33118
+    },
+    {
+     "id": "c045",
+     "name_zh": "锈钩海盗",
+     "name_en": "Hookjack",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 5100
+    },
+    {
+     "id": "c046",
+     "name_zh": "环齿沙蠕",
+     "name_en": "Ringmaw",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 2780
+    },
+    {
+     "id": "c047",
+     "name_zh": "钉尾蝎",
+     "name_en": "Nailtail",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 4718
+    },
+    {
+     "id": "c048",
+     "name_zh": "咬夹仔",
+     "name_en": "Jawtrap",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 8441
+    },
+    {
+     "id": "c049",
+     "name_zh": "钉柱掌",
+     "name_en": "Spikepost",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 10823
+    }
+   ],
+   "source_sha256": "dbd6ced6c5e1ca61"
+  },
+  {
+   "id": "06",
+   "title": "废土锈蚀机械怪 · 第 06 批 · Sprite Stacking 观察器",
+   "count": 10,
+   "id_range": "c050–c059",
+   "ids": [
+    "c050",
+    "c051",
+    "c052",
+    "c053",
+    "c054",
+    "c055",
+    "c056",
+    "c057",
+    "c058",
+    "c059"
+   ],
+   "tiers": {
+    "S": 2,
+    "M": 6,
+    "L": 2
+   },
+   "voxels": 104617,
+   "palette": "palette_D (20 colours)",
+   "viewer": "./batches/batch_06/viewer.html",
+   "viewer_bytes": 208459,
+   "contact_sheet": "./batches/batch_06/contact_sheet.webp",
+   "contact_thumb": "./batches/batch_06/contact_sheet_thumb.webp",
+   "thumb_size": [
+    720,
+    1168
+   ],
+   "source_sheet_size": [
+    1750,
+    2840
+   ],
+   "notes": [],
+   "monsters": [
+    {
+     "id": "c050",
+     "name_zh": "管口鳗",
+     "name_en": "Pipemoray",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 7422
+    },
+    {
+     "id": "c051",
+     "name_zh": "锯鬃狮",
+     "name_en": "Sawmane",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 4194
+    },
+    {
+     "id": "c052",
+     "name_zh": "锤尾蜥",
+     "name_en": "Macetail",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 6260
+    },
+    {
+     "id": "c053",
+     "name_zh": "风干鱼骸",
+     "name_en": "Jerkyfin",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 5599
+    },
+    {
+     "id": "c054",
+     "name_zh": "金面尸",
+     "name_en": "Maskwrap",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 10284
+    },
+    {
+     "id": "c055",
+     "name_zh": "漏沙袋",
+     "name_en": "Leakbag",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 8359
+    },
+    {
+     "id": "c056",
+     "name_zh": "铁桶龟",
+     "name_en": "Drumturtle",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 15340
+    },
+    {
+     "id": "c057",
+     "name_zh": "蜃影鳗",
+     "name_en": "Heatribbon",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 6111
+    },
+    {
+     "id": "c058",
+     "name_zh": "钢筋刺猬",
+     "name_en": "Rebarhog",
+     "tier": "L",
+     "layers": 48,
+     "voxels": 24526
+    },
+    {
+     "id": "c059",
+     "name_zh": "蒺藜女王",
+     "name_en": "Caltropqueen",
+     "tier": "L",
+     "layers": 48,
+     "voxels": 16522
+    }
+   ],
+   "source_sha256": "41da52d0def33755"
+  },
+  {
+   "id": "07",
+   "title": "废土锈蚀机械怪 · 第 07 批 · Sprite Stacking 观察器",
+   "count": 10,
+   "id_range": "c060–c069",
+   "ids": [
+    "c060",
+    "c061",
+    "c062",
+    "c063",
+    "c064",
+    "c065",
+    "c066",
+    "c067",
+    "c068",
+    "c069"
+   ],
+   "tiers": {
+    "XL": 1,
+    "S": 6,
+    "M": 3
+   },
+   "voxels": 111753,
+   "palette": "palette_D (20 colours)",
+   "viewer": "./batches/batch_07/viewer.html",
+   "viewer_bytes": 184978,
+   "contact_sheet": "./batches/batch_07/contact_sheet.webp",
+   "contact_thumb": "./batches/batch_07/contact_sheet_thumb.webp",
+   "thumb_size": [
+    720,
+    1168
+   ],
+   "source_sheet_size": [
+    1750,
+    2840
+   ],
+   "notes": [],
+   "monsters": [
+    {
+     "id": "c060",
+     "name_zh": "钢冠蛇王",
+     "name_en": "Crowncobra",
+     "tier": "XL",
+     "layers": 56,
+     "voxels": 40800
+    },
+    {
+     "id": "c061",
+     "name_zh": "弹簧兔",
+     "name_en": "Springhare",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 3788
+    },
+    {
+     "id": "c062",
+     "name_zh": "漏斗雪虫",
+     "name_en": "Funnelsnow",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 5280
+    },
+    {
+     "id": "c063",
+     "name_zh": "炭雪团",
+     "name_en": "Emberflake",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 7685
+    },
+    {
+     "id": "c064",
+     "name_zh": "冰凿甲",
+     "name_en": "Chiselbeetle",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 2811
+    },
+    {
+     "id": "c065",
+     "name_zh": "螺刀箱",
+     "name_en": "Toolbiter",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 9642
+    },
+    {
+     "id": "c066",
+     "name_zh": "天线犬",
+     "name_en": "Dishpup",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 3943
+    },
+    {
+     "id": "c067",
+     "name_zh": "蒙眼隼",
+     "name_en": "Hoodfalcon",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 5097
+    },
+    {
+     "id": "c068",
+     "name_zh": "霜灯灵",
+     "name_en": "Frostlamp",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 7651
+    },
+    {
+     "id": "c069",
+     "name_zh": "波纹棚怪",
+     "name_en": "Huttrap",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 25056
+    }
+   ],
+   "source_sha256": "6529c39ee1812cc8"
+  },
+  {
+   "id": "08",
+   "title": "废土锈蚀怪物 · 第 08 批 Sprite Stacking 观察器",
+   "count": 10,
+   "id_range": "c070–c079",
+   "ids": [
+    "c070",
+    "c071",
+    "c072",
+    "c073",
+    "c074",
+    "c075",
+    "c076",
+    "c077",
+    "c078",
+    "c079"
+   ],
+   "tiers": {
+    "M": 2,
+    "L": 1,
+    "XL": 1,
+    "S": 6
+   },
+   "voxels": 66704,
+   "palette": "palette_D (20 colours)",
+   "viewer": "./batches/batch_08/viewer.html",
+   "viewer_bytes": 190378,
+   "contact_sheet": "./batches/batch_08/contact_sheet.webp",
+   "contact_thumb": "./batches/batch_08/contact_sheet_thumb.webp",
+   "thumb_size": [
+    720,
+    1168
+   ],
+   "source_sheet_size": [
+    1750,
+    2840
+   ],
+   "notes": [],
+   "monsters": [
+    {
+     "id": "c070",
+     "name_zh": "帆布嚎灵",
+     "name_en": "Tarpwail",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 8419
+    },
+    {
+     "id": "c071",
+     "name_zh": "散热龙",
+     "name_en": "Fintherm",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 7908
+    },
+    {
+     "id": "c072",
+     "name_zh": "缠杆白蛇",
+     "name_en": "Polecoil",
+     "tier": "L",
+     "layers": 48,
+     "voxels": 7374
+    },
+    {
+     "id": "c073",
+     "name_zh": "白钢翼龙",
+     "name_en": "Steelpinion",
+     "tier": "XL",
+     "layers": 56,
+     "voxels": 9884
+    },
+    {
+     "id": "c074",
+     "name_zh": "气囊蟾",
+     "name_en": "Gulpsac",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 8384
+    },
+    {
+     "id": "c075",
+     "name_zh": "水壶寄居蟹",
+     "name_en": "Kettlehermit",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 7674
+    },
+    {
+     "id": "c076",
+     "name_zh": "潜帽鱼人",
+     "name_en": "Divetail",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 2625
+    },
+    {
+     "id": "c077",
+     "name_zh": "莲尾鱼",
+     "name_en": "Petalfin",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 3904
+    },
+    {
+     "id": "c078",
+     "name_zh": "黄雨衣骷髅",
+     "name_en": "Slickskull",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 3487
+    },
+    {
+     "id": "c079",
+     "name_zh": "桶腹蛮汉",
+     "name_en": "Drumgut",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 7045
+    }
+   ],
+   "source_sha256": "ad274302e42f9b0e"
+  },
+  {
+   "id": "09",
+   "title": "废土锈蚀怪物 · 第 09 批 Sprite Stacking 观察器",
+   "count": 10,
+   "id_range": "c080–c089",
+   "ids": [
+    "c080",
+    "c081",
+    "c082",
+    "c083",
+    "c084",
+    "c085",
+    "c086",
+    "c087",
+    "c088",
+    "c089"
+   ],
+   "tiers": {
+    "S": 4,
+    "M": 3,
+    "L": 2,
+    "XL": 1
+   },
+   "voxels": 141714,
+   "palette": "palette_D (20 colours)",
+   "viewer": "./batches/batch_09/viewer.html",
+   "viewer_bytes": 202052,
+   "contact_sheet": "./batches/batch_09/contact_sheet.webp",
+   "contact_thumb": "./batches/batch_09/contact_sheet_thumb.webp",
+   "thumb_size": [
+    720,
+    1168
+   ],
+   "source_sheet_size": [
+    1750,
+    2840
+   ],
+   "notes": [],
+   "monsters": [
+    {
+     "id": "c080",
+     "name_zh": "油泥团",
+     "name_en": "Gunkblob",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 6500
+    },
+    {
+     "id": "c081",
+     "name_zh": "阀门滴",
+     "name_en": "Valvedrip",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 6846
+    },
+    {
+     "id": "c082",
+     "name_zh": "轮胎龟仔",
+     "name_en": "Tireback",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 6610
+    },
+    {
+     "id": "c083",
+     "name_zh": "腐臭花",
+     "name_en": "Stenchbloom",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 8070
+    },
+    {
+     "id": "c084",
+     "name_zh": "铁腹蝌蚪",
+     "name_en": "Steelpole",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 14472
+    },
+    {
+     "id": "c085",
+     "name_zh": "脊椎虫",
+     "name_en": "Spinecrawler",
+     "tier": "M",
+     "layers": 40,
+     "voxels": 6626
+    },
+    {
+     "id": "c086",
+     "name_zh": "鸵爪凶鸟",
+     "name_en": "Razorstrich",
+     "tier": "L",
+     "layers": 48,
+     "voxels": 8834
+    },
+    {
+     "id": "c087",
+     "name_zh": "花斑胶牛",
+     "name_en": "Patchcow",
+     "tier": "L",
+     "layers": 48,
+     "voxels": 21198
+    },
+    {
+     "id": "c088",
+     "name_zh": "储罐蛙",
+     "name_en": "Tankfrog",
+     "tier": "XL",
+     "layers": 56,
+     "voxels": 56388
+    },
+    {
+     "id": "c089",
+     "name_zh": "灯芯火仔",
+     "name_en": "Wickling",
+     "tier": "S",
+     "layers": 32,
+     "voxels": 6170
+    }
+   ],
+   "source_sha256": "8352347104abc545"
+  }
+ ]
+}
