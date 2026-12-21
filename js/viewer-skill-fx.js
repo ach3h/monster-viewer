@@ -1,27 +1,17 @@
-/*!
- * Wasteland Monster Viewer - patch-gg/pixelfx (MIT) Skill VFX Preview Plugin
- * Covers all 139 monsters (c000-c138) across batch_01..batch_14.
- */
+/* 3D Voxel Sprite-Stacking Skill VFX Preview for all 14 Monster Viewers (strict palette_D 20 colors) */
 (function () {
   "use strict";
-  if (window.__VIEWER_SKILL_FX_INIT) return;
-  window.__VIEWER_SKILL_FX_INIT = true;
+  if (window.__VIEWER_FX_LOADED) return;
+  window.__VIEWER_FX_LOADED = true;
 
-  var PALS = {"fire":["#3b0c06","#8c1e0c","#d94e14","#ff8e24","#ffd94a","#fff9d6"],"bluefire":["#0a1538","#16367a","#2674c8","#4ec8f5","#b8f4ff","#ffffff"],"lightning":["#14103a","#332a8a","#5c68e0","#8ec4ff","#d9f4ff","#ffffff"],"redvolt":["#360812","#8a1228","#e02c44","#ff7a66","#ffd2a6","#ffffff"],"ice":["#0b2238","#184e78","#2e96c8","#74d8f5","#ccf4ff","#ffffff"],"water":["#082038","#104c78","#2288b8","#5ecae8","#c2f2ff","#ffffff"],"acid":["#10260c","#265c18","#50a822","#9be632","#dcff8a","#f8ffe0"],"shadow":["#12081c","#34144c","#6c248c","#a848d4","#e0a2ff","#fff0ff"],"gold":["#3a2008","#884e10","#d48c1c","#ffd038","#fff09c","#ffffff"],"steel":["#1c2028","#424a58","#788498","#b4c2d8","#e2ecfa","#ffffff"],"steam":["#2c2624","#5c524c","#988c82","#cec4ba","#f0eae4","#ffffff"],"holy":["#3c2408","#966014","#e8a828","#ffe066","#fff6b8","#ffffff"]};
-  var MONS = {"c100":{"n":"火焰环","ka":"Fire Magic Ⅲ","fx":"fire/fire-ring","af":"fire/fire-breath","df":"","dn":"","ef":"explosions/small-explosion","p":"fire","s":0.44,"t":"M"},"c101":{"n":"烟囱烈焰","ka":"Fire Magic Ⅳ","fx":"fire/flame-pillar","af":"fire/fire-breath","df":"","dn":"","ef":"explosions/big-explosion","p":"fire","s":0.48,"t":"L"},"c102":{"n":"火山喷发","ka":"Fire Magic Ⅴ","fx":"fire/fire-ring","af":"impacts/ground-slam","df":"","dn":"","ef":"explosions/big-explosion","p":"fire","s":0.48,"t":"L"},"c103":{"n":"炭火冲撞","ka":"4-Hit Attack","fx":"fire/fire-ring","af":"fire/fire-breath","df":"","dn":"","ef":"explosions/big-explosion","p":"fire","s":0.54,"t":"XL"},"c104":{"n":"幽灵暗爆","ka":"Dodge UP","fx":"shadow/dark-explosion","af":"shadow/dark-explosion","df":"arcane/blink-out","dn":"幽影闪避","ef":"shadow/dark-explosion","p":"bluefire","s":0.42,"t":"S"},"c105":{"n":"液压暴拳","ka":"Counter","fx":"melee/hammer-smash","af":"impacts/crit-hit","df":"impacts/parry","dn":"活塞反击","ef":"explosions/small-explosion","p":"fire","s":0.44,"t":"M"},"c106":{"n":"天雷降临","ka":"Lightning Magic Ⅳ","fx":"lightning/lightning-strike","af":"lightning/thunderclap","df":"","dn":"","ef":"explosions/plasma-explosion","p":"lightning","s":0.44,"t":"M"},"c107":{"n":"高压水炮","ka":"3-Hit Attack","fx":"water/water-jet","af":"water/splash","df":"","dn":"","ef":"explosions/small-explosion","p":"water","s":0.46,"t":"M"},"c108":{"n":"铁管旋风","ka":"Full Reflect","fx":"melee/spin-slash","af":"melee/heavy-cleave","df":"scifi/force-field","dn":"全反射盾","ef":"explosions/small-explosion","p":"steel","s":0.44,"t":"M"},"c109":{"n":"幻影突袭","ka":"Dodge UP","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","p":"acid","s":0.44,"t":"M"},"c110":{"n":"格挡反击","ka":"Counter","fx":"melee/hammer-smash","af":"melee/sword-slash","df":"impacts/parry","dn":"招架反击","ef":"explosions/small-explosion","p":"gold","s":0.44,"t":"M"},"c111":{"n":"狂犬利爪","ka":"Dodge UP","fx":"melee/claw-swipe","af":"melee/double-slash","df":"arcane/blink-out","dn":"敏捷闪避","ef":"explosions/small-explosion","p":"fire","s":0.44,"t":"M"},"c112":{"n":"幻影突袭","ka":"Dodge UP","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","p":"acid","s":0.44,"t":"M"},"c113":{"n":"狂乱连击","ka":"3-Hit Attack","fx":"melee/double-slash","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","p":"fire","s":0.44,"t":"M"},"c114":{"n":"重劈直击","ka":"Direct Attack Ⅰ","fx":"melee/heavy-cleave","af":"melee/hammer-smash","df":"","dn":"","ef":"explosions/small-explosion","p":"gold","s":0.44,"t":"M"},"c115":{"n":"震荡波","ka":"Area Attack Ⅱ","fx":"scifi/emp-blast","af":"impacts/ground-slam","df":"","dn":"","ef":"explosions/small-explosion","p":"gold","s":0.44,"t":"M"},"c116":{"n":"狂乱连击","ka":"4-Hit Attack","fx":"melee/double-slash","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","p":"fire","s":0.44,"t":"M"},"c117":{"n":"雷鸣声波","ka":"Lightning Magic Ⅳ","fx":"lightning/thunderclap","af":"scifi/emp-blast","df":"","dn":"","ef":"explosions/plasma-explosion","p":"gold","s":0.44,"t":"M"},"c118":{"n":"狂乱连击","ka":"5-Hit Attack","fx":"melee/double-slash","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","p":"fire","s":0.44,"t":"M"},"c119":{"n":"圣光修复","ka":"Heal Maddy","fx":"holy/heal-aoe","af":"explosions/plasma-explosion","df":"","dn":"","ef":"explosions/small-explosion","p":"holy","s":0.44,"t":"M"},"c120":{"n":"铁砧重锤","ka":"Counter","fx":"melee/hammer-smash","af":"melee/heavy-cleave","df":"impacts/parry","dn":"铁砧反击","ef":"explosions/small-explosion","p":"gold","s":0.44,"t":"M"},"c121":{"n":"提灯电弧","ka":"Half Reflect","fx":"lightning/zap-hit","af":"lightning/zap-hit","df":"impacts/shield-block","dn":"提灯半反","ef":"explosions/small-explosion","p":"gold","s":0.44,"t":"M"},"c122":{"n":"灼热铁钳","ka":"Fire Magic Ⅳ","fx":"fire/fireball","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","p":"fire","s":0.44,"t":"M"},"c123":{"n":"焊弧雷击","ka":"Lightning Magic Ⅳ","fx":"lightning/lightning-strike","af":"melee/hammer-smash","df":"","dn":"","ef":"explosions/plasma-explosion","p":"lightning","s":0.44,"t":"M"},"c124":{"n":"惊吓强光","ka":"(none)","fx":"scifi/emp-blast","af":"lightning/zap-hit","df":"arcane/blink-out","dn":"闪光脱身","ef":"explosions/small-explosion","p":"gold","s":0.42,"t":"S"},"c125":{"n":"废土重击","ka":"(基础攻击)","fx":"melee/sword-slash","af":"impacts/crit-hit","df":"","dn":"","ef":"explosions/small-explosion","p":"fire","s":0.4,"t":"S"},"c126":{"n":"铁板突刺","ka":"(废土特化)","fx":"melee/sword-slash","af":"impacts/crit-hit","df":"impacts/shield-block","dn":"钢板格挡","ef":"explosions/small-explosion","p":"steel","s":0.42,"t":"S"},"c127":{"n":"铁牙撕咬","ka":"(废土特化)","fx":"melee/claw-swipe","af":"impacts/crit-hit","df":"","dn":"","ef":"explosions/smoke-bomb","p":"gold","s":0.46,"t":"L"},"c128":{"n":"铁门重斩","ka":"(废土特化)","fx":"melee/heavy-cleave","af":"melee/sword-slash","df":"impacts/shield-block","dn":"铁盾格挡","ef":"explosions/small-explosion","p":"steel","s":0.48,"t":"L"},"c129":{"n":"齿轮秘能","ka":"(none)","fx":"lightning/chain-lightning","af":"lightning/zap-hit","df":"scifi/force-field","dn":"齿轮力场","ef":"explosions/plasma-explosion","p":"gold","s":0.48,"t":"L"},"c130":{"n":"废土重击","ka":"(基础攻击)","fx":"melee/sword-slash","af":"impacts/crit-hit","df":"","dn":"","ef":"explosions/big-explosion","p":"fire","s":0.48,"t":"L"},"c131":{"n":"冰霜号令","ka":"Ice Magic Ⅱ","fx":"ice/frost-nova","af":"ice/ice-spikes","df":"","dn":"","ef":"explosions/plasma-explosion","p":"ice","s":0.48,"t":"L"},"c132":{"n":"电磁广播","ka":"Area Attack Ⅲ","fx":"scifi/emp-blast","af":"lightning/zap-hit","df":"","dn":"","ef":"explosions/plasma-explosion","p":"acid","s":0.5,"t":"L"},"c133":{"n":"路牌二连斩","ka":"Perfect Dodge","fx":"melee/double-slash","af":"melee/sword-slash","df":"arcane/blink-out","dn":"完美闪避","ef":"explosions/small-explosion","p":"gold","s":0.48,"t":"L"},"c134":{"n":"暗影反制","ka":"Full Reflect","fx":"shadow/dark-explosion","af":"melee/claw-swipe","df":"scifi/force-field","dn":"暗影全反","ef":"shadow/dark-explosion","p":"shadow","s":0.48,"t":"L"},"c135":{"n":"履带重炮","ka":"4-Hit Attack","fx":"fire/fireball","af":"explosions/small-explosion","df":"","dn":"","ef":"explosions/big-explosion","p":"fire","s":0.48,"t":"L"},"c136":{"n":"雷霆王座","ka":"Lightning Magic Ⅲ","fx":"lightning/thunderclap","af":"lightning/lightning-strike","df":"","dn":"","ef":"explosions/plasma-explosion","p":"redvolt","s":0.56,"t":"XL"},"c137":{"n":"锅炉熔瀑","ka":"Fire Magic Ⅴ","fx":"fire/flame-pillar","af":"fire/fire-ring","df":"","dn":"","ef":"explosions/big-explosion","p":"bluefire","s":0.56,"t":"XL"},"c138":{"n":"惊喜星爆","ka":"Area Attack Ⅲ","fx":"explosions/plasma-explosion","af":"holy/heal-aoe","df":"","dn":"","ef":"explosions/plasma-explosion","p":"holy","s":0.42,"t":"S"},"c000":{"n":"幻影突袭","ka":"Perfect Dodge","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","p":"acid","s":0.4,"t":"S"},"c001":{"n":"格挡反击","ka":"Parry","fx":"melee/hammer-smash","af":"melee/sword-slash","df":"impacts/parry","dn":"招架反击","ef":"explosions/small-explosion","p":"gold","s":0.4,"t":"S"},"c002":{"n":"格挡反击","ka":"Counter","fx":"melee/hammer-smash","af":"melee/sword-slash","df":"impacts/parry","dn":"招架反击","ef":"explosions/small-explosion","p":"gold","s":0.4,"t":"S"},"c003":{"n":"电弧冲击","ka":"Lightning Magic Ⅰ","fx":"lightning/chain-lightning","af":"lightning/zap-hit","df":"","dn":"","ef":"explosions/small-explosion","p":"lightning","s":0.4,"t":"S"},"c004":{"n":"幻影突袭","ka":"Dodge UP","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","p":"acid","s":0.4,"t":"S"},"c005":{"n":"格挡反击","ka":"Counter","fx":"melee/hammer-smash","af":"melee/sword-slash","df":"impacts/parry","dn":"招架反击","ef":"explosions/small-explosion","p":"gold","s":0.4,"t":"S"},"c006":{"n":"要害暴击","ka":"Critical UP","fx":"impacts/crit-hit","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","p":"redvolt","s":0.4,"t":"S"},"c007":{"n":"幻影突袭","ka":"Perfect Dodge","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","p":"acid","s":0.4,"t":"S"},"c008":{"n":"二连斩","ka":"2-Hit Attack","fx":"melee/double-slash","af":"melee/sword-slash","df":"","dn":"","ef":"explosions/small-explosion","p":"steel","s":0.44,"t":"M"},"c009":{"n":"火焰环","ka":"Fire Magic Ⅰ","fx":"fire/fire-ring","af":"fire/fire-breath","df":"","dn":"","ef":"explosions/small-explosion","p":"fire","s":0.44,"t":"M"},"c010":{"n":"要害暴击","ka":"Critical UP","fx":"impacts/crit-hit","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","p":"redvolt","s":0.44,"t":"M"},"c011":{"n":"旋风范围斩","ka":"Area Attack Ⅰ","fx":"melee/spin-slash","af":"impacts/ground-slam","df":"","dn":"","ef":"explosions/small-explosion","p":"steel","s":0.44,"t":"M"},"c012":{"n":"要害暴击","ka":"Critical UP","fx":"impacts/crit-hit","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","p":"redvolt","s":0.44,"t":"M"},"c013":{"n":"重劈直击","ka":"Direct Attack Ⅰ","fx":"melee/heavy-cleave","af":"melee/hammer-smash","df":"","dn":"","ef":"explosions/big-explosion","p":"gold","s":0.48,"t":"L"},"c014":{"n":"旋风范围斩","ka":"Area Attack Ⅰ","fx":"melee/spin-slash","af":"impacts/ground-slam","df":"","dn":"","ef":"explosions/big-explosion","p":"steel","s":0.54,"t":"XL"},"c015":{"n":"铁盾反震","ka":"Half Reflect","fx":"impacts/shield-block","af":"melee/heavy-cleave","df":"impacts/shield-block","dn":"半反射盾","ef":"explosions/small-explosion","p":"steel","s":0.4,"t":"S"},"c016":{"n":"幻影突袭","ka":"Dodge UP","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","p":"acid","s":0.4,"t":"S"},"c017":{"n":"重劈直击","ka":"Direct Attack Ⅰ","fx":"melee/heavy-cleave","af":"melee/hammer-smash","df":"","dn":"","ef":"explosions/small-explosion","p":"gold","s":0.4,"t":"S"},"c018":{"n":"格挡反击","ka":"Parry","fx":"melee/hammer-smash","af":"melee/sword-slash","df":"impacts/parry","dn":"招架反击","ef":"explosions/small-explosion","p":"gold","s":0.4,"t":"S"},"c019":{"n":"幻影突袭","ka":"Dodge UP","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","p":"acid","s":0.4,"t":"S"},"c020":{"n":"要害暴击","ka":"Critical UP","fx":"impacts/crit-hit","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","p":"redvolt","s":0.4,"t":"S"},"c021":{"n":"幻影突袭","ka":"Perfect Dodge","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","p":"acid","s":0.4,"t":"S"},"c022":{"n":"幻影突袭","ka":"Dodge UP","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","p":"acid","s":0.44,"t":"M"},"c023":{"n":"幻影突袭","ka":"Perfect Dodge","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","p":"acid","s":0.44,"t":"M"},"c024":{"n":"格挡反击","ka":"Counter","fx":"melee/hammer-smash","af":"melee/sword-slash","df":"impacts/parry","dn":"招架反击","ef":"explosions/small-explosion","p":"gold","s":0.44,"t":"M"},"c025":{"n":"二连斩","ka":"2-Hit Attack","fx":"melee/double-slash","af":"melee/sword-slash","df":"","dn":"","ef":"explosions/small-explosion","p":"steel","s":0.44,"t":"M"},"c026":{"n":"铁盾反震","ka":"Half Reflect","fx":"impacts/shield-block","af":"melee/heavy-cleave","df":"impacts/shield-block","dn":"半反射盾","ef":"explosions/big-explosion","p":"steel","s":0.48,"t":"L"},"c027":{"n":"旋风范围斩","ka":"Area Attack Ⅰ","fx":"melee/spin-slash","af":"impacts/ground-slam","df":"","dn":"","ef":"explosions/big-explosion","p":"steel","s":0.54,"t":"XL"},"c028":{"n":"幻影突袭","ka":"Perfect Dodge","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","p":"acid","s":0.4,"t":"S"},"c029":{"n":"狂乱连击","ka":"3-Hit Attack","fx":"melee/double-slash","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","p":"fire","s":0.4,"t":"S"},"c030":{"n":"要害暴击","ka":"Critical UP","fx":"impacts/crit-hit","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","p":"redvolt","s":0.4,"t":"S"},"c031":{"n":"格挡反击","ka":"Parry","fx":"melee/hammer-smash","af":"melee/sword-slash","df":"impacts/parry","dn":"招架反击","ef":"explosions/small-explosion","p":"gold","s":0.4,"t":"S"},"c032":{"n":"二连斩","ka":"2-Hit Attack","fx":"melee/double-slash","af":"melee/sword-slash","df":"","dn":"","ef":"explosions/small-explosion","p":"steel","s":0.4,"t":"S"},"c033":{"n":"铁盾反震","ka":"Half Reflect","fx":"impacts/shield-block","af":"melee/heavy-cleave","df":"impacts/shield-block","dn":"半反射盾","ef":"explosions/small-explosion","p":"steel","s":0.4,"t":"S"},"c034":{"n":"重劈直击","ka":"Direct Attack Ⅰ","fx":"melee/heavy-cleave","af":"melee/hammer-smash","df":"","dn":"","ef":"explosions/small-explosion","p":"gold","s":0.4,"t":"S"},"c035":{"n":"二连斩","ka":"2-Hit Attack","fx":"melee/double-slash","af":"melee/sword-slash","df":"","dn":"","ef":"explosions/small-explosion","p":"steel","s":0.44,"t":"M"},"c036":{"n":"格挡反击","ka":"Counter","fx":"melee/hammer-smash","af":"melee/sword-slash","df":"impacts/parry","dn":"招架反击","ef":"explosions/small-explosion","p":"gold","s":0.44,"t":"M"},"c037":{"n":"电弧冲击","ka":"Lightning Magic Ⅰ","fx":"lightning/chain-lightning","af":"lightning/zap-hit","df":"","dn":"","ef":"explosions/small-explosion","p":"lightning","s":0.44,"t":"M"},"c038":{"n":"火焰环","ka":"Fire Magic Ⅰ","fx":"fire/fire-ring","af":"fire/fire-breath","df":"","dn":"","ef":"explosions/small-explosion","p":"fire","s":0.44,"t":"M"},"c039":{"n":"要害暴击","ka":"Critical UP","fx":"impacts/crit-hit","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","p":"redvolt","s":0.44,"t":"M"},"c040":{"n":"重劈直击","ka":"Direct Attack Ⅰ","fx":"melee/heavy-cleave","af":"melee/hammer-smash","df":"","dn":"","ef":"explosions/small-explosion","p":"gold","s":0.44,"t":"M"},"c041":{"n":"旋风范围斩","ka":"Area Attack Ⅰ","fx":"melee/spin-slash","af":"impacts/ground-slam","df":"","dn":"","ef":"explosions/big-explosion","p":"steel","s":0.48,"t":"L"},"c042":{"n":"格挡反击","ka":"Counter","fx":"melee/hammer-smash","af":"melee/sword-slash","df":"impacts/parry","dn":"招架反击","ef":"explosions/big-explosion","p":"gold","s":0.48,"t":"L"},"c043":{"n":"重劈直击","ka":"Direct Attack Ⅰ","fx":"melee/heavy-cleave","af":"melee/hammer-smash","df":"","dn":"","ef":"explosions/big-explosion","p":"gold","s":0.54,"t":"XL"},"c044":{"n":"熔炉吐息","ka":"Fire Magic Ⅲ","fx":"fire/fire-breath","af":"fire/flame-pillar","df":"","dn":"","ef":"explosions/big-explosion","p":"fire","s":0.54,"t":"XL"},"c045":{"n":"二连斩","ka":"2-Hit Attack","fx":"melee/double-slash","af":"melee/sword-slash","df":"","dn":"","ef":"explosions/small-explosion","p":"steel","s":0.4,"t":"S"},"c046":{"n":"格挡反击","ka":"Parry","fx":"melee/hammer-smash","af":"melee/sword-slash","df":"impacts/parry","dn":"招架反击","ef":"explosions/small-explosion","p":"gold","s":0.4,"t":"S"},"c047":{"n":"要害暴击","ka":"Critical UP","fx":"impacts/crit-hit","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","p":"redvolt","s":0.4,"t":"S"},"c048":{"n":"格挡反击","ka":"Counter","fx":"melee/hammer-smash","af":"melee/sword-slash","df":"impacts/parry","dn":"招架反击","ef":"explosions/small-explosion","p":"gold","s":0.4,"t":"S"},"c049":{"n":"二连斩","ka":"2-Hit Attack","fx":"melee/double-slash","af":"melee/sword-slash","df":"","dn":"","ef":"explosions/small-explosion","p":"steel","s":0.4,"t":"S"},"c050":{"n":"重劈直击","ka":"Direct Attack Ⅰ","fx":"melee/heavy-cleave","af":"melee/hammer-smash","df":"","dn":"","ef":"explosions/small-explosion","p":"gold","s":0.4,"t":"S"},"c051":{"n":"铁盾反震","ka":"Half Reflect","fx":"impacts/shield-block","af":"melee/heavy-cleave","df":"impacts/shield-block","dn":"半反射盾","ef":"explosions/small-explosion","p":"steel","s":0.4,"t":"S"},"c052":{"n":"重劈直击","ka":"Direct Attack Ⅰ","fx":"melee/heavy-cleave","af":"melee/hammer-smash","df":"","dn":"","ef":"explosions/small-explosion","p":"gold","s":0.44,"t":"M"},"c053":{"n":"寒冰尖刺","ka":"Ice Magic Ⅰ","fx":"ice/ice-spikes","af":"ice/frost-nova","df":"","dn":"","ef":"explosions/small-explosion","p":"ice","s":0.44,"t":"M"},"c054":{"n":"火焰环","ka":"Fire Magic Ⅰ","fx":"fire/fire-ring","af":"fire/fire-breath","df":"","dn":"","ef":"explosions/small-explosion","p":"fire","s":0.44,"t":"M"},"c055":{"n":"二连斩","ka":"2-Hit Attack","fx":"melee/double-slash","af":"melee/sword-slash","df":"","dn":"","ef":"explosions/small-explosion","p":"steel","s":0.44,"t":"M"},"c056":{"n":"幻影突袭","ka":"Perfect Dodge","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","p":"acid","s":0.44,"t":"M"},"c057":{"n":"全反射力场","ka":"Full Reflect","fx":"scifi/force-field","af":"explosions/plasma-explosion","df":"scifi/force-field","dn":"全反射盾","ef":"explosions/small-explosion","p":"bluefire","s":0.44,"t":"M"},"c058":{"n":"旋风范围斩","ka":"Area Attack Ⅰ","fx":"melee/spin-slash","af":"impacts/ground-slam","df":"","dn":"","ef":"explosions/big-explosion","p":"steel","s":0.48,"t":"L"},"c059":{"n":"狂乱连击","ka":"3-Hit Attack","fx":"melee/double-slash","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/big-explosion","p":"fire","s":0.48,"t":"L"},"c060":{"n":"毒牙暴击","ka":"Critical UP","fx":"nature/acid-splash","af":"impacts/crit-hit","df":"","dn":"","ef":"shadow/dark-explosion","p":"acid","s":0.54,"t":"XL"},"c061":{"n":"幻影突袭","ka":"Dodge UP","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","p":"acid","s":0.4,"t":"S"},"c062":{"n":"寒冰尖刺","ka":"Ice Magic Ⅰ","fx":"ice/ice-spikes","af":"ice/frost-nova","df":"","dn":"","ef":"explosions/small-explosion","p":"ice","s":0.4,"t":"S"},"c063":{"n":"寒冰尖刺","ka":"Ice Magic Ⅰ","fx":"ice/ice-spikes","af":"ice/frost-nova","df":"","dn":"","ef":"explosions/small-explosion","p":"ice","s":0.4,"t":"S"},"c064":{"n":"铁盾反震","ka":"Half Reflect","fx":"impacts/shield-block","af":"melee/heavy-cleave","df":"impacts/shield-block","dn":"半反射盾","ef":"explosions/small-explosion","p":"steel","s":0.4,"t":"S"},"c065":{"n":"寒冰尖刺","ka":"Ice Magic Ⅰ","fx":"ice/ice-spikes","af":"ice/frost-nova","df":"","dn":"","ef":"explosions/small-explosion","p":"ice","s":0.4,"t":"S"},"c066":{"n":"二连斩","ka":"2-Hit Attack","fx":"melee/double-slash","af":"melee/sword-slash","df":"","dn":"","ef":"explosions/small-explosion","p":"steel","s":0.4,"t":"S"},"c067":{"n":"电弧冲击","ka":"Lightning Magic Ⅰ","fx":"lightning/chain-lightning","af":"lightning/zap-hit","df":"","dn":"","ef":"explosions/small-explosion","p":"lightning","s":0.44,"t":"M"},"c068":{"n":"铁盾反震","ka":"Half Reflect","fx":"impacts/shield-block","af":"melee/heavy-cleave","df":"impacts/shield-block","dn":"半反射盾","ef":"explosions/small-explosion","p":"steel","s":0.44,"t":"M"},"c069":{"n":"格挡反击","ka":"Counter","fx":"melee/hammer-smash","af":"melee/sword-slash","df":"impacts/parry","dn":"招架反击","ef":"explosions/small-explosion","p":"gold","s":0.44,"t":"M"},"c070":{"n":"天雷降临","ka":"Lightning Magic Ⅲ","fx":"lightning/lightning-strike","af":"lightning/thunderclap","df":"","dn":"","ef":"explosions/plasma-explosion","p":"lightning","s":0.44,"t":"M"},"c071":{"n":"要害暴击","ka":"Critical UP","fx":"impacts/crit-hit","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","p":"redvolt","s":0.44,"t":"M"},"c072":{"n":"冰霜新星","ka":"Ice Magic Ⅲ","fx":"ice/frost-nova","af":"ice/ice-spikes","df":"","dn":"","ef":"explosions/big-explosion","p":"ice","s":0.48,"t":"L"},"c073":{"n":"白钢雷暴","ka":"Area Attack Ⅱ","fx":"lightning/chain-lightning","af":"melee/spin-slash","df":"","dn":"","ef":"explosions/plasma-explosion","p":"steel","s":0.54,"t":"XL"},"c074":{"n":"格挡反击","ka":"Parry","fx":"melee/hammer-smash","af":"melee/sword-slash","df":"impacts/parry","dn":"招架反击","ef":"explosions/small-explosion","p":"gold","s":0.4,"t":"S"},"c075":{"n":"蒸汽烟爆","ka":"Perfect Dodge","fx":"explosions/smoke-bomb","af":"fire/fire-breath","df":"arcane/blink-out","dn":"蒸汽闪避","ef":"explosions/small-explosion","p":"steam","s":0.42,"t":"S"},"c076":{"n":"要害暴击","ka":"Critical UP","fx":"impacts/crit-hit","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","p":"redvolt","s":0.4,"t":"S"},"c077":{"n":"全反射力场","ka":"Full Reflect","fx":"scifi/force-field","af":"explosions/plasma-explosion","df":"scifi/force-field","dn":"全反射盾","ef":"explosions/small-explosion","p":"bluefire","s":0.4,"t":"S"},"c078":{"n":"电弧冲击","ka":"Lightning Magic Ⅱ","fx":"lightning/chain-lightning","af":"lightning/zap-hit","df":"","dn":"","ef":"explosions/small-explosion","p":"lightning","s":0.4,"t":"S"},"c079":{"n":"冰霜新星","ka":"Ice Magic Ⅱ","fx":"ice/frost-nova","af":"ice/ice-spikes","df":"","dn":"","ef":"explosions/small-explosion","p":"ice","s":0.4,"t":"S"},"c080":{"n":"幻影突袭","ka":"Perfect Dodge","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","p":"acid","s":0.4,"t":"S"},"c081":{"n":"二连斩","ka":"2-Hit Attack","fx":"melee/double-slash","af":"melee/sword-slash","df":"","dn":"","ef":"explosions/small-explosion","p":"steel","s":0.4,"t":"S"},"c082":{"n":"电弧冲击","ka":"Lightning Magic Ⅱ","fx":"lightning/chain-lightning","af":"lightning/zap-hit","df":"","dn":"","ef":"explosions/small-explosion","p":"lightning","s":0.4,"t":"S"},"c083":{"n":"旋风范围斩","ka":"Area Attack Ⅰ","fx":"melee/spin-slash","af":"impacts/ground-slam","df":"","dn":"","ef":"explosions/small-explosion","p":"steel","s":0.44,"t":"M"},"c084":{"n":"天雷降临","ka":"Lightning Magic Ⅲ","fx":"lightning/lightning-strike","af":"lightning/thunderclap","df":"","dn":"","ef":"explosions/plasma-explosion","p":"lightning","s":0.44,"t":"M"},"c085":{"n":"骨镰连斩","ka":"4-Hit Attack","fx":"melee/double-slash","af":"nature/acid-splash","df":"","dn":"","ef":"explosions/small-explosion","p":"acid","s":0.44,"t":"M"},"c086":{"n":"重劈直击","ka":"Direct Attack Ⅱ","fx":"melee/heavy-cleave","af":"melee/hammer-smash","df":"","dn":"","ef":"explosions/big-explosion","p":"gold","s":0.48,"t":"L"},"c087":{"n":"震荡波","ka":"Area Attack Ⅱ","fx":"scifi/emp-blast","af":"impacts/ground-slam","df":"","dn":"","ef":"explosions/big-explosion","p":"gold","s":0.48,"t":"L"},"c088":{"n":"烈焰柱","ka":"Fire Magic Ⅳ","fx":"fire/flame-pillar","af":"fire/fireball","df":"","dn":"","ef":"explosions/big-explosion","p":"fire","s":0.54,"t":"XL"},"c089":{"n":"火焰环","ka":"Fire Magic Ⅰ","fx":"fire/fire-ring","af":"fire/fire-breath","df":"","dn":"","ef":"explosions/small-explosion","p":"fire","s":0.4,"t":"S"},"c090":{"n":"幻影突袭","ka":"Perfect Dodge","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","p":"acid","s":0.4,"t":"S"},"c091":{"n":"二连斩","ka":"2-Hit Attack","fx":"melee/double-slash","af":"melee/sword-slash","df":"","dn":"","ef":"explosions/small-explosion","p":"steel","s":0.4,"t":"S"},"c092":{"n":"电弧冲击","ka":"Lightning Magic Ⅱ","fx":"lightning/chain-lightning","af":"lightning/zap-hit","df":"","dn":"","ef":"explosions/small-explosion","p":"lightning","s":0.4,"t":"S"},"c093":{"n":"铁钩反杀","ka":"Counter","fx":"melee/sword-slash","af":"impacts/crit-hit","df":"impacts/parry","dn":"铁钩反击","ef":"explosions/small-explosion","p":"redvolt","s":0.42,"t":"S"},"c094":{"n":"火焰环","ka":"Fire Magic Ⅱ","fx":"fire/fire-ring","af":"fire/fire-breath","df":"","dn":"","ef":"explosions/small-explosion","p":"fire","s":0.4,"t":"S"},"c095":{"n":"火焰环","ka":"Fire Magic Ⅰ","fx":"fire/fire-ring","af":"fire/fire-breath","df":"","dn":"","ef":"explosions/small-explosion","p":"fire","s":0.4,"t":"S"},"c096":{"n":"狂乱连击","ka":"3-Hit Attack","fx":"melee/double-slash","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","p":"fire","s":0.44,"t":"M"},"c097":{"n":"火焰环","ka":"Fire Magic Ⅱ","fx":"fire/fire-ring","af":"fire/fire-breath","df":"","dn":"","ef":"explosions/small-explosion","p":"fire","s":0.44,"t":"M"},"c098":{"n":"火焰环","ka":"Fire Magic Ⅲ","fx":"fire/fire-ring","af":"fire/fire-breath","df":"","dn":"","ef":"explosions/small-explosion","p":"fire","s":0.44,"t":"M"},"c099":{"n":"旋风范围斩","ka":"Area Attack Ⅰ","fx":"melee/spin-slash","af":"impacts/ground-slam","df":"","dn":"","ef":"explosions/small-explosion","p":"steel","s":0.44,"t":"M"}};
-  var COLS = {
-    fire: "#ff9a3c", bluefire: "#5cd8ff", lightning: "#9ec8ff", redvolt: "#ff6e7a",
-    ice: "#7ee8ff", water: "#5ed2f0", acid: "#a8f048", shadow: "#d88cff",
-    gold: "#ffd84a", steel: "#cfe0f5", steam: "#e8dfd6", holy: "#fff08a"
-  };
+  var MONS = {"c100":{"n":"火焰环","fx":"fire/fire-ring","af":"fire/fire-breath","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c101":{"n":"烟囱烈焰","fx":"fire/flame-pillar","af":"fire/fire-breath","df":"","dn":"","ef":"explosions/big-explosion","sc":0.48,"tier":"L"},"c102":{"n":"火山喷发","fx":"fire/fire-ring","af":"impacts/ground-slam","df":"","dn":"","ef":"explosions/big-explosion","sc":0.48,"tier":"L"},"c103":{"n":"炭火冲撞","fx":"fire/fire-ring","af":"fire/fire-breath","df":"","dn":"","ef":"explosions/big-explosion","sc":0.54,"tier":"XL"},"c104":{"n":"幽灵暗爆","fx":"shadow/dark-explosion","af":"shadow/dark-explosion","df":"arcane/blink-out","dn":"幽影闪避","ef":"shadow/dark-explosion","sc":0.42,"tier":"S"},"c105":{"n":"液压暴拳","fx":"melee/hammer-smash","af":"impacts/crit-hit","df":"impacts/parry","dn":"活塞反击","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c106":{"n":"天雷降临","fx":"lightning/lightning-strike","af":"lightning/thunderclap","df":"","dn":"","ef":"explosions/plasma-explosion","sc":0.44,"tier":"M"},"c107":{"n":"高压水炮","fx":"water/water-jet","af":"water/splash","df":"","dn":"","ef":"explosions/small-explosion","sc":0.46,"tier":"M"},"c108":{"n":"铁管旋风","fx":"melee/spin-slash","af":"melee/heavy-cleave","df":"scifi/force-field","dn":"全反射盾","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c109":{"n":"幻影突袭","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c110":{"n":"格挡反击","fx":"melee/hammer-smash","af":"melee/sword-slash","df":"impacts/parry","dn":"招架反击","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c111":{"n":"狂犬利爪","fx":"melee/claw-swipe","af":"melee/double-slash","df":"arcane/blink-out","dn":"敏捷闪避","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c112":{"n":"幻影突袭","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c113":{"n":"狂乱连击","fx":"melee/double-slash","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c114":{"n":"重劈直击","fx":"melee/heavy-cleave","af":"melee/hammer-smash","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c115":{"n":"震荡波","fx":"scifi/emp-blast","af":"impacts/ground-slam","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c116":{"n":"狂乱连击","fx":"melee/double-slash","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c117":{"n":"雷鸣声波","fx":"lightning/thunderclap","af":"scifi/emp-blast","df":"","dn":"","ef":"explosions/plasma-explosion","sc":0.44,"tier":"M"},"c118":{"n":"狂乱连击","fx":"melee/double-slash","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c119":{"n":"圣光修复","fx":"holy/heal-aoe","af":"explosions/plasma-explosion","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c120":{"n":"铁砧重锤","fx":"melee/hammer-smash","af":"melee/heavy-cleave","df":"impacts/parry","dn":"铁砧反击","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c121":{"n":"提灯电弧","fx":"lightning/zap-hit","af":"lightning/zap-hit","df":"impacts/shield-block","dn":"提灯半反","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c122":{"n":"灼热铁钳","fx":"fire/fireball","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c123":{"n":"焊弧雷击","fx":"lightning/lightning-strike","af":"melee/hammer-smash","df":"","dn":"","ef":"explosions/plasma-explosion","sc":0.44,"tier":"M"},"c124":{"n":"惊吓强光","fx":"scifi/emp-blast","af":"lightning/zap-hit","df":"arcane/blink-out","dn":"闪光脱身","ef":"explosions/small-explosion","sc":0.42,"tier":"S"},"c125":{"n":"废土重击","fx":"melee/sword-slash","af":"impacts/crit-hit","df":"","dn":"","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c126":{"n":"铁板突刺","fx":"melee/sword-slash","af":"impacts/crit-hit","df":"impacts/shield-block","dn":"钢板格挡","ef":"explosions/small-explosion","sc":0.42,"tier":"S"},"c127":{"n":"铁牙撕咬","fx":"melee/claw-swipe","af":"impacts/crit-hit","df":"","dn":"","ef":"explosions/smoke-bomb","sc":0.46,"tier":"L"},"c128":{"n":"铁门重斩","fx":"melee/heavy-cleave","af":"melee/sword-slash","df":"impacts/shield-block","dn":"铁盾格挡","ef":"explosions/small-explosion","sc":0.48,"tier":"L"},"c129":{"n":"齿轮秘能","fx":"lightning/chain-lightning","af":"lightning/zap-hit","df":"scifi/force-field","dn":"齿轮力场","ef":"explosions/plasma-explosion","sc":0.48,"tier":"L"},"c130":{"n":"废土重击","fx":"melee/sword-slash","af":"impacts/crit-hit","df":"","dn":"","ef":"explosions/big-explosion","sc":0.48,"tier":"L"},"c131":{"n":"冰霜号令","fx":"ice/frost-nova","af":"ice/ice-spikes","df":"","dn":"","ef":"explosions/plasma-explosion","sc":0.48,"tier":"L"},"c132":{"n":"电磁广播","fx":"scifi/emp-blast","af":"lightning/zap-hit","df":"","dn":"","ef":"explosions/plasma-explosion","sc":0.5,"tier":"L"},"c133":{"n":"路牌二连斩","fx":"melee/double-slash","af":"melee/sword-slash","df":"arcane/blink-out","dn":"完美闪避","ef":"explosions/small-explosion","sc":0.48,"tier":"L"},"c134":{"n":"暗影反制","fx":"shadow/dark-explosion","af":"melee/claw-swipe","df":"scifi/force-field","dn":"暗影全反","ef":"shadow/dark-explosion","sc":0.48,"tier":"L"},"c135":{"n":"履带重炮","fx":"fire/fireball","af":"explosions/small-explosion","df":"","dn":"","ef":"explosions/big-explosion","sc":0.48,"tier":"L"},"c136":{"n":"雷霆王座","fx":"lightning/thunderclap","af":"lightning/lightning-strike","df":"","dn":"","ef":"explosions/plasma-explosion","sc":0.56,"tier":"XL"},"c137":{"n":"锅炉熔瀑","fx":"fire/flame-pillar","af":"fire/fire-ring","df":"","dn":"","ef":"explosions/big-explosion","sc":0.56,"tier":"XL"},"c138":{"n":"惊喜星爆","fx":"explosions/plasma-explosion","af":"holy/heal-aoe","df":"","dn":"","ef":"explosions/plasma-explosion","sc":0.42,"tier":"S"},"c000":{"n":"幻影突袭","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c001":{"n":"格挡反击","fx":"melee/hammer-smash","af":"melee/sword-slash","df":"impacts/parry","dn":"招架反击","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c002":{"n":"格挡反击","fx":"melee/hammer-smash","af":"melee/sword-slash","df":"impacts/parry","dn":"招架反击","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c003":{"n":"电弧冲击","fx":"lightning/chain-lightning","af":"lightning/zap-hit","df":"","dn":"","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c004":{"n":"幻影突袭","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c005":{"n":"格挡反击","fx":"melee/hammer-smash","af":"melee/sword-slash","df":"impacts/parry","dn":"招架反击","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c006":{"n":"要害暴击","fx":"impacts/crit-hit","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c007":{"n":"幻影突袭","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c008":{"n":"二连斩","fx":"melee/double-slash","af":"melee/sword-slash","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c009":{"n":"火焰环","fx":"fire/fire-ring","af":"fire/fire-breath","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c010":{"n":"要害暴击","fx":"impacts/crit-hit","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c011":{"n":"旋风范围斩","fx":"melee/spin-slash","af":"impacts/ground-slam","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c012":{"n":"要害暴击","fx":"impacts/crit-hit","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c013":{"n":"重劈直击","fx":"melee/heavy-cleave","af":"melee/hammer-smash","df":"","dn":"","ef":"explosions/big-explosion","sc":0.48,"tier":"L"},"c014":{"n":"旋风范围斩","fx":"melee/spin-slash","af":"impacts/ground-slam","df":"","dn":"","ef":"explosions/big-explosion","sc":0.54,"tier":"XL"},"c015":{"n":"铁盾反震","fx":"impacts/shield-block","af":"melee/heavy-cleave","df":"impacts/shield-block","dn":"半反射盾","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c016":{"n":"幻影突袭","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c017":{"n":"重劈直击","fx":"melee/heavy-cleave","af":"melee/hammer-smash","df":"","dn":"","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c018":{"n":"格挡反击","fx":"melee/hammer-smash","af":"melee/sword-slash","df":"impacts/parry","dn":"招架反击","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c019":{"n":"幻影突袭","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c020":{"n":"要害暴击","fx":"impacts/crit-hit","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c021":{"n":"幻影突袭","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c022":{"n":"幻影突袭","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c023":{"n":"幻影突袭","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c024":{"n":"格挡反击","fx":"melee/hammer-smash","af":"melee/sword-slash","df":"impacts/parry","dn":"招架反击","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c025":{"n":"二连斩","fx":"melee/double-slash","af":"melee/sword-slash","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c026":{"n":"铁盾反震","fx":"impacts/shield-block","af":"melee/heavy-cleave","df":"impacts/shield-block","dn":"半反射盾","ef":"explosions/big-explosion","sc":0.48,"tier":"L"},"c027":{"n":"旋风范围斩","fx":"melee/spin-slash","af":"impacts/ground-slam","df":"","dn":"","ef":"explosions/big-explosion","sc":0.54,"tier":"XL"},"c028":{"n":"幻影突袭","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c029":{"n":"狂乱连击","fx":"melee/double-slash","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c030":{"n":"要害暴击","fx":"impacts/crit-hit","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c031":{"n":"格挡反击","fx":"melee/hammer-smash","af":"melee/sword-slash","df":"impacts/parry","dn":"招架反击","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c032":{"n":"二连斩","fx":"melee/double-slash","af":"melee/sword-slash","df":"","dn":"","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c033":{"n":"铁盾反震","fx":"impacts/shield-block","af":"melee/heavy-cleave","df":"impacts/shield-block","dn":"半反射盾","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c034":{"n":"重劈直击","fx":"melee/heavy-cleave","af":"melee/hammer-smash","df":"","dn":"","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c035":{"n":"二连斩","fx":"melee/double-slash","af":"melee/sword-slash","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c036":{"n":"格挡反击","fx":"melee/hammer-smash","af":"melee/sword-slash","df":"impacts/parry","dn":"招架反击","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c037":{"n":"电弧冲击","fx":"lightning/chain-lightning","af":"lightning/zap-hit","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c038":{"n":"火焰环","fx":"fire/fire-ring","af":"fire/fire-breath","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c039":{"n":"要害暴击","fx":"impacts/crit-hit","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c040":{"n":"重劈直击","fx":"melee/heavy-cleave","af":"melee/hammer-smash","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c041":{"n":"旋风范围斩","fx":"melee/spin-slash","af":"impacts/ground-slam","df":"","dn":"","ef":"explosions/big-explosion","sc":0.48,"tier":"L"},"c042":{"n":"格挡反击","fx":"melee/hammer-smash","af":"melee/sword-slash","df":"impacts/parry","dn":"招架反击","ef":"explosions/big-explosion","sc":0.48,"tier":"L"},"c043":{"n":"重劈直击","fx":"melee/heavy-cleave","af":"melee/hammer-smash","df":"","dn":"","ef":"explosions/big-explosion","sc":0.54,"tier":"XL"},"c044":{"n":"熔炉吐息","fx":"fire/fire-breath","af":"fire/flame-pillar","df":"","dn":"","ef":"explosions/big-explosion","sc":0.54,"tier":"XL"},"c045":{"n":"二连斩","fx":"melee/double-slash","af":"melee/sword-slash","df":"","dn":"","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c046":{"n":"格挡反击","fx":"melee/hammer-smash","af":"melee/sword-slash","df":"impacts/parry","dn":"招架反击","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c047":{"n":"要害暴击","fx":"impacts/crit-hit","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c048":{"n":"格挡反击","fx":"melee/hammer-smash","af":"melee/sword-slash","df":"impacts/parry","dn":"招架反击","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c049":{"n":"二连斩","fx":"melee/double-slash","af":"melee/sword-slash","df":"","dn":"","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c050":{"n":"重劈直击","fx":"melee/heavy-cleave","af":"melee/hammer-smash","df":"","dn":"","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c051":{"n":"铁盾反震","fx":"impacts/shield-block","af":"melee/heavy-cleave","df":"impacts/shield-block","dn":"半反射盾","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c052":{"n":"重劈直击","fx":"melee/heavy-cleave","af":"melee/hammer-smash","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c053":{"n":"寒冰尖刺","fx":"ice/ice-spikes","af":"ice/frost-nova","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c054":{"n":"火焰环","fx":"fire/fire-ring","af":"fire/fire-breath","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c055":{"n":"二连斩","fx":"melee/double-slash","af":"melee/sword-slash","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c056":{"n":"幻影突袭","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c057":{"n":"全反射力场","fx":"scifi/force-field","af":"explosions/plasma-explosion","df":"scifi/force-field","dn":"全反射盾","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c058":{"n":"旋风范围斩","fx":"melee/spin-slash","af":"impacts/ground-slam","df":"","dn":"","ef":"explosions/big-explosion","sc":0.48,"tier":"L"},"c059":{"n":"狂乱连击","fx":"melee/double-slash","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/big-explosion","sc":0.48,"tier":"L"},"c060":{"n":"毒牙暴击","fx":"nature/acid-splash","af":"impacts/crit-hit","df":"","dn":"","ef":"shadow/dark-explosion","sc":0.54,"tier":"XL"},"c061":{"n":"幻影突袭","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c062":{"n":"寒冰尖刺","fx":"ice/ice-spikes","af":"ice/frost-nova","df":"","dn":"","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c063":{"n":"寒冰尖刺","fx":"ice/ice-spikes","af":"ice/frost-nova","df":"","dn":"","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c064":{"n":"铁盾反震","fx":"impacts/shield-block","af":"melee/heavy-cleave","df":"impacts/shield-block","dn":"半反射盾","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c065":{"n":"寒冰尖刺","fx":"ice/ice-spikes","af":"ice/frost-nova","df":"","dn":"","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c066":{"n":"二连斩","fx":"melee/double-slash","af":"melee/sword-slash","df":"","dn":"","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c067":{"n":"电弧冲击","fx":"lightning/chain-lightning","af":"lightning/zap-hit","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c068":{"n":"铁盾反震","fx":"impacts/shield-block","af":"melee/heavy-cleave","df":"impacts/shield-block","dn":"半反射盾","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c069":{"n":"格挡反击","fx":"melee/hammer-smash","af":"melee/sword-slash","df":"impacts/parry","dn":"招架反击","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c070":{"n":"天雷降临","fx":"lightning/lightning-strike","af":"lightning/thunderclap","df":"","dn":"","ef":"explosions/plasma-explosion","sc":0.44,"tier":"M"},"c071":{"n":"要害暴击","fx":"impacts/crit-hit","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c072":{"n":"冰霜新星","fx":"ice/frost-nova","af":"ice/ice-spikes","df":"","dn":"","ef":"explosions/big-explosion","sc":0.48,"tier":"L"},"c073":{"n":"白钢雷暴","fx":"lightning/chain-lightning","af":"melee/spin-slash","df":"","dn":"","ef":"explosions/plasma-explosion","sc":0.54,"tier":"XL"},"c074":{"n":"格挡反击","fx":"melee/hammer-smash","af":"melee/sword-slash","df":"impacts/parry","dn":"招架反击","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c075":{"n":"蒸汽烟爆","fx":"explosions/smoke-bomb","af":"fire/fire-breath","df":"arcane/blink-out","dn":"蒸汽闪避","ef":"explosions/small-explosion","sc":0.42,"tier":"S"},"c076":{"n":"要害暴击","fx":"impacts/crit-hit","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c077":{"n":"全反射力场","fx":"scifi/force-field","af":"explosions/plasma-explosion","df":"scifi/force-field","dn":"全反射盾","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c078":{"n":"电弧冲击","fx":"lightning/chain-lightning","af":"lightning/zap-hit","df":"","dn":"","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c079":{"n":"冰霜新星","fx":"ice/frost-nova","af":"ice/ice-spikes","df":"","dn":"","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c080":{"n":"幻影突袭","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c081":{"n":"二连斩","fx":"melee/double-slash","af":"melee/sword-slash","df":"","dn":"","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c082":{"n":"电弧冲击","fx":"lightning/chain-lightning","af":"lightning/zap-hit","df":"","dn":"","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c083":{"n":"旋风范围斩","fx":"melee/spin-slash","af":"impacts/ground-slam","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c084":{"n":"天雷降临","fx":"lightning/lightning-strike","af":"lightning/thunderclap","df":"","dn":"","ef":"explosions/plasma-explosion","sc":0.44,"tier":"M"},"c085":{"n":"骨镰连斩","fx":"melee/double-slash","af":"nature/acid-splash","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c086":{"n":"重劈直击","fx":"melee/heavy-cleave","af":"melee/hammer-smash","df":"","dn":"","ef":"explosions/big-explosion","sc":0.48,"tier":"L"},"c087":{"n":"震荡波","fx":"scifi/emp-blast","af":"impacts/ground-slam","df":"","dn":"","ef":"explosions/big-explosion","sc":0.48,"tier":"L"},"c088":{"n":"烈焰柱","fx":"fire/flame-pillar","af":"fire/fireball","df":"","dn":"","ef":"explosions/big-explosion","sc":0.54,"tier":"XL"},"c089":{"n":"火焰环","fx":"fire/fire-ring","af":"fire/fire-breath","df":"","dn":"","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c090":{"n":"幻影突袭","fx":"melee/claw-swipe","af":"melee/sword-slash","df":"arcane/blink-out","dn":"瞬步闪避","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c091":{"n":"二连斩","fx":"melee/double-slash","af":"melee/sword-slash","df":"","dn":"","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c092":{"n":"电弧冲击","fx":"lightning/chain-lightning","af":"lightning/zap-hit","df":"","dn":"","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c093":{"n":"铁钩反杀","fx":"melee/sword-slash","af":"impacts/crit-hit","df":"impacts/parry","dn":"铁钩反击","ef":"explosions/small-explosion","sc":0.42,"tier":"S"},"c094":{"n":"火焰环","fx":"fire/fire-ring","af":"fire/fire-breath","df":"","dn":"","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c095":{"n":"火焰环","fx":"fire/fire-ring","af":"fire/fire-breath","df":"","dn":"","ef":"explosions/small-explosion","sc":0.4,"tier":"S"},"c096":{"n":"狂乱连击","fx":"melee/double-slash","af":"melee/claw-swipe","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c097":{"n":"火焰环","fx":"fire/fire-ring","af":"fire/fire-breath","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c098":{"n":"火焰环","fx":"fire/fire-ring","af":"fire/fire-breath","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"},"c099":{"n":"旋风范围斩","fx":"melee/spin-slash","af":"impacts/ground-slam","df":"","dn":"","ef":"explosions/small-explosion","sc":0.44,"tier":"M"}};
 
-  var cache = new Map();
+  var models = {};
+  var ready = false;
   var active = [];
   var autoLink = true;
   var curCid = null;
-  var lastModeText = "";
-  var bakeBudget = 3;
-  var bakedCount = 0;
+  var lastMode = "";
   var playedCount = 0;
 
   var view = document.getElementById("view");
@@ -46,6 +36,7 @@
       if (baseCv.style.width && fxCv.style.width !== baseCv.style.width) fxCv.style.width = baseCv.style.width;
       if (baseCv.style.height && fxCv.style.height !== baseCv.style.height) fxCv.style.height = baseCv.style.height;
     }
+    fctx.imageSmoothingEnabled = false;
   }
   syncCanvas();
 
@@ -55,262 +46,281 @@
     return c;
   }
 
-  function getCache(fxId, palKey) {
-    var key = fxId + "|" + (palKey || "");
-    var e = cache.get(key);
-    if (e) return e;
-    var P = window.PIXELFX;
-    if (!P || !P.FX[fxId]) return null;
-    var mod = P.FX[fxId], meta = mod.meta || {};
-    var sz = meta.size || [128, 128], ori = meta.origin || [sz[0] / 2, sz[1] / 2];
-    var dur = Math.min(meta.duration || 1.2, meta.loop ? 1.25 : 2.1);
-    var fps = 15, total = Math.max(5, Math.ceil(dur * fps));
-    var opts = { x: ori[0], y: ori[1], seed: 1 };
-    if (palKey && PALS[palKey] && meta.options && Array.isArray(meta.options.palette)) {
-      opts.palette = PALS[palKey];
+  // Decode all 32 3D voxel slice strip sheets asynchronously
+  (function initVfx() {
+    var B = window.VOXEL_VFX;
+    if (!B || !B.VFX) return;
+    var entries = Object.keys(B.VFX);
+    var left = entries.length;
+    entries.forEach(function (fxId) {
+      var meta = B.VFX[fxId];
+      var im = new Image();
+      im.onload = function () {
+        var w = meta.w, h = meta.h, n = meta.n, nf = meta.frames, SW = w * n;
+        var frames = [];
+        var tmp = mkC(SW, h), tg = tmp.getContext("2d");
+        for (var f = 0; f < nf; f++) {
+          var c = mkC(SW, h), g = c.getContext("2d");
+          g.drawImage(im, 0, f * h, SW, h, 0, 0, SW, h);
+          tg.clearRect(0, 0, SW, h);
+          tg.drawImage(c, 0, 0);
+          var d = tg.getImageData(0, 0, SW, h).data;
+          var empty = new Uint8Array(n);
+          var top = 0;
+          for (var z = 0; z < n; z++) {
+            var any = 0;
+            for (var y = 0; y < h && !any; y++) {
+              for (var x = 0; x < w; x++) {
+                if (d[(y * SW + z * w + x) * 4 + 3] > 127) { any = 1; break; }
+              }
+            }
+            empty[z] = any ? 0 : 1;
+            if (any) top = z;
+          }
+          // Pre-build dark silhouette strip for crisp pedestal shadow
+          var sh = mkC(SW, h), sg = sh.getContext("2d");
+          sg.drawImage(c, 0, 0);
+          sg.globalCompositeOperation = "source-in";
+          sg.fillStyle = "rgba(20,13,10,0.42)";
+          sg.fillRect(0, 0, SW, h);
+          frames.push({ c: c, sh: sh, w: w, h: h, n: n, top: top, empty: empty });
+        }
+        models[fxId] = {
+          id: fxId, zh: meta.zh, w: w, h: h, n: n,
+          fps: meta.fps || 11, shadow: !!meta.shadow,
+          frames: frames, dur: (nf / (meta.fps || 11)) * 1.35
+        };
+        left--;
+        if (left <= 0) {
+          ready = true;
+          updateUiForMonster();
+        }
+      };
+      im.src = "data:image/png;base64," + meta.b64;
+    });
+  })();
+
+  function detectCid() {
+    var desc = document.getElementById("desc");
+    if (desc) {
+      var m = (desc.textContent || "").match(/c\d{3}/);
+      if (m) return m[0];
     }
-    e = {
-      key: key, fxId: fxId, mod: mod,
-      w: sz[0], h: sz[1], ox: ori[0], oy: ori[1],
-      fps: fps, dur: dur, total: total, frames: [],
-      fxInst: P.createFx(mod, opts),
-      fbuf: P.createFrame(sz[0], sz[1]),
-      rgba: new Uint8ClampedArray(sz[0] * sz[1] * 4),
-      next: 0, done: false
+    var onCard = document.querySelector(".card.on");
+    if (onCard) {
+      var m2 = (onCard.textContent || "").match(/c\d{3}/);
+      if (m2) return m2[0];
+    }
+    var first = document.querySelector(".card");
+    if (first) {
+      var m3 = (first.textContent || "").match(/c\d{3}/);
+      if (m3) return m3[0];
+    }
+    return "c001";
+  }
+
+  function getSkillInfo(cid) {
+    return MONS[cid] || {
+      n: "废土重击", fx: "melee/heavy-cleave", af: "melee/sword-slash",
+      df: "", dn: "", ef: "explosions/small-explosion", sc: 0.48, tier: "M"
     };
-    cache.set(key, e);
-    return e;
-  }
-
-  function getFrame(e, idx) {
-    var ti = idx < 0 ? 0 : idx >= e.total ? e.total - 1 : idx;
-    if (ti < e.frames.length) return e.frames[ti];
-    var P = window.PIXELFX;
-    while (e.next <= ti && !e.done && bakeBudget > 0) {
-      bakeBudget--;
-      e.fxInst.update(1 / e.fps);
-      P.clearFrame(e.fbuf);
-      e.fxInst.draw(e.fbuf);
-      P.composite(e.fbuf, e.rgba, null);
-      var c = mkC(e.w, e.h), g = c.getContext("2d");
-      var img = g.createImageData(e.w, e.h);
-      img.data.set(e.rgba);
-      g.putImageData(img, 0, 0);
-      e.frames.push(c);
-      e.next++;
-      bakedCount++;
-      if (e.next >= e.total) { e.done = true; e.fxInst = null; e.fbuf = null; e.rgba = null; }
-    }
-    return e.frames.length ? e.frames[Math.min(ti, e.frames.length - 1)] : null;
-  }
-
-  function getZoomFactor() {
-    var z = document.getElementById("zoom");
-    return z ? Math.max(0.5, Math.min(2.5, parseFloat(z.value) || 1)) : 1;
   }
 
   function isShowcase() {
+    var V = window.__viewer;
+    if (V && V.S) return !!V.S.showcase;
     var btn = document.getElementById("showcase");
     return !!(btn && btn.classList.contains("on"));
   }
 
-  function detectCid() {
-    var onCard = document.querySelector("#cards .card.on");
-    if (onCard) {
-      var m = onCard.textContent.match(/\bc\d{3}\b/);
-      if (m) return m[0];
-    }
-    var first = document.querySelector("#cards .card");
-    if (first) {
-      var m2 = first.textContent.match(/\bc\d{3}\b/);
-      if (m2) return m2[0];
-    }
-    return "c000";
+  // Inject right-sidebar controls
+  var sec = document.createElement("div");
+  sec.className = "sec";
+  sec.id = "vfxSec";
+  sec.innerHTML =
+    '<h3>体素技能特效（palette_D 3D）</h3>' +
+    '<div id="vfxMeta" style="font-size:11px;color:#c8c4b8;margin-bottom:6px;line-height:1.45">加载 3D 体素切片中…</div>' +
+    '<div class="g2" style="gap:5px;margin-bottom:5px">' +
+      '<button id="vfxCast" class="on" style="font-weight:700">✨ 释放技能 [F]</button>' +
+      '<button id="vfxAtk">⚔ 普攻</button>' +
+    '</div>' +
+    '<div class="g2" style="gap:5px;margin-bottom:6px">' +
+      '<button id="vfxDef" style="display:none">🛡 反制</button>' +
+      '<button id="vfxDie">💥 爆破</button>' +
+    '</div>' +
+    '<label style="display:flex;align-items:center;gap:6px;font-size:11px;color:#9a9a98;cursor:pointer">' +
+      '<input type="checkbox" id="vfxLink" checked> 动作联动（切攻击/受击/死亡自动触发）' +
+    '</label>';
+
+  var modesEl = document.getElementById("modes");
+  var targetSec = modesEl ? modesEl.closest(".sec") : null;
+  if (targetSec && targetSec.parentNode) {
+    targetSec.parentNode.insertBefore(sec, targetSec.nextSibling);
+  } else {
+    aside.appendChild(sec);
   }
 
-  function getSkillInfo(cid) {
-    return MONS[cid] || { n: "废土重击", ka: "", fx: "melee/sword-slash", af: "impacts/crit-hit", df: "", dn: "", ef: "explosions/small-explosion", p: "fire", s: 0.45, t: "M" };
+  var elMeta = document.getElementById("vfxMeta");
+  var elCast = document.getElementById("vfxCast");
+  var elAtk = document.getElementById("vfxAtk");
+  var elDef = document.getElementById("vfxDef");
+  var elDie = document.getElementById("vfxDie");
+  var elLink = document.getElementById("vfxLink");
+
+  function updateUiForMonster() {
+    var cid = detectCid();
+    curCid = cid;
+    var sk = getSkillInfo(cid);
+    var mdl = models[sk.fx];
+    var vfxZh = mdl ? mdl.zh : sk.fx;
+    elMeta.innerHTML =
+      '招牌：<b style="color:#ffd21a">' + sk.n + '</b> <span style="color:#8a6a4a">[' + vfxZh + ']</span><br>' +
+      '<span style="font-size:10px;color:#9a9a98">3D 切片：' + sk.fx + ' · 随镜头 360° 旋转/俯仰</span>';
+    if (sk.df) {
+      elDef.style.display = "";
+      elDef.textContent = "🛡 " + (sk.dn || "反制");
+    } else {
+      elDef.style.display = "none";
+    }
+  }
+
+  function spawnOne(fxId, lbl, ox, oy, oz, scaleMul, delay) {
+    var mdl = models[fxId];
+    if (!mdl) return false;
+    active.push({
+      mdl: mdl,
+      t: -(delay || 0),
+      dur: mdl.dur,
+      ox: ox || 0,
+      oy: oy || 0,
+      oz: oz || 0,
+      sc: scaleMul || 1.0,
+      lbl: lbl || ""
+    });
+    playedCount++;
+    return true;
   }
 
   function triggerFx(kind) {
-    syncCanvas();
-    var w = fxCv.width, h = fxCv.height;
-    if (!w || !h) return;
-    if (isShowcase()) {
-      // Showcase mode: fire 3 representative monster skills across the platform
-      var cards = Array.prototype.slice.call(document.querySelectorAll("#cards .card"));
-      var picks = cards.slice(0, Math.min(4, cards.length));
-      picks.forEach(function (card, idx) {
-        var m = card.textContent.match(/\bc\d{3}\b/);
-        var sk = getSkillInfo(m ? m[0] : "c000");
-        var fxId = kind === "atk" ? sk.af : kind === "die" ? sk.ef : (kind === "def" && sk.df ? sk.df : sk.fx);
-        var e = getCache(fxId, sk.p);
-        if (!e) return;
-        playedCount++;
-        var rx = 0.25 + (idx / Math.max(1, picks.length - 1)) * 0.5;
-        var ry = 0.54 + (idx % 2 ? 0.08 : -0.04);
-        active.push({ e: e, t: -idx * 0.12, dur: e.dur, rx: rx, ry: ry, sc: sk.s * 1.15, lbl: sk.n, col: COLS[sk.p] || "#ffd21a" });
-      });
-      return;
-    }
+    if (!ready) return false;
     var cid = detectCid();
     var sk = getSkillInfo(cid);
-    var fxId = sk.fx, lbl = sk.n;
-    if (kind === "atk") { fxId = sk.af; lbl = sk.n + " · 普攻"; }
-    else if (kind === "def" && sk.df) { fxId = sk.df; lbl = sk.dn || "反制触发"; }
-    else if (kind === "die") { fxId = sk.ef; lbl = "解体爆破"; }
-    var e = getCache(fxId, sk.p);
-    if (!e) return;
-    if (active.length >= 6) active.shift();
-    playedCount++;
-    // Scale proportionally to viewer canvas resolution (~160-320 logical px)
-    var baseScale = Math.max(0.55, Math.min(1.6, (Math.min(w, h) / 180) * sk.s * 1.65));
-    active.push({
-      e: e, t: 0, dur: e.dur,
-      rx: 0.5, ry: 0.60,
-      sc: baseScale,
-      lbl: lbl,
-      col: COLS[sk.p] || "#ffd21a"
-    });
+    var scBase = sk.tier === "XL" ? 1.55 : sk.tier === "L" ? 1.38 : sk.tier === "S" ? 1.08 : 1.24;
+
+    if (isShowcase()) {
+      // Showcase mode: stagger 5 voxel VFX across the pedestal
+      var pts = [[-22, -16], [22, -16], [0, 0], [-20, 18], [20, 18]];
+      var ids = [sk.fx, sk.af, "explosions/big-explosion", "lightning/thunderclap", "ice/frost-nova"];
+      for (var i = 0; i < pts.length; i++) {
+        spawnOne(ids[i], i === 2 ? sk.n : "", pts[i][0], pts[i][1], 0, 0.95, i * 0.1);
+      }
+      return true;
+    }
+
+    if (kind === "atk") {
+      return spawnOne(sk.af, "普攻", 0, 8, 2, scBase * 0.95, 0);
+    } else if (kind === "def" && sk.df) {
+      return spawnOne(sk.df, sk.dn || "反制", 0, 0, 0, scBase * 1.05, 0);
+    } else if (kind === "die") {
+      return spawnOne(sk.ef, "爆破", 0, 0, 0, scBase * 1.15, 0);
+    } else {
+      var isFront = /slash|cleave|swipe|breath|water-jet|fireball|shield-block|flame-pillar|ice-spikes|lightning-strike/.test(sk.fx);
+      return spawnOne(sk.fx, sk.n, 0, isFront ? 10 : 0, 0, scBase * 1.05, 0);
+    }
   }
 
-  // Inject UI section into <aside> right before "视角切换"
-  var style = document.createElement("style");
-  style.textContent =
-    ".sfx-box{background:rgba(16,11,8,.65);border:1px solid #4a2c1a;border-radius:3px;padding:7px 8px;margin-top:4px}" +
-    ".sfx-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px}" +
-    ".sfx-name{font-weight:bold;font-size:13px;color:#ffd21a}" +
-    ".sfx-ka{font-size:10px;color:#c9b8a3;background:#2f251e;border:1px solid #5a4230;border-radius:2px;padding:1px 5px}" +
-    ".sfx-id{font-size:10px;color:#9c8b7a;font-family:ui-monospace,monospace;margin-bottom:6px;word-break:break-all}" +
-    ".sfx-btns{display:flex;flex-wrap:wrap;gap:5px}" +
-    ".sfx-btns button{flex:1 1 auto;font-size:12px}" +
-    ".sfx-cast{background:linear-gradient(#b8481a,#7a260c)!important;border-color:#ff9e4a!important;color:#fff5d6!important;font-weight:bold}";
-  document.head.appendChild(style);
-
-  var h3 = document.createElement("h3");
-  h3.innerHTML = '技能特效（pixelfx · <kbd>F</kbd>）';
-  var box = document.createElement("div");
-  box.className = "sfx-box";
-  box.id = "skillFxPanel";
-  box.innerHTML =
-    '<div class="sfx-top"><span class="sfx-name" id="sfxName">--</span><span class="sfx-ka" id="sfxKa">--</span></div>' +
-    '<div class="sfx-id" id="sfxId">patch-gg/pixelfx</div>' +
-    '<div class="sfx-btns">' +
-      '<button id="sfxCast" class="sfx-cast">✨ 释放技能 [F]</button>' +
-      '<button id="sfxAtk">⚔ 普攻</button>' +
-      '<button id="sfxDef" style="display:none">🛡 反制</button>' +
-      '<button id="sfxDie">💥 爆破</button>' +
-    '</div>' +
-    '<label class="chk" style="margin-top:6px"><input type="checkbox" id="sfxAuto" checked> 切「攻击/击退/死亡」自动播特效</label>';
-
-  // Insert before the 视角切换 h3 if found, else append to aside
-  var targetH3 = null;
-  var h3s = aside.querySelectorAll("h3");
-  for (var i = 0; i < h3s.length; i++) {
-    if (h3s[i].textContent.indexOf("视角") !== -1) { targetH3 = h3s[i]; break; }
-  }
-  if (targetH3) {
-    aside.insertBefore(h3, targetH3);
-    aside.insertBefore(box, targetH3);
-  } else {
-    aside.appendChild(h3);
-    aside.appendChild(box);
-  }
-
-  var elName = document.getElementById("sfxName");
-  var elKa = document.getElementById("sfxKa");
-  var elId = document.getElementById("sfxId");
-  var btnCast = document.getElementById("sfxCast");
-  var btnAtk = document.getElementById("sfxAtk");
-  var btnDef = document.getElementById("sfxDef");
-  var btnDie = document.getElementById("sfxDie");
-  var chkAuto = document.getElementById("sfxAuto");
-
-  btnCast.addEventListener("click", function () { triggerFx("sig"); });
-  btnAtk.addEventListener("click", function () { triggerFx("atk"); });
-  btnDef.addEventListener("click", function () { triggerFx("def"); });
-  btnDie.addEventListener("click", function () { triggerFx("die"); });
-  chkAuto.addEventListener("change", function () { autoLink = chkAuto.checked; });
+  elCast.addEventListener("click", function () { triggerFx("sig"); });
+  elAtk.addEventListener("click", function () { triggerFx("atk"); });
+  elDef.addEventListener("click", function () { triggerFx("def"); });
+  elDie.addEventListener("click", function () { triggerFx("die"); });
+  elLink.addEventListener("change", function () { autoLink = !!elLink.checked; });
 
   window.addEventListener("keydown", function (e) {
-    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA")) return;
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
     if (e.key === "f" || e.key === "F") {
-      e.preventDefault();
       triggerFx("sig");
     }
   });
 
-  function updatePanelForMonster(cid) {
-    var sk = getSkillInfo(cid);
-    elName.textContent = "✨ " + sk.n;
-    elName.style.color = COLS[sk.p] || "#ffd21a";
-    elKa.textContent = sk.ka || "废土特化";
-    elId.textContent = "主技: " + sk.fx + (sk.df ? " · 反制: " + sk.df : "");
-    if (sk.df) {
-      btnDef.style.display = "";
-      btnDef.textContent = "🛡 " + (sk.dn || "反制");
-    } else {
-      btnDef.style.display = "none";
+  // Compute exact viewer camera projection matching viewer.html render()
+  function getViewerCam(w, h) {
+    var V = window.__viewer;
+    var S = V && V.S ? V.S : { yaw: 35, elev: 28, zoom: 1, fit: 64, explode: 0, showcase: false };
+    var yaw = (S.yaw || 0) * Math.PI / 180;
+    var elev = (S.elev || 28) * Math.PI / 180;
+    var cY = Math.cos(yaw), sY = Math.sin(yaw);
+    var sE = Math.sin(elev), cE = Math.cos(elev);
+    var fitW = S.fit || (S.showcase ? 115 : 54);
+    var fitH = S.showcase ? 42 : 44;
+    var extH = fitH * (1 + (S.explode || 0)) * cE + fitW * sE * 0.9 + 6;
+    var extW = fitW * 1.05;
+    var s = Math.min(h * 0.86 / extH, w * 0.9 / extW) * (S.zoom || 1);
+    var zc = (S.showcase ? 14 : 18) * (1 + (S.explode || 0));
+    var cx = w * 0.5;
+    var cy = h * 0.5 + zc * cE * s;
+    return { yaw: yaw, cY: cY, sY: sY, sE: sE, cE: cE, s: s, cx: cx, cy: cy };
+  }
+
+  // Draw one 3D voxel Sprite-Stacking frame with exact 360 yaw, elevation pitch, zoom, and ground shadow
+  function drawVoxelFrame(ctx, fr, cam, wx, wy, wz, k, shadow) {
+    var rx = wx * cam.cY - wy * cam.sY;
+    var ry = wx * cam.sY + wy * cam.cY;
+    var X0 = cam.cx + rx * cam.s;
+    var Yg = cam.cy + ry * cam.s * cam.sE;
+    var Sk = cam.s * k;
+    var a = Sk * cam.cY, b = Sk * cam.sE * cam.sY, c = -Sk * cam.sY, d = Sk * cam.sE * cam.cY;
+    var hw = fr.w * 0.5, hh = fr.h * 0.5;
+    var ox = -a * hw - c * hh, oy = -b * hw - d * hh;
+    var zs = cam.s * cam.cE;
+    var zstep = k * zs;
+    var copies = zstep > 1.05 ? Math.min(5, Math.ceil(zstep - 0.05)) : 1;
+
+    // Ground shadow projected on pedestal
+    if (shadow) {
+      ctx.setTransform(a, b, c, d, X0 + ox + 1.5 * cam.s, Yg + oy + 0.8 * cam.s);
+      ctx.drawImage(fr.sh, 0, 0, fr.w, fr.h, 0, 0, fr.w, fr.h);
     }
+
+    // Authentic layer-by-layer Sprite-Stacking from bottom z=0 to top
+    for (var z = 0; z <= fr.top; z++) {
+      if (fr.empty[z]) continue;
+      for (var j = 0; j < copies; j++) {
+        var zz = wz + (z + j / copies) * k;
+        ctx.setTransform(a, b, c, d, X0 + ox, Yg + oy - zz * zs);
+        ctx.drawImage(fr.c, z * fr.w, 0, fr.w, fr.h, 0, 0, fr.w, fr.h);
+      }
+    }
+    return { x: X0, y: Yg - (wz + fr.top * k) * zs };
   }
 
-  // Watch action button clicks for auto-trigger
-  var modesEl = document.getElementById("modes");
-  if (modesEl) {
-    modesEl.addEventListener("click", function (e) {
-      if (!autoLink) return;
-      var btn = e.target && e.target.closest ? e.target.closest("button") : null;
-      if (!btn) return;
-      var txt = btn.textContent || "";
-      if (txt.indexOf("攻击") !== -1) triggerFx("sig");
-      else if (txt.indexOf("击退") !== -1) {
-        var sk = getSkillInfo(detectCid());
-        triggerFx(sk.df ? "def" : "atk");
-      } else if (txt.indexOf("死亡") !== -1) triggerFx("die");
-    });
-  }
-  var replayBtn = document.getElementById("replay");
-  if (replayBtn) {
-    replayBtn.addEventListener("click", function () {
-      if (!autoLink) return;
-      var onMode = document.querySelector("#modes button.on");
-      var txt = onMode ? onMode.textContent : "";
-      if (txt.indexOf("攻击") !== -1) triggerFx("sig");
-      else if (txt.indexOf("死亡") !== -1) triggerFx("die");
-    });
-  }
-
-  // Main overlay render loop
   var lastT = performance.now();
   function tick(now) {
     var dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
     lastT = now;
+
     syncCanvas();
 
     var cid = detectCid();
-    if (cid !== curCid) {
-      curCid = cid;
-      updatePanelForMonster(cid);
-    }
+    if (cid !== curCid) updateUiForMonster();
 
-    // Detect keyboard action switch (Z/C)
-    var onMode = document.querySelector("#modes button.on");
-    var mTxt = onMode ? onMode.textContent : "";
-    if (mTxt !== lastModeText) {
-      var prev = lastModeText;
-      lastModeText = mTxt;
-      if (prev && autoLink) {
-        if (mTxt.indexOf("攻击") !== -1) triggerFx("sig");
-        else if (mTxt.indexOf("死亡") !== -1) triggerFx("die");
+    // Action auto-link
+    var V = window.__viewer;
+    var curMode = (V && V.S && V.S.mode) ? V.S.mode : "";
+    if (curMode && curMode !== lastMode) {
+      lastMode = curMode;
+      if (autoLink && ready) {
+        if (curMode === "attack") triggerFx("sig");
+        else if (curMode === "hit") triggerFx(getSkillInfo(cid).df ? "def" : "atk");
+        else if (curMode === "death") triggerFx("die");
       }
     }
 
-    fctx.clearRect(0, 0, fxCv.width, fxCv.height);
+    var w = fxCv.width, h = fxCv.height;
+    fctx.setTransform(1, 0, 0, 1, 0, 0);
+    fctx.clearRect(0, 0, w, h);
+
     if (active.length) {
-      bakeBudget = 3;
-      fctx.imageSmoothingEnabled = false;
-      var zf = getZoomFactor();
-      var w = fxCv.width, h = fxCv.height;
+      var cam = getViewerCam(w, h);
       var next = [];
       for (var i = 0; i < active.length; i++) {
         var v = active[i];
@@ -318,38 +328,36 @@
         if (v.t < 0) { next.push(v); continue; }
         if (v.t >= v.dur) continue;
         next.push(v);
-        var idx = Math.floor((v.t / v.dur) * v.e.total);
-        var fr = getFrame(v.e, idx);
-        if (!fr) continue;
-        var sc = v.sc * (isShowcase() ? 1 : (0.7 + 0.3 * zf));
-        var px = Math.round(w * v.rx), py = Math.round(h * v.ry);
-        var fade = v.t > v.dur * 0.82 ? Math.max(0, 1 - (v.t - v.dur * 0.82) / (v.dur * 0.18)) : 1;
-        fctx.globalAlpha = fade;
-        fctx.drawImage(
-          fr,
-          Math.round(px - v.e.ox * sc),
-          Math.round(py - v.e.oy * sc),
-          Math.round(fr.width * sc),
-          Math.round(fr.height * sc)
-        );
-        // Skill name floating banner above monster
-        if (v.lbl && v.t < 1.35) {
-          var la = v.t < 0.14 ? v.t / 0.14 : v.t > 1.0 ? Math.max(0, 1 - (v.t - 1.0) / 0.35) : 1;
-          var ly = Math.max(16, Math.round(h * 0.20 - v.t * 10));
+        var nf = v.mdl.frames.length;
+        var fi = Math.min(nf - 1, Math.floor((v.t / v.dur) * nf));
+        var fr = v.mdl.frames[fi];
+        var topPt = drawVoxelFrame(fctx, fr, cam, v.ox, v.oy, v.oz, v.sc, v.mdl.shadow);
+
+        // Crisp palette_D floating skill banner
+        if (v.lbl && v.t < v.dur * 0.92) {
+          var la = v.t < 0.12 ? v.t / 0.12 : (v.t > v.dur * 0.68 ? Math.max(0, 1 - (v.t - v.dur * 0.68) / (v.dur * 0.24)) : 1);
+          fctx.setTransform(1, 0, 0, 1, 0, 0);
           fctx.globalAlpha = la;
           fctx.font = "bold 9px monospace,sans-serif";
           fctx.textAlign = "center";
-          var tw = fctx.measureText(v.lbl).width + 8;
-          fctx.fillStyle = "rgba(16,10,6,0.82)";
-          fctx.fillRect(Math.round(px - tw / 2), ly - 9, Math.round(tw), 12);
-          fctx.fillStyle = v.col;
-          fctx.fillText(v.lbl, px, ly);
+          var ly = Math.max(16, Math.round(topPt.y - 8 - v.t * 8));
+          var lx = Math.round(topPt.x);
+          var tw = fctx.measureText(v.lbl).width + 10;
+          fctx.fillStyle = "rgba(20,13,10,0.86)";
+          fctx.fillRect(Math.round(lx - tw / 2), ly - 9, Math.round(tw), 12);
+          fctx.strokeStyle = "#7a3e1c";
+          fctx.lineWidth = 1;
+          fctx.strokeRect(Math.round(lx - tw / 2) + 0.5, ly - 8.5, Math.round(tw) - 1, 11);
+          fctx.fillStyle = "#ffd21a";
+          fctx.fillText(v.lbl, lx, ly);
+          fctx.globalAlpha = 1;
         }
       }
       active = next;
-      fctx.globalAlpha = 1;
+      fctx.setTransform(1, 0, 0, 1, 0, 0);
       fctx.textAlign = "start";
     }
+
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
@@ -358,6 +366,12 @@
     trigger: triggerFx,
     getCid: detectCid,
     getSkill: function () { return getSkillInfo(detectCid()); },
-    getStats: function () { return { cid: curCid, active: active.length, baked: bakedCount, played: playedCount, totalMapped: Object.keys(MONS).length }; }
+    getStats: function () {
+      return {
+        cid: curCid, ready: ready, active: active.length,
+        played: playedCount, totalMapped: Object.keys(MONS).length,
+        fxModels: Object.keys(models).length, palette: "palette_D"
+      };
+    }
   };
 })();
