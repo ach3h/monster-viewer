@@ -131,3 +131,7 @@ body.in-viewer{overflow:hidden;height:100vh;height:100dvh}
   .mons{grid-template-columns:1fr 1fr}
 }
 @media (max-width:380px){.mons{grid-template-columns:1fr}}
+
+/* 小人展示入口：桌面放在混战演示按钮左侧，手机端与其上下排列 */
+#humansLink{right:calc(clamp(18px,4vw,44px) + 326px)}
+@media (max-width:760px){#humansLink{right:auto;margin-right:0}}

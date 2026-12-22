@@ -1,0 +1,810 @@
+{
+ "title": "战锤废土风人类小人 · 展示页数据",
+ "version": "1.0",
+ "date": "2026-12-22",
+ "note": "status=ready 时 strips 指向 humans/ 下的相对路径（64×64×64 水平切片条，第 0 层最左，正面朝 +Y）；status=wip 显示“制作中”。新小人做好后：把切片放进 humans/strips/，填 strips 路径，把 status 改为 ready 即可。",
+ "render": {
+  "mode": "B",
+  "human_scale": 0.38,
+  "elev_ref_deg": 22,
+  "step_ref_px": 0.85,
+  "dirs": 32,
+  "outline": "#140d0a"
+ },
+ "batches": [
+  {
+   "id": "existing",
+   "name_zh": "现有小队"
+  },
+  {
+   "id": "batch2",
+   "name_zh": "第二批"
+  },
+  {
+   "id": "batch3",
+   "name_zh": "第三批"
+  }
+ ],
+ "roles": [
+  {
+   "id": "melee",
+   "name_zh": "近战"
+  },
+  {
+   "id": "mobile",
+   "name_zh": "机动"
+  },
+  {
+   "id": "ranged",
+   "name_zh": "远程"
+  },
+  {
+   "id": "support",
+   "name_zh": "辅助"
+  },
+  {
+   "id": "command",
+   "name_zh": "指挥"
+  }
+ ],
+ "scale_ref_monster": {
+  "id": "c129",
+  "name_zh": "齿轮术士",
+  "name_en": "Cogwizard",
+  "strip": "monster/c129_cogwizard_hd_v2_strip.png",
+  "strip_size": 96,
+  "mode_b_scale": 0.52,
+  "size_tier": "L"
+ },
+ "vfx_spec": "human_vfx_spec.json",
+ "humans": [
+  {
+   "id": "hd02_warhammer_knight",
+   "short_id": "hd02",
+   "name_zh": "动力甲链锯剑士",
+   "name_en": "Wasteland Power-Armor Knight",
+   "batch": "existing",
+   "role": "melee",
+   "role_zh": "近战",
+   "weapon_zh": "链锯剑",
+   "desc_zh": "同款 64 层弓步骨架套用废土战锤动力甲：枪铁重甲、锈橙与黄黑警示大肩甲、骨白头盔配黄铜冠脊与亮黄目镜、双排气背包、战损深红披风与链锯剑，严格使用 palette_D 20 色。",
+   "status": "ready",
+   "strips": {
+    "idle": "strips/hd02_warhammer_knight_idle_strip.png",
+    "walk_0": "strips/hd02_warhammer_knight_walk_0_strip.png",
+    "walk_1": "strips/hd02_warhammer_knight_walk_1_strip.png",
+    "atk_0": "strips/hd02_warhammer_knight_atk_0_strip.png",
+    "atk_1": "strips/hd02_warhammer_knight_atk_1_strip.png"
+   },
+   "strip_size": 64,
+   "attack_interval_sec": 0.6,
+   "tempo_label": "中高频连斩",
+   "vfx_type": "blazing_chainsword_slash",
+   "vfx_name_zh": "炽橙烈焰链锯撕裂斩",
+   "colors": {
+    "main": "#FF5500",
+    "secondary": "#FFCC00",
+    "core": "#FFF8E0"
+   },
+   "vfx_duration_frames": 2,
+   "vfx_desc": "炽橙烈焰链锯撕裂斩：双层弯曲锯齿状炽橙+金黄+亮白芯斜向劈砍弧光，附飞溅橙白火星碎屑",
+   "vfx_source": "human_vfx_spec.json v1.0",
+   "mode_b_scale": 0.38,
+   "color_name_zh": ""
+  },
+  {
+   "id": "hd03_bulwark_shield",
+   "short_id": "hd03",
+   "name_zh": "重盾战锤铁卫",
+   "name_en": "Bulwark Shield-Bearer",
+   "batch": "existing",
+   "role": "melee",
+   "role_zh": "近战",
+   "weapon_zh": "风暴塔盾 + 动力战锤",
+   "desc_zh": "沉稳低重心弓步重装近卫：左手前顶带黄黑警示斜纹与黄铜外框的重型风暴塔盾，右手侧后高举亮黄能量线圈动力战锤，骨白竖栅面罩重盔。",
+   "status": "ready",
+   "strips": {
+    "idle": "strips/hd03_bulwark_shield_idle_strip.png",
+    "walk_0": "strips/hd03_bulwark_shield_walk_0_strip.png",
+    "walk_1": "strips/hd03_bulwark_shield_walk_1_strip.png",
+    "atk_0": "strips/hd03_bulwark_shield_atk_0_strip.png",
+    "atk_1": "strips/hd03_bulwark_shield_atk_1_strip.png"
+   },
+   "strip_size": 64,
+   "attack_interval_sec": 1.5,
+   "tempo_label": "低频重击",
+   "vfx_type": "ice_thunder_hammer_shockwave",
+   "vfx_name_zh": "冰蓝雷霆重锤冲击波",
+   "colors": {
+    "main": "#00E5FF",
+    "secondary": "#38BDF8",
+    "core": "#FFFFFF"
+   },
+   "vfx_duration_frames": 3,
+   "vfx_desc": "冰蓝雷霆重锤冲击波：落点地面扩散的椭圆冰蓝/电光青环形震荡波，2–3 条锯齿状亮青蓝闪电链向上劈向怪物",
+   "vfx_source": "human_vfx_spec.json v1.0",
+   "mode_b_scale": 0.38,
+   "color_name_zh": ""
+  },
+  {
+   "id": "hd04_cog_halberdier",
+   "short_id": "hd04",
+   "name_zh": "机械神甫长柄斧",
+   "name_en": "Mechanicus Cog-Halberdier",
+   "batch": "existing",
+   "role": "melee",
+   "role_zh": "近战",
+   "weapon_zh": "超长齿轮战斧",
+   "desc_zh": "大跨步前突的机械教战地神甫：深锈红兜帽长袍做前开叉与左右后分片，清晰露出两条枪铁机械义肢双腿；双手斜持超长齿轮战斧，背后双不对称伺服机械臂，帽内亮红单眼义眼。",
+   "status": "ready",
+   "strips": {
+    "idle": "strips/hd04_cog_halberdier_idle_strip.png",
+    "walk_0": "strips/hd04_cog_halberdier_walk_0_strip.png",
+    "walk_1": "strips/hd04_cog_halberdier_walk_1_strip.png",
+    "atk_0": "strips/hd04_cog_halberdier_atk_0_strip.png",
+    "atk_1": "strips/hd04_cog_halberdier_atk_1_strip.png"
+   },
+   "strip_size": 64,
+   "attack_interval_sec": 1,
+   "tempo_label": "中低频大横扫",
+   "vfx_type": "emerald_plasma_sweep",
+   "vfx_name_zh": "荧光翠绿等离子横扫",
+   "colors": {
+    "main": "#00FF66",
+    "secondary": "#6BFFB8",
+    "core": "#E8FFF0"
+   },
+   "vfx_duration_frames": 2,
+   "vfx_desc": "荧光翠绿等离子横扫：宽幅新月形荧光绿等离子能量弧，附绿色光点残影",
+   "vfx_source": "human_vfx_spec.json v1.0",
+   "mode_b_scale": 0.38,
+   "color_name_zh": ""
+  },
+  {
+   "id": "hd05_trench_rifleman",
+   "short_id": "hd05",
+   "name_zh": "堑壕步枪兵",
+   "name_en": "Trench Gas-Mask Rifleman",
+   "batch": "existing",
+   "role": "ranged",
+   "role_zh": "远程",
+   "weapon_zh": "长管废土步枪（刺刀）",
+   "desc_zh": "弓步瞄准战斗步兵：宽檐战壕钢盔配高对比骨白防毒面具、双亮黄目镜与弯曲呼吸软管；亮锈橙战术肩甲、绑腿军靴与开叉短大衣，双手平稳前举带刺刀与黄铜瞄镜的长管废土步枪，背行军包与工兵铲。",
+   "status": "ready",
+   "strips": {
+    "idle": "strips/hd05_trench_rifleman_idle_strip.png",
+    "walk_0": "strips/hd05_trench_rifleman_walk_0_strip.png",
+    "walk_1": "strips/hd05_trench_rifleman_walk_1_strip.png",
+    "atk_0": "strips/hd05_trench_rifleman_atk_0_strip.png",
+    "atk_1": "strips/hd05_trench_rifleman_atk_1_strip.png"
+   },
+   "strip_size": 64,
+   "attack_interval_sec": 0.75,
+   "tempo_label": "中频精准点射",
+   "vfx_type": "red_lasgun_beam",
+   "vfx_name_zh": "经典亮红激光束（Lasgun）",
+   "colors": {
+    "main": "#FF1744",
+    "secondary": "#FF6B8B",
+    "core": "#FFFFFF"
+   },
+   "vfx_duration_frames": 2,
+   "vfx_desc": "经典亮红激光束（Lasgun）：瞬间闪现的笔直高饱和亮红/品红激光线从枪口直连怪物，命中处红白十字爆点",
+   "vfx_source": "human_vfx_spec.json v1.0",
+   "mode_b_scale": 0.38,
+   "color_name_zh": ""
+  },
+  {
+   "id": "hd06_heavy_gunner",
+   "short_id": "hd06",
+   "name_zh": "重装加特林炮手",
+   "name_en": "Heavy Gatling Gunner",
+   "batch": "existing",
+   "role": "ranged",
+   "role_zh": "远程",
+   "weapon_zh": "六管加特林机炮",
+   "desc_zh": "宽马步终结者式重炮手：拱形重甲顶盖、亮锈橙重胸甲、双侧黄黑警示重肩板与红目镜重盔；双手低位抱持六管旋转加特林机炮，粗壮黄铜弹链连通背后方形弹药箱背包。",
+   "status": "ready",
+   "strips": {
+    "idle": "strips/hd06_heavy_gunner_idle_strip.png",
+    "walk_0": "strips/hd06_heavy_gunner_walk_0_strip.png",
+    "walk_1": "strips/hd06_heavy_gunner_walk_1_strip.png",
+    "atk_0": "strips/hd06_heavy_gunner_atk_0_strip.png",
+    "atk_1": "strips/hd06_heavy_gunner_atk_1_strip.png"
+   },
+   "strip_size": 64,
+   "attack_interval_sec": 0.17,
+   "tempo_label": "极高频连续倾泻",
+   "vfx_type": "gold_gatling_tracer_stream",
+   "vfx_name_zh": "极高频金黄机炮弹幕链",
+   "colors": {
+    "main": "#FFE600",
+    "secondary": "#FF9900",
+    "core": "#FFFFFF"
+   },
+   "vfx_duration_frames": 2,
+   "vfx_desc": "极高频金黄机炮弹幕链：密集连续的高速金黄/亮白曳光弹连珠扫射，大团火红金黄枪口焰，怪物身上密集金橙火花连爆",
+   "vfx_source": "human_vfx_spec.json v1.0",
+   "mode_b_scale": 0.38,
+   "color_name_zh": ""
+  },
+  {
+   "id": "hd07_witch_marksman",
+   "short_id": "hd07",
+   "name_zh": "双枪猎魔审判官",
+   "name_en": "Dual-Pistol Witch Marksman",
+   "batch": "existing",
+   "role": "ranged",
+   "role_zh": "远程",
+   "weapon_zh": "左轮手炮 + 能量短铳",
+   "desc_zh": "侧身大跨步双枪猎魔人：标志性高顶宽檐帽配亮黄铜帽扣、高对比深锈红围巾与飘逸战损红披风，高筒皮靴双腿修长分明；左臂前平举长管左轮手炮，右臂侧后上举能量短铳。",
+   "status": "ready",
+   "strips": {
+    "idle": "strips/hd07_witch_marksman_idle_strip.png",
+    "walk_0": "strips/hd07_witch_marksman_walk_0_strip.png",
+    "walk_1": "strips/hd07_witch_marksman_walk_1_strip.png",
+    "atk_0": "strips/hd07_witch_marksman_atk_0_strip.png",
+    "atk_1": "strips/hd07_witch_marksman_atk_1_strip.png"
+   },
+   "strip_size": 64,
+   "attack_interval_sec": 0.33,
+   "tempo_label": "高频左右交替双发",
+   "vfx_type": "neon_purple_twin_pulse",
+   "vfx_name_zh": "霓虹秘术紫交替双枪脉冲弹",
+   "colors": {
+    "main": "#D500F9",
+    "secondary": "#FF40FF",
+    "core": "#FFFFFF"
+   },
+   "vfx_duration_frames": 3,
+   "vfx_desc": "霓虹秘术紫交替双枪脉冲弹：左右枪口交替射出带尾迹的高饱和霓虹紫/品紫能量弹，命中炸出紫色菱形/十字星芒",
+   "vfx_source": "human_vfx_spec.json v1.0",
+   "mode_b_scale": 0.38,
+   "color_name_zh": ""
+  },
+  {
+   "id": "hd08",
+   "short_id": "hd08",
+   "name_zh": "喷气背包突击兵",
+   "name_en": "Jump-Pack Assault Trooper",
+   "batch": "batch2",
+   "role": "mobile",
+   "role_zh": "机动",
+   "weapon_zh": "链锯斧 + 手炮",
+   "desc_zh": "背后两根高耸喷气筒，腾空前倾姿态，右手链锯斧，左手手炮；落地时脚下喷出尾焰。跳到怪物背后或侧翼，短时间高频劈砍后跳开。",
+   "status": "wip",
+   "strips": {
+    "idle": null,
+    "walk_0": null,
+    "walk_1": null,
+    "atk_0": null,
+    "atk_1": null
+   },
+   "strip_size": 64,
+   "attack_interval_sec": 0.5,
+   "tempo_label": "跳跃突袭",
+   "vfx_type": "jump_impact_chainaxe_arc",
+   "vfx_name_zh": "落地冲击环加链锯斧劈砍弧",
+   "colors": {
+    "main": "#FF7A1A",
+    "secondary": "#FFB681",
+    "core": "#FFFFFF"
+   },
+   "vfx_duration_frames": 3,
+   "vfx_desc": "落地冲击环加链锯斧劈砍弧",
+   "vfx_source": "human_characters_expansion_40k.md 第 3/7 节（策划建议初版）",
+   "color_name_zh": "亮橙",
+   "mode_b_scale": 0.38
+  },
+  {
+   "id": "hd09",
+   "short_id": "hd09",
+   "name_zh": "狂怒链锯斧斗士",
+   "name_en": "Berserker Chain-Axe Fighter",
+   "batch": "batch2",
+   "role": "melee",
+   "role_zh": "近战",
+   "weapon_zh": "双手链锯斧",
+   "desc_zh": "不戴头盔，光头带铆钉面甲，赤膊露出机械义臂，双手各一把链锯斧，身体前压冲锋。高攻速低防御，贴身持续输出。",
+   "status": "wip",
+   "strips": {
+    "idle": null,
+    "walk_0": null,
+    "walk_1": null,
+    "atk_0": null,
+    "atk_1": null
+   },
+   "strip_size": 64,
+   "attack_interval_sec": 0.4,
+   "tempo_label": "高频双斧连劈",
+   "vfx_type": "dual_serrated_axe_slash",
+   "vfx_name_zh": "左右交替的双道锯齿斩",
+   "colors": {
+    "main": "#E0202A",
+    "secondary": "#EE848A",
+    "core": "#FFFFFF"
+   },
+   "vfx_duration_frames": 3,
+   "vfx_desc": "左右交替的双道锯齿斩",
+   "vfx_source": "human_characters_expansion_40k.md 第 3/7 节（策划建议初版）",
+   "color_name_zh": "血红",
+   "mode_b_scale": 0.38
+  },
+  {
+   "id": "hd10",
+   "short_id": "hd10",
+   "name_zh": "战旗督军",
+   "name_en": "Banner Marshal",
+   "batch": "batch2",
+   "role": "command",
+   "role_zh": "指挥",
+   "weapon_zh": "战旗 + 佩剑",
+   "desc_zh": "高顶大檐帽，长大衣下摆，一手高举战旗（旗杆明显高于头顶），一手持佩剑。指挥光环：周围小人攻速和攻击小幅提升；自己近战一般。",
+   "status": "wip",
+   "strips": {
+    "idle": null,
+    "walk_0": null,
+    "walk_1": null,
+    "atk_0": null,
+    "atk_1": null
+   },
+   "strip_size": 64,
+   "attack_interval_sec": 1.2,
+   "tempo_label": "中速剑击",
+   "vfx_type": "golden_command_ripple",
+   "vfx_name_zh": "金色号令波纹，光环范围内小人脚下金色小标记",
+   "colors": {
+    "main": "#FFD24A",
+    "secondary": "#FFE69B",
+    "core": "#FFFFFF"
+   },
+   "vfx_duration_frames": 3,
+   "vfx_desc": "金色号令波纹，光环范围内小人脚下金色小标记",
+   "vfx_source": "human_characters_expansion_40k.md 第 3/7 节（策划建议初版）",
+   "color_name_zh": "耀金",
+   "mode_b_scale": 0.38
+  },
+  {
+   "id": "hd11",
+   "short_id": "hd11",
+   "name_zh": "喷火兵",
+   "name_en": "Flamer Trooper",
+   "batch": "batch2",
+   "role": "ranged",
+   "role_zh": "远程",
+   "weapon_zh": "火焰喷射器",
+   "desc_zh": "背后两个并排燃料罐加软管，双手端粗口喷嘴，防毒面具。近中距离扇形火焰，对一群小怪或近身怪有效。",
+   "status": "wip",
+   "strips": {
+    "idle": null,
+    "walk_0": null,
+    "walk_1": null,
+    "atk_0": null,
+    "atk_1": null
+   },
+   "strip_size": 64,
+   "attack_interval_sec": 0.25,
+   "tempo_label": "持续扇形",
+   "vfx_type": "cone_flame_jet",
+   "vfx_name_zh": "扇形火焰，末端转黑烟",
+   "colors": {
+    "main": "#FFA020",
+    "secondary": "#FFCB84",
+    "core": "#FFFFFF"
+   },
+   "vfx_duration_frames": 3,
+   "vfx_desc": "扇形火焰，末端转黑烟",
+   "vfx_source": "human_characters_expansion_40k.md 第 3/7 节（策划建议初版）",
+   "color_name_zh": "橙黄",
+   "mode_b_scale": 0.38
+  },
+  {
+   "id": "hd12",
+   "short_id": "hd12",
+   "name_zh": "狙击观测手",
+   "name_en": "Long-Range Marksman",
+   "batch": "batch2",
+   "role": "ranged",
+   "role_zh": "远程",
+   "weapon_zh": "超长狙击步枪",
+   "desc_zh": "单膝跪姿或卧姿，超长枪管带大瞄镜，披伪装斗篷；身边趴一只小型观测无人机。超远程，低频高伤，优先打怪物弱点部位。",
+   "status": "wip",
+   "strips": {
+    "idle": null,
+    "walk_0": null,
+    "walk_1": null,
+    "atk_0": null,
+    "atk_1": null
+   },
+   "strip_size": 64,
+   "attack_interval_sec": 2.2,
+   "tempo_label": "低频点杀",
+   "vfx_type": "long_white_tracer_line",
+   "vfx_name_zh": "细长亮白弹道线，命中处大爆点",
+   "colors": {
+    "main": "#EAF6FF",
+    "secondary": "#F3FAFF",
+    "core": "#FFFFFF"
+   },
+   "vfx_duration_frames": 3,
+   "vfx_desc": "细长亮白弹道线，命中处大爆点",
+   "vfx_source": "human_characters_expansion_40k.md 第 3/7 节（策划建议初版）",
+   "color_name_zh": "冷白",
+   "mode_b_scale": 0.38
+  },
+  {
+   "id": "hd13",
+   "short_id": "hd13",
+   "name_zh": "反装甲火箭手",
+   "name_en": "Anti-Armor Rocket Gunner",
+   "batch": "batch2",
+   "role": "ranged",
+   "role_zh": "远程",
+   "weapon_zh": "肩扛火箭筒",
+   "desc_zh": "肩扛粗火箭筒，筒身比人长，背后挂两枚备用火箭，钢盔带护目镜。慢速抛射，命中爆炸带小范围溅射，克制重甲大型怪。",
+   "status": "wip",
+   "strips": {
+    "idle": null,
+    "walk_0": null,
+    "walk_1": null,
+    "atk_0": null,
+    "atk_1": null
+   },
+   "strip_size": 64,
+   "attack_interval_sec": 2.5,
+   "tempo_label": "慢速重击",
+   "vfx_type": "rocket_arc_explosion",
+   "vfx_name_zh": "抛物线尾烟加落地爆炸",
+   "colors": {
+    "main": "#FF4A1A",
+    "secondary": "#FF9B81",
+    "core": "#FFFFFF"
+   },
+   "vfx_duration_frames": 3,
+   "vfx_desc": "抛物线尾烟加落地爆炸",
+   "vfx_source": "human_characters_expansion_40k.md 第 3/7 节（策划建议初版）",
+   "color_name_zh": "火红",
+   "mode_b_scale": 0.38
+  },
+  {
+   "id": "hd14",
+   "short_id": "hd14",
+   "name_zh": "战地医疗兵",
+   "name_en": "Field Chirurgeon",
+   "batch": "batch2",
+   "role": "support",
+   "role_zh": "辅助",
+   "weapon_zh": "注射枪 + 提灯",
+   "desc_zh": "骨白围裙和臂章，背后大医药箱，右手注射枪，左手提灯。定期治疗范围内受伤的小人；自身攻击很弱。",
+   "status": "wip",
+   "strips": {
+    "idle": null,
+    "walk_0": null,
+    "walk_1": null,
+    "atk_0": null,
+    "atk_1": null
+   },
+   "strip_size": 64,
+   "attack_interval_sec": 3.0,
+   "tempo_label": "周期治疗",
+   "vfx_type": "green_healing_cross",
+   "vfx_name_zh": "绿色上升十字光点",
+   "colors": {
+    "main": "#4CFF7A",
+    "secondary": "#9DFFB6",
+    "core": "#FFFFFF"
+   },
+   "vfx_duration_frames": 3,
+   "vfx_desc": "绿色上升十字光点",
+   "vfx_source": "human_characters_expansion_40k.md 第 3/7 节（策划建议初版）",
+   "color_name_zh": "治愈绿",
+   "mode_b_scale": 0.38
+  },
+  {
+   "id": "hd15",
+   "short_id": "hd15",
+   "name_zh": "机械神甫技师",
+   "name_en": "Mechanicus Enginemancer",
+   "batch": "batch2",
+   "role": "support",
+   "role_zh": "辅助",
+   "weapon_zh": "焊枪 + 机械触手",
+   "desc_zh": "兜帽长袍，背后三到四条机械触手展开成扇形，手持焊枪。给重盾和重装炮手加护盾或修复；远程射出电弧。",
+   "status": "wip",
+   "strips": {
+    "idle": null,
+    "walk_0": null,
+    "walk_1": null,
+    "atk_0": null,
+    "atk_1": null
+   },
+   "strip_size": 64,
+   "attack_interval_sec": 1.4,
+   "tempo_label": "中速电弧",
+   "vfx_type": "blue_white_arc_shield",
+   "vfx_name_zh": "蓝白电弧，护盾为半透明蓝色六边形",
+   "colors": {
+    "main": "#3EA8FF",
+    "secondary": "#95CFFF",
+    "core": "#FFFFFF"
+   },
+   "vfx_duration_frames": 3,
+   "vfx_desc": "蓝白电弧，护盾为半透明蓝色六边形",
+   "vfx_source": "human_characters_expansion_40k.md 第 3/7 节（策划建议初版）",
+   "color_name_zh": "电蓝",
+   "mode_b_scale": 0.38
+  },
+  {
+   "id": "hd16",
+   "short_id": "hd16",
+   "name_zh": "终结者重锤卫",
+   "name_en": "Terminator Maul Guard",
+   "batch": "batch3",
+   "role": "melee",
+   "role_zh": "近战",
+   "weapon_zh": "长柄动力重锤 + 前臂小盾",
+   "desc_zh": "比其他小人宽一圈的方正厚甲，圆拱形头盔，没有脖子线条；右手持长柄动力重锤，左手前臂挂一面小盾。精英坦克，移动慢，单次伤害高，能短时间硬抗怪物反击。",
+   "status": "wip",
+   "strips": {
+    "idle": null,
+    "walk_0": null,
+    "walk_1": null,
+    "atk_0": null,
+    "atk_1": null
+   },
+   "strip_size": 64,
+   "attack_interval_sec": 1.8,
+   "tempo_label": "慢速重砸",
+   "vfx_type": "ochre_maul_shockwave",
+   "vfx_name_zh": "落点炸开一圈厚重的土黄冲击波和碎石块",
+   "colors": {
+    "main": "#D9A441",
+    "secondary": "#EACD96",
+    "core": "#FFFFFF"
+   },
+   "vfx_duration_frames": 3,
+   "vfx_desc": "落点炸开一圈厚重的土黄冲击波和碎石块",
+   "vfx_source": "human_characters_expansion_40k.md 第 3/7 节（策划建议初版）",
+   "color_name_zh": "土黄",
+   "mode_b_scale": 0.38
+  },
+  {
+   "id": "hd17",
+   "short_id": "hd17",
+   "name_zh": "忏悔苦修者",
+   "name_en": "Penitent Flagellant",
+   "batch": "batch3",
+   "role": "melee",
+   "role_zh": "近战",
+   "weapon_zh": "带刺连枷",
+   "desc_zh": "赤膊，缠绷带和铁链，头戴铁面罩，拖着带刺的连枷；背后插一根细长的忏悔木桩或小烛台。近战，越受伤攻速越快；体型瘦，和重甲兵形成对比。",
+   "status": "wip",
+   "strips": {
+    "idle": null,
+    "walk_0": null,
+    "walk_1": null,
+    "atk_0": null,
+    "atk_1": null
+   },
+   "strip_size": 64,
+   "attack_interval_sec": 0.45,
+   "tempo_label": "高频连枷",
+   "vfx_type": "dark_red_flail_trail",
+   "vfx_name_zh": "短促的暗红抽打轨迹，受伤越多轨迹越亮",
+   "colors": {
+    "main": "#B0182A",
+    "secondary": "#D4808A",
+    "core": "#FFFFFF"
+   },
+   "vfx_duration_frames": 3,
+   "vfx_desc": "短促的暗红抽打轨迹，受伤越多轨迹越亮",
+   "vfx_source": "human_characters_expansion_40k.md 第 3/7 节（策划建议初版）",
+   "color_name_zh": "暗红",
+   "mode_b_scale": 0.38
+  },
+  {
+   "id": "hd18",
+   "short_id": "hd18",
+   "name_zh": "潜行刺客",
+   "name_en": "Infiltrator Assassin",
+   "batch": "batch3",
+   "role": "melee",
+   "role_zh": "近战",
+   "weapon_zh": "双反握短刃",
+   "desc_zh": "贴身轻甲配兜帽，半蹲低姿态，双手反握短刃，背后短披风。绕到怪物背后造成高额背刺，平时不容易被怪物选中。",
+   "status": "wip",
+   "strips": {
+    "idle": null,
+    "walk_0": null,
+    "walk_1": null,
+    "atk_0": null,
+    "atk_1": null
+   },
+   "strip_size": 64,
+   "attack_interval_sec": 0.7,
+   "tempo_label": "背刺",
+   "vfx_type": "silver_cross_blades",
+   "vfx_name_zh": "两道交错的银白细刃光",
+   "colors": {
+    "main": "#F2F4F8",
+    "secondary": "#F8F9FB",
+    "core": "#FFFFFF"
+   },
+   "vfx_duration_frames": 3,
+   "vfx_desc": "两道交错的银白细刃光",
+   "vfx_source": "human_characters_expansion_40k.md 第 3/7 节（策划建议初版）",
+   "color_name_zh": "银白",
+   "mode_b_scale": 0.38
+  },
+  {
+   "id": "hd19",
+   "short_id": "hd19",
+   "name_zh": "迫击炮组",
+   "name_en": "Mortar Crew",
+   "batch": "batch3",
+   "role": "ranged",
+   "role_zh": "远程",
+   "weapon_zh": "迫击炮",
+   "desc_zh": "一人扶住斜向上的粗炮管，炮管架在两脚支架上，脚边堆几发炮弹。远程曲射，炮弹越过前排落到怪物身上，小范围爆炸。",
+   "status": "wip",
+   "strips": {
+    "idle": null,
+    "walk_0": null,
+    "walk_1": null,
+    "atk_0": null,
+    "atk_1": null
+   },
+   "strip_size": 64,
+   "attack_interval_sec": 3.0,
+   "tempo_label": "曲射",
+   "vfx_type": "mortar_arc_smoke_blast",
+   "vfx_name_zh": "炮弹抛物线加落点黑烟爆炸",
+   "colors": {
+    "main": "#FF8C2A",
+    "secondary": "#FFC08A",
+    "core": "#FFFFFF"
+   },
+   "vfx_duration_frames": 3,
+   "vfx_desc": "炮弹抛物线加落点黑烟爆炸",
+   "vfx_source": "human_characters_expansion_40k.md 第 3/7 节（策划建议初版）",
+   "color_name_zh": "烟橙",
+   "mode_b_scale": 0.38
+  },
+  {
+   "id": "hd20",
+   "short_id": "hd20",
+   "name_zh": "熔毁枪手",
+   "name_en": "Melta Gunner",
+   "batch": "batch3",
+   "role": "ranged",
+   "role_zh": "远程",
+   "weapon_zh": "熔毁枪",
+   "desc_zh": "短粗的大口径枪管，枪身侧面挂燃料瓶；厚手套和护目面罩。近距离高热射线，对重甲大型怪伤害明显更高，射程短。",
+   "status": "wip",
+   "strips": {
+    "idle": null,
+    "walk_0": null,
+    "walk_1": null,
+    "atk_0": null,
+    "atk_1": null
+   },
+   "strip_size": 64,
+   "attack_interval_sec": 1.6,
+   "tempo_label": "近距射线",
+   "vfx_type": "white_hot_melta_beam",
+   "vfx_name_zh": "短而粗的白热光束，末端融化成亮黄滴落",
+   "colors": {
+    "main": "#FFF3C4",
+    "secondary": "#FFF8DF",
+    "core": "#FFFFFF"
+   },
+   "vfx_duration_frames": 3,
+   "vfx_desc": "短而粗的白热光束，末端融化成亮黄滴落",
+   "vfx_source": "human_characters_expansion_40k.md 第 3/7 节（策划建议初版）",
+   "color_name_zh": "白热",
+   "mode_b_scale": 0.38
+  },
+  {
+   "id": "hd21",
+   "short_id": "hd21",
+   "name_zh": "等离子炮手",
+   "name_en": "Plasma Cannonier",
+   "batch": "batch3",
+   "role": "ranged",
+   "role_zh": "远程",
+   "weapon_zh": "等离子炮",
+   "desc_zh": "长枪身带发光线圈，背后一个圆柱能量罐用软管连到枪上。中远程慢速能量弹，命中后小范围爆开；过热时需要短暂停火。",
+   "status": "wip",
+   "strips": {
+    "idle": null,
+    "walk_0": null,
+    "walk_1": null,
+    "atk_0": null,
+    "atk_1": null
+   },
+   "strip_size": 64,
+   "attack_interval_sec": 1.3,
+   "tempo_label": "慢速能量弹",
+   "vfx_type": "blue_plasma_orb",
+   "vfx_name_zh": "蓝色等离子球拖尾，命中炸成蓝色圆环",
+   "colors": {
+    "main": "#2F8CFF",
+    "secondary": "#8DC0FF",
+    "core": "#FFFFFF"
+   },
+   "vfx_duration_frames": 3,
+   "vfx_desc": "蓝色等离子球拖尾，命中炸成蓝色圆环",
+   "vfx_source": "human_characters_expansion_40k.md 第 3/7 节（策划建议初版）",
+   "color_name_zh": "等离子蓝",
+   "mode_b_scale": 0.38
+  },
+  {
+   "id": "hd22",
+   "short_id": "hd22",
+   "name_zh": "祷言牧师",
+   "name_en": "Litany Preacher",
+   "batch": "batch3",
+   "role": "support",
+   "role_zh": "辅助",
+   "weapon_zh": "圣典 / 香炉 + 权杖",
+   "desc_zh": "长袍外罩胸甲，一手举圣典或香炉，一手持权杖；头顶或背后有一个竖起的小神龛框。给周围小人施加短时增益，或让怪物短时间攻击变慢；和 hd10 督军区分：督军偏攻速，牧师偏防御和减益。",
+   "status": "wip",
+   "strips": {
+    "idle": null,
+    "walk_0": null,
+    "walk_1": null,
+    "atk_0": null,
+    "atk_1": null
+   },
+   "strip_size": 64,
+   "attack_interval_sec": 2.8,
+   "tempo_label": "周期施法",
+   "vfx_type": "gold_rune_ring",
+   "vfx_name_zh": "金色符文圆环从脚下扩散，怪物身上出现灰色减速标记",
+   "colors": {
+    "main": "#FFE08A",
+    "secondary": "#FFEEBF",
+    "core": "#FFFFFF"
+   },
+   "vfx_duration_frames": 3,
+   "vfx_desc": "金色符文圆环从脚下扩散，怪物身上出现灰色减速标记",
+   "vfx_source": "human_characters_expansion_40k.md 第 3/7 节（策划建议初版）",
+   "color_name_zh": "圣金",
+   "mode_b_scale": 0.38
+  },
+  {
+   "id": "hd23",
+   "short_id": "hd23",
+   "name_zh": "机械奴仆操控者",
+   "name_en": "Servitor Handler",
+   "batch": "batch3",
+   "role": "support",
+   "role_zh": "辅助",
+   "weapon_zh": "控制器 + 机械奴仆",
+   "desc_zh": "本人是戴兜帽的操作员，手持控制器；身边跟随一个矮壮的机械奴仆，奴仆一只手臂换成武器。一个单位带一个仆从，仆从自动近战或射击，主人被打倒后仆从停止。",
+   "status": "wip",
+   "strips": {
+    "idle": null,
+    "walk_0": null,
+    "walk_1": null,
+    "atk_0": null,
+    "atk_1": null
+   },
+   "strip_size": 64,
+   "attack_interval_sec": 0.9,
+   "tempo_label": "仆从自动攻击",
+   "vfx_type": "servitor_rust_sparks",
+   "vfx_name_zh": "仆从武器的锈橙火花，主人头顶有小信号波纹",
+   "colors": {
+    "main": "#FF6A2A",
+    "secondary": "#FFAD8A",
+    "core": "#FFFFFF"
+   },
+   "vfx_duration_frames": 3,
+   "vfx_desc": "仆从武器的锈橙火花，主人头顶有小信号波纹",
+   "vfx_source": "human_characters_expansion_40k.md 第 3/7 节（策划建议初版）",
+   "color_name_zh": "锈橙",
+   "mode_b_scale": 0.38
+  }
+ ]
+}
