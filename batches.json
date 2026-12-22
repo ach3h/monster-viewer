@@ -1,7 +1,7 @@
 {
  "project": "废土锈蚀机械怪物 · 角色预览",
  "project_en": "Wasteland Rust Monsters · Sprite-Stacking Viewer",
- "generated_at": "2026-12-17T16:01:22+08:00",
+ "generated_at": "2026-12-22T15:26:19+08:00",
  "total_batches": 14,
  "total_monsters": 139,
  "duplicate_ids": [],
@@ -26,10 +26,10 @@
     "S": 7,
     "M": 2
    },
-   "voxels": 50634,
+   "voxels": 960328,
    "palette": "palette_D",
    "viewer": "./batches/batch_01/viewer.html",
-   "viewer_bytes": 141322,
+   "viewer_bytes": 53482,
    "contact_sheet": "./batches/batch_01/contact_sheet.webp",
    "contact_thumb": "./batches/batch_01/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -49,76 +49,113 @@
      "name_zh": "裂晶残骸",
      "name_en": "Shardwreck",
      "tier": "S",
-     "layers": 32,
-     "voxels": 5434
+     "layers": 96,
+     "voxels": 120840,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c000_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c001",
      "name_zh": "铁根花",
      "name_en": "Rootcrank",
      "tier": "S",
-     "layers": 32,
-     "voxels": 2269
+     "layers": 96,
+     "voxels": 63584,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c001_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c003",
      "name_zh": "焊花鬼",
      "name_en": "Sparkwisp",
      "tier": "S",
-     "layers": 32,
-     "voxels": 3891
+     "layers": 96,
+     "voxels": 95902,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c003_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c004",
      "name_zh": "淤管鱼",
      "name_en": "Sludgefin",
      "tier": "S",
-     "layers": 32,
-     "voxels": 4100
+     "layers": 96,
+     "voxels": 89581,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c004_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c005",
      "name_zh": "废铁雏",
      "name_en": "Scrapchick",
      "tier": "S",
-     "layers": 32,
-     "voxels": 6382
+     "layers": 96,
+     "voxels": 120153,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c005_scrapchick_hd_v2_strip.png",
+     "source_type": "handcrafted_sdf"
     },
     {
      "id": "c006",
      "name_zh": "霉帽钳",
      "name_en": "Moldjaw",
      "tier": "S",
-     "layers": 32,
-     "voxels": 8434
+     "layers": 96,
+     "voxels": 187018,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c006_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c007",
      "name_zh": "滚甲虫",
      "name_en": "Rollplate",
      "tier": "S",
-     "layers": 32,
-     "voxels": 5856
+     "layers": 96,
+     "voxels": 127821,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c007_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c008",
      "name_zh": "驮炮兽",
      "name_en": "Packgunner",
      "tier": "M",
-     "layers": 40,
-     "voxels": 8018
+     "layers": 96,
+     "voxels": 86670,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c008_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c009",
      "name_zh": "掘地蜥",
      "name_en": "Dredgewyrm",
      "tier": "M",
-     "layers": 40,
-     "voxels": 6250
+     "layers": 96,
+     "voxels": 68759,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c009_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     }
    ],
    "source_sha256": "717368c49ca9ad70",
-   "source_sheet_sha256": "df43387c696b217f"
+   "source_sheet_sha256": "df43387c696b217f",
+   "version": "hd_v2_96_all139"
   },
   {
    "id": "02",
@@ -144,10 +181,10 @@
     "L": 1,
     "XL": 1
    },
-   "voxels": 117709,
+   "voxels": 1508005,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_02/viewer.html",
-   "viewer_bytes": 200403,
+   "viewer_bytes": 65563,
    "contact_sheet": "./batches/batch_02/contact_sheet.webp",
    "contact_thumb": "./batches/batch_02/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -165,103 +202,148 @@
      "name_zh": "铆钉罐",
      "name_en": "Rivetcan",
      "tier": "S",
-     "layers": 32,
-     "voxels": 11214,
-     "attack": "掀盖冲击波：压缩蓄力后铁盖弹飞旋转，放出警示黄冲击环"
+     "layers": 96,
+     "voxels": 249021,
+     "attack": "掀盖冲击波：压缩蓄力后铁盖弹飞旋转，放出警示黄冲击环",
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c002_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c010",
      "name_zh": "锈钳蟹",
      "name_en": "Clampcrab",
      "tier": "M",
-     "layers": 40,
-     "voxels": 13187,
-     "attack": "双钳连夹：后撤蓄力，左右铁钳交替猛夹迸出锈火花"
+     "layers": 96,
+     "voxels": 134355,
+     "attack": "双钳连夹：后撤蓄力，左右铁钳交替猛夹迸出锈火花",
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c010_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c011",
      "name_zh": "苔锈菇",
      "name_en": "Mossrust",
      "tier": "M",
-     "layers": 40,
-     "voxels": 16413,
-     "attack": "菇盖喷孢：伞盖鼓胀喷出煤灰孢子环，双臂前砸"
+     "layers": 96,
+     "voxels": 187033,
+     "attack": "菇盖喷孢：伞盖鼓胀喷出煤灰孢子环，双臂前砸",
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c011_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c012",
      "name_zh": "拾荒矮鬼",
      "name_en": "Scrapgrub",
      "tier": "M",
-     "layers": 40,
-     "voxels": 3363,
-     "attack": "废铁袋抡砸：把铆钉废铁袋抡过头顶砸地"
+     "layers": 96,
+     "voxels": 40536,
+     "attack": "废铁袋抡砸：把铆钉废铁袋抡过头顶砸地",
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c012_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c013",
      "name_zh": "碾路猪",
      "name_en": "Boarcrusher",
      "tier": "L",
-     "layers": 48,
-     "voxels": 20624,
-     "attack": "犁鼻冲锋：刨地喷烟后低头犁鼻全速冲撞"
+     "layers": 96,
+     "voxels": 135459,
+     "attack": "犁鼻冲锋：刨地喷烟后低头犁鼻全速冲撞",
+     "slice": "96x96x96",
+     "mode_b_scale": 0.52,
+     "strip": "./batches/v2/c013_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c014",
      "name_zh": "预制板巨像",
      "name_en": "Slabcolossus",
      "tier": "XL",
-     "layers": 56,
-     "voxels": 25974,
-     "attack": "巨拳震地：双拳高举重砸地面，碎石与能量冲击波"
+     "layers": 96,
+     "voxels": 143068,
+     "attack": "巨拳震地：双拳高举重砸地面，碎石与能量冲击波",
+     "slice": "96x96x96",
+     "mode_b_scale": 0.63,
+     "strip": "./batches/v2/c014_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c015",
      "name_zh": "锈齿蠕",
      "name_en": "Gearcrawler",
      "tier": "S",
-     "layers": 32,
-     "voxels": 4320,
-     "attack": "昂首啃咬：身体波动蓄力，铁头前扑啃咬"
+     "layers": 96,
+     "voxels": 93511,
+     "attack": "昂首啃咬：身体波动蓄力，铁头前扑啃咬",
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c015_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c016",
      "name_zh": "钢丝草",
      "name_en": "Wirebrush",
      "tier": "S",
-     "layers": 32,
-     "voxels": 9896,
-     "attack": "钢丝针雨：顶部钢丝炸开向四周射出铁针"
+     "layers": 96,
+     "voxels": 218995,
+     "attack": "钢丝针雨：顶部钢丝炸开向四周射出铁针",
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c016_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c017",
      "name_zh": "螺栓根",
      "name_en": "Boltroot",
      "tier": "S",
-     "layers": 32,
-     "voxels": 3018,
-     "attack": "根爪连挥：左右根爪交替横扫"
+     "layers": 96,
+     "voxels": 84115,
+     "attack": "根爪连挥：左右根爪交替横扫",
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c017_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c018",
      "name_zh": "枯桩机",
      "name_en": "Stumprig",
      "tier": "S",
-     "layers": 32,
-     "voxels": 4331,
-     "attack": "警灯脉冲：顶灯蓄能爆闪，铁臂下砸"
+     "layers": 96,
+     "voxels": 103191,
+     "attack": "警灯脉冲：顶灯蓄能爆闪，铁臂下砸",
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c018_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c019",
      "name_zh": "罐头蕨",
      "name_en": "Cannedfern",
      "tier": "S",
-     "layers": 32,
-     "voxels": 5369,
-     "attack": "蕨叶旋风：原地急旋，甩出铁灰蕨叶碎片"
+     "layers": 96,
+     "voxels": 118721,
+     "attack": "蕨叶旋风：原地急旋，甩出铁灰蕨叶碎片",
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c019_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     }
    ],
    "source_sha256": "8327dea20c899ff0",
-   "source_sheet_sha256": "1387045224e0c511"
+   "source_sheet_sha256": "1387045224e0c511",
+   "version": "hd_v2_96_all139"
   },
   {
    "id": "03",
@@ -286,10 +368,10 @@
     "L": 1,
     "XL": 1
    },
-   "voxels": 63590,
+   "voxels": 968994,
    "palette": "palette_D",
    "viewer": "./batches/batch_03/viewer.html",
-   "viewer_bytes": 185855,
+   "viewer_bytes": 63801,
    "contact_sheet": "./batches/batch_03/contact_sheet.webp",
    "contact_thumb": "./batches/batch_03/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -307,84 +389,125 @@
      "name_zh": "诱饵果",
      "name_en": "Baitfruit",
      "tier": "S",
-     "layers": 32,
-     "voxels": 11940
+     "layers": 96,
+     "voxels": 265236,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c020_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c021",
      "name_zh": "逃壳蛋",
      "name_en": "Runshell",
      "tier": "S",
-     "layers": 32,
-     "voxels": 2479
+     "layers": 96,
+     "voxels": 54819,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c021_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c022",
      "name_zh": "荆丝猫",
      "name_en": "Thornprowl",
      "tier": "M",
-     "layers": 40,
-     "voxels": 6340
+     "layers": 96,
+     "voxels": 69930,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c022_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c023",
      "name_zh": "喇叭蠕",
      "name_en": "Blarecrawl",
      "tier": "M",
-     "layers": 40,
-     "voxels": 10028
+     "layers": 96,
+     "voxels": 112294,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c023_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c024",
      "name_zh": "钻针蜂",
      "name_en": "Drillhornet",
      "tier": "M",
-     "layers": 40,
-     "voxels": 4544
+     "layers": 96,
+     "voxels": 48965,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c024_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c025",
      "name_zh": "镐喙鸟",
      "name_en": "Pickbeak",
      "tier": "M",
-     "layers": 40,
-     "voxels": 4054
+     "layers": 96,
+     "voxels": 45005,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c025_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c026",
      "name_zh": "铁面枯木",
      "name_en": "Ironmask",
      "tier": "L",
-     "layers": 48,
-     "voxels": 5484
+     "layers": 96,
+     "voxels": 38500,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.52,
+     "strip": "./batches/v2/c026_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c027",
      "name_zh": "铁翼蝶",
      "name_en": "Tinwing",
      "tier": "XL",
-     "layers": 56,
-     "voxels": 3373
+     "layers": 96,
+     "voxels": 17318,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.63,
+     "strip": "./batches/v2/c027_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c028",
      "name_zh": "岩壳瓢",
      "name_en": "Pebblebug",
      "tier": "S",
-     "layers": 32,
-     "voxels": 10257
+     "layers": 96,
+     "voxels": 204547,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c028_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c029",
      "name_zh": "三叠岩",
      "name_en": "Cairntrio",
      "tier": "S",
-     "layers": 32,
-     "voxels": 5091
+     "layers": 96,
+     "voxels": 112380,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c029_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     }
    ],
    "source_sha256": "bdba97c702d55470",
-   "source_sheet_sha256": "b4e837649cefd353"
+   "source_sheet_sha256": "b4e837649cefd353",
+   "version": "hd_v2_96_all139"
   },
   {
    "id": "04",
@@ -407,10 +530,10 @@
     "S": 5,
     "M": 5
    },
-   "voxels": 84292,
+   "voxels": 1274757,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_04/viewer.html",
-   "viewer_bytes": 182103,
+   "viewer_bytes": 60465,
    "contact_sheet": "./batches/batch_04/contact_sheet.webp",
    "contact_thumb": "./batches/batch_04/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -428,84 +551,125 @@
      "name_zh": "钻角岩兽",
      "name_en": "Drillhorn",
      "tier": "S",
-     "layers": 32,
-     "voxels": 3768
+     "layers": 96,
+     "voxels": 86578,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c030_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c031",
      "name_zh": "乱线虫",
      "name_en": "Frayworm",
      "tier": "S",
-     "layers": 32,
-     "voxels": 14940
+     "layers": 96,
+     "voxels": 302521,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c031_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c032",
      "name_zh": "喷气蝠",
      "name_en": "Jetbat",
      "tier": "S",
-     "layers": 32,
-     "voxels": 2051
+     "layers": 96,
+     "voxels": 57110,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c032_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c033",
      "name_zh": "砖块仔",
      "name_en": "Brickling",
      "tier": "S",
-     "layers": 32,
-     "voxels": 6189
+     "layers": 96,
+     "voxels": 137511,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c033_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c034",
      "name_zh": "井盖兵",
      "name_en": "Lidguard",
      "tier": "S",
-     "layers": 32,
-     "voxels": 3865
+     "layers": 96,
+     "voxels": 94581,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c034_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c035",
      "name_zh": "独臂矿蟹",
      "name_en": "Fiddlelode",
      "tier": "M",
-     "layers": 40,
-     "voxels": 9787
+     "layers": 96,
+     "voxels": 108014,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c035_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c036",
      "name_zh": "锥刺岩",
      "name_en": "Spirecone",
      "tier": "M",
-     "layers": 40,
-     "voxels": 16284
+     "layers": 96,
+     "voxels": 184552,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c036_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c037",
      "name_zh": "瞪眼岩",
      "name_en": "Gazestone",
      "tier": "M",
-     "layers": 40,
-     "voxels": 13747
+     "layers": 96,
+     "voxels": 144547,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c037_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c038",
      "name_zh": "锤首岩兽",
      "name_en": "Hammerslate",
      "tier": "M",
-     "layers": 40,
-     "voxels": 4753
+     "layers": 96,
+     "voxels": 51436,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c038_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c039",
      "name_zh": "驼背岩魔",
      "name_en": "Hunchcrag",
      "tier": "M",
-     "layers": 40,
-     "voxels": 8908
+     "layers": 96,
+     "voxels": 107907,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c039_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     }
    ],
    "source_sha256": "f4307da6a54bc013",
-   "source_sheet_sha256": "db1e4dcaddfdf219"
+   "source_sheet_sha256": "db1e4dcaddfdf219",
+   "version": "hd_v2_96_all139"
   },
   {
    "id": "05",
@@ -530,10 +694,10 @@
     "XL": 2,
     "S": 5
    },
-   "voxels": 106637,
+   "voxels": 1058110,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_05/viewer.html",
-   "viewer_bytes": 226709,
+   "viewer_bytes": 71091,
    "contact_sheet": "./batches/batch_05/contact_sheet.webp",
    "contact_thumb": "./batches/batch_05/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -551,84 +715,125 @@
      "name_zh": "面罩岩猿",
      "name_en": "Maskape",
      "tier": "M",
-     "layers": 40,
-     "voxels": 6598
+     "layers": 96,
+     "voxels": 79226,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c040_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c041",
      "name_zh": "履带舌怪",
      "name_en": "Beltlick",
      "tier": "L",
-     "layers": 48,
-     "voxels": 12630
+     "layers": 96,
+     "voxels": 87402,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.52,
+     "strip": "./batches/v2/c041_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c042",
      "name_zh": "椰壳炮兵",
      "name_en": "Huskmortar",
      "tier": "L",
-     "layers": 48,
-     "voxels": 11105
+     "layers": 96,
+     "voxels": 84333,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.52,
+     "strip": "./batches/v2/c042_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c043",
      "name_zh": "采石巨工",
      "name_en": "Quarryhulk",
      "tier": "XL",
-     "layers": 56,
-     "voxels": 14911
+     "layers": 96,
+     "voxels": 66327,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.63,
+     "strip": "./batches/v2/c043_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c044",
      "name_zh": "锅炉龙",
      "name_en": "Boilerwyrm",
      "tier": "XL",
-     "layers": 56,
-     "voxels": 33118
+     "layers": 96,
+     "voxels": 130718,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.63,
+     "strip": "./batches/v2/c044_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c045",
      "name_zh": "锈钩海盗",
      "name_en": "Hookjack",
      "tier": "S",
-     "layers": 32,
-     "voxels": 5100
+     "layers": 96,
+     "voxels": 112879,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c045_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c046",
      "name_zh": "环齿沙蠕",
      "name_en": "Ringmaw",
      "tier": "S",
-     "layers": 32,
-     "voxels": 2780
+     "layers": 96,
+     "voxels": 59964,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c046_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c047",
      "name_zh": "钉尾蝎",
      "name_en": "Nailtail",
      "tier": "S",
-     "layers": 32,
-     "voxels": 4718
+     "layers": 96,
+     "voxels": 100158,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c047_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c048",
      "name_zh": "咬夹仔",
      "name_en": "Jawtrap",
      "tier": "S",
-     "layers": 32,
-     "voxels": 4854
+     "layers": 96,
+     "voxels": 113907,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c048_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c049",
      "name_zh": "钉柱掌",
      "name_en": "Spikepost",
      "tier": "S",
-     "layers": 32,
-     "voxels": 10823
+     "layers": 96,
+     "voxels": 223196,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c049_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     }
    ],
    "source_sha256": "193215349b723e7a",
-   "source_sheet_sha256": "809c91067f05f741"
+   "source_sheet_sha256": "809c91067f05f741",
+   "version": "hd_v2_96_all139"
   },
   {
    "id": "06",
@@ -652,10 +857,10 @@
     "M": 6,
     "L": 2
    },
-   "voxels": 99242,
+   "voxels": 1039429,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_06/viewer.html",
-   "viewer_bytes": 213339,
+   "viewer_bytes": 65836,
    "contact_sheet": "./batches/batch_06/contact_sheet.webp",
    "contact_thumb": "./batches/batch_06/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -673,84 +878,125 @@
      "name_zh": "管口鳗",
      "name_en": "Pipemoray",
      "tier": "S",
-     "layers": 32,
-     "voxels": 7422
+     "layers": 96,
+     "voxels": 164760,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c050_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c051",
      "name_zh": "锯鬃狮",
      "name_en": "Sawmane",
      "tier": "S",
-     "layers": 32,
-     "voxels": 2198
+     "layers": 96,
+     "voxels": 50156,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c051_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c052",
      "name_zh": "锤尾蜥",
      "name_en": "Macetail",
      "tier": "M",
-     "layers": 40,
-     "voxels": 6260
+     "layers": 96,
+     "voxels": 68930,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c052_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c053",
      "name_zh": "风干鱼骸",
      "name_en": "Jerkyfin",
      "tier": "M",
-     "layers": 40,
-     "voxels": 5599
+     "layers": 96,
+     "voxels": 60943,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c053_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c054",
      "name_zh": "金面尸",
      "name_en": "Maskwrap",
      "tier": "M",
-     "layers": 40,
-     "voxels": 10284
+     "layers": 96,
+     "voxels": 117265,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c054_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c055",
      "name_zh": "漏沙袋",
      "name_en": "Leakbag",
      "tier": "M",
-     "layers": 40,
-     "voxels": 8359
+     "layers": 96,
+     "voxels": 94275,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c055_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c056",
      "name_zh": "铁桶龟",
      "name_en": "Drumturtle",
      "tier": "M",
-     "layers": 40,
-     "voxels": 15340
+     "layers": 96,
+     "voxels": 194445,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c056_drumturtle_hd_v2_strip.png",
+     "source_type": "handcrafted_sdf"
     },
     {
      "id": "c057",
      "name_zh": "蜃影鳗",
      "name_en": "Heatribbon",
      "tier": "M",
-     "layers": 40,
-     "voxels": 2732
+     "layers": 96,
+     "voxels": 32590,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c057_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c058",
      "name_zh": "钢筋刺猬",
      "name_en": "Rebarhog",
      "tier": "L",
-     "layers": 48,
-     "voxels": 24526
+     "layers": 96,
+     "voxels": 147239,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.52,
+     "strip": "./batches/v2/c058_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c059",
      "name_zh": "蒺藜女王",
      "name_en": "Caltropqueen",
      "tier": "L",
-     "layers": 48,
-     "voxels": 16522
+     "layers": 96,
+     "voxels": 108826,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.52,
+     "strip": "./batches/v2/c059_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     }
    ],
    "source_sha256": "af4af331cfc954d4",
-   "source_sheet_sha256": "13fa6e8c7e1941de"
+   "source_sheet_sha256": "13fa6e8c7e1941de",
+   "version": "hd_v2_96_all139"
   },
   {
    "id": "07",
@@ -774,10 +1020,10 @@
     "S": 6,
     "M": 3
    },
-   "voxels": 109678,
+   "voxels": 1305263,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_07/viewer.html",
-   "viewer_bytes": 187206,
+   "viewer_bytes": 62211,
    "contact_sheet": "./batches/batch_07/contact_sheet.webp",
    "contact_thumb": "./batches/batch_07/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -795,84 +1041,125 @@
      "name_zh": "钢冠蛇王",
      "name_en": "Crowncobra",
      "tier": "XL",
-     "layers": 56,
-     "voxels": 40800
+     "layers": 96,
+     "voxels": 169427,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.63,
+     "strip": "./batches/v2/c060_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c061",
      "name_zh": "弹簧兔",
      "name_en": "Springhare",
      "tier": "S",
-     "layers": 32,
-     "voxels": 3788
+     "layers": 96,
+     "voxels": 83385,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c061_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c062",
      "name_zh": "漏斗雪虫",
      "name_en": "Funnelsnow",
      "tier": "S",
-     "layers": 32,
-     "voxels": 5280
+     "layers": 96,
+     "voxels": 115846,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c062_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c063",
      "name_zh": "炭雪团",
      "name_en": "Emberflake",
      "tier": "S",
-     "layers": 32,
-     "voxels": 7685
+     "layers": 96,
+     "voxels": 170690,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c063_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c064",
      "name_zh": "冰凿甲",
      "name_en": "Chiselbeetle",
      "tier": "S",
-     "layers": 32,
-     "voxels": 2811
+     "layers": 96,
+     "voxels": 61832,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c064_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c065",
      "name_zh": "螺刀箱",
      "name_en": "Toolbiter",
      "tier": "S",
-     "layers": 32,
-     "voxels": 9642
+     "layers": 96,
+     "voxels": 212236,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c065_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c066",
      "name_zh": "天线犬",
      "name_en": "Dishpup",
      "tier": "S",
-     "layers": 32,
-     "voxels": 3943
+     "layers": 96,
+     "voxels": 83814,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c066_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c067",
      "name_zh": "蒙眼隼",
      "name_en": "Hoodfalcon",
      "tier": "M",
-     "layers": 40,
-     "voxels": 3022
+     "layers": 96,
+     "voxels": 36067,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c067_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c068",
      "name_zh": "霜灯灵",
      "name_en": "Frostlamp",
      "tier": "M",
-     "layers": 40,
-     "voxels": 7651
+     "layers": 96,
+     "voxels": 86610,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c068_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c069",
      "name_zh": "波纹棚怪",
      "name_en": "Huttrap",
      "tier": "M",
-     "layers": 40,
-     "voxels": 25056
+     "layers": 96,
+     "voxels": 285356,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c069_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     }
    ],
    "source_sha256": "131770dbea7dd356",
-   "source_sheet_sha256": "432fd2669b0b6657"
+   "source_sheet_sha256": "432fd2669b0b6657",
+   "version": "hd_v2_96_all139"
   },
   {
    "id": "08",
@@ -897,10 +1184,10 @@
     "XL": 1,
     "S": 6
    },
-   "voxels": 60449,
+   "voxels": 913929,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_08/viewer.html",
-   "viewer_bytes": 204157,
+   "viewer_bytes": 62307,
    "contact_sheet": "./batches/batch_08/contact_sheet.webp",
    "contact_thumb": "./batches/batch_08/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -918,84 +1205,125 @@
      "name_zh": "帆布嚎灵",
      "name_en": "Tarpwail",
      "tier": "M",
-     "layers": 40,
-     "voxels": 8419
+     "layers": 96,
+     "voxels": 95576,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c070_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c071",
      "name_zh": "散热龙",
      "name_en": "Fintherm",
      "tier": "M",
-     "layers": 40,
-     "voxels": 3863
+     "layers": 96,
+     "voxels": 40720,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c071_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c072",
      "name_zh": "缠杆白蛇",
      "name_en": "Polecoil",
      "tier": "L",
-     "layers": 48,
-     "voxels": 7374
+     "layers": 96,
+     "voxels": 48669,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.52,
+     "strip": "./batches/v2/c072_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c073",
      "name_zh": "白钢翼龙",
      "name_en": "Steelpinion",
      "tier": "XL",
-     "layers": 56,
-     "voxels": 9498
+     "layers": 96,
+     "voxels": 36320,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.63,
+     "strip": "./batches/v2/c073_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c074",
      "name_zh": "气囊蟾",
      "name_en": "Gulpsac",
      "tier": "S",
-     "layers": 32,
-     "voxels": 6560
+     "layers": 96,
+     "voxels": 153697,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c074_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c075",
      "name_zh": "水壶寄居蟹",
      "name_en": "Kettlehermit",
      "tier": "S",
-     "layers": 32,
-     "voxels": 7674
+     "layers": 96,
+     "voxels": 161430,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c075_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c076",
      "name_zh": "潜帽鱼人",
      "name_en": "Divetail",
      "tier": "S",
-     "layers": 32,
-     "voxels": 2625
+     "layers": 96,
+     "voxels": 57192,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c076_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c077",
      "name_zh": "莲尾鱼",
      "name_en": "Petalfin",
      "tier": "S",
-     "layers": 32,
-     "voxels": 3904
+     "layers": 96,
+     "voxels": 87218,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c077_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c078",
      "name_zh": "黄雨衣骷髅",
      "name_en": "Slickskull",
      "tier": "S",
-     "layers": 32,
-     "voxels": 3487
+     "layers": 96,
+     "voxels": 76652,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c078_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c079",
      "name_zh": "桶腹蛮汉",
      "name_en": "Drumgut",
      "tier": "S",
-     "layers": 32,
-     "voxels": 7045
+     "layers": 96,
+     "voxels": 156455,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c079_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     }
    ],
    "source_sha256": "825ae8498a744f00",
-   "source_sheet_sha256": "3e5baa6518965f6f"
+   "source_sheet_sha256": "3e5baa6518965f6f",
+   "version": "hd_v2_96_all139"
   },
   {
    "id": "09",
@@ -1020,10 +1348,10 @@
     "L": 2,
     "XL": 1
    },
-   "voxels": 113472,
+   "voxels": 1126950,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_09/viewer.html",
-   "viewer_bytes": 215924,
+   "viewer_bytes": 63786,
    "contact_sheet": "./batches/batch_09/contact_sheet.webp",
    "contact_thumb": "./batches/batch_09/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -1041,84 +1369,125 @@
      "name_zh": "油泥团",
      "name_en": "Gunkblob",
      "tier": "S",
-     "layers": 32,
-     "voxels": 6500
+     "layers": 96,
+     "voxels": 134434,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c080_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c081",
      "name_zh": "阀门滴",
      "name_en": "Valvedrip",
      "tier": "S",
-     "layers": 32,
-     "voxels": 5928
+     "layers": 96,
+     "voxels": 131336,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c081_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c082",
      "name_zh": "轮胎龟仔",
      "name_en": "Tireback",
      "tier": "S",
-     "layers": 32,
-     "voxels": 6610
+     "layers": 96,
+     "voxels": 141374,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c082_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c083",
      "name_zh": "腐臭花",
      "name_en": "Stenchbloom",
      "tier": "M",
-     "layers": 40,
-     "voxels": 8070
+     "layers": 96,
+     "voxels": 90762,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c083_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c084",
      "name_zh": "铁腹蝌蚪",
      "name_en": "Steelpole",
      "tier": "M",
-     "layers": 40,
-     "voxels": 16067
+     "layers": 96,
+     "voxels": 169006,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c084_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c085",
      "name_zh": "脊椎虫",
      "name_en": "Spinecrawler",
      "tier": "M",
-     "layers": 40,
-     "voxels": 6471
+     "layers": 96,
+     "voxels": 71900,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c085_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c086",
      "name_zh": "鸵爪凶鸟",
      "name_en": "Razorstrich",
      "tier": "L",
-     "layers": 48,
-     "voxels": 8834
+     "layers": 96,
+     "voxels": 57571,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.52,
+     "strip": "./batches/v2/c086_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c087",
      "name_zh": "花斑胶牛",
      "name_en": "Patchcow",
      "tier": "L",
-     "layers": 48,
-     "voxels": 21198
+     "layers": 96,
+     "voxels": 138658,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.52,
+     "strip": "./batches/v2/c087_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c088",
      "name_zh": "储罐蛙",
      "name_en": "Tankfrog",
      "tier": "XL",
-     "layers": 56,
-     "voxels": 31391
+     "layers": 96,
+     "voxels": 139102,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.63,
+     "strip": "./batches/v2/c088_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c089",
      "name_zh": "灯芯火仔",
      "name_en": "Wickling",
      "tier": "S",
-     "layers": 32,
-     "voxels": 2403
+     "layers": 96,
+     "voxels": 52807,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c089_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     }
    ],
    "source_sha256": "be2c676371109d11",
-   "source_sheet_sha256": "ae6470e48407fd7b"
+   "source_sheet_sha256": "ae6470e48407fd7b",
+   "version": "hd_v2_96_all139"
   },
   {
    "id": "10",
@@ -1141,10 +1510,10 @@
     "S": 6,
     "M": 4
    },
-   "voxels": 77448,
+   "voxels": 1322652,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_10/viewer.html",
-   "viewer_bytes": 167120,
+   "viewer_bytes": 56648,
    "contact_sheet": "./batches/batch_10/contact_sheet.webp",
    "contact_thumb": "./batches/batch_10/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -1162,84 +1531,125 @@
      "name_zh": "熔枝珊",
      "name_en": "Kilnbranch",
      "tier": "S",
-     "layers": 32,
-     "voxels": 3000
+     "layers": 96,
+     "voxels": 83793,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c090_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c091",
      "name_zh": "铁匣舌",
      "name_en": "Latchmaw",
      "tier": "S",
-     "layers": 32,
-     "voxels": 10953
+     "layers": 96,
+     "voxels": 241804,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c091_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c092",
      "name_zh": "烟雾仔",
      "name_en": "Fumeling",
      "tier": "S",
-     "layers": 32,
-     "voxels": 10966
+     "layers": 96,
+     "voxels": 242579,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c092_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c093",
      "name_zh": "铁钩船长",
      "name_en": "Bilgecap",
      "tier": "S",
-     "layers": 32,
-     "voxels": 6977
+     "layers": 96,
+     "voxels": 155532,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c093_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c094",
      "name_zh": "煤堆仔",
      "name_en": "Coalstack",
      "tier": "S",
-     "layers": 32,
-     "voxels": 5418
+     "layers": 96,
+     "voxels": 119905,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c094_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c095",
      "name_zh": "炉膛蝠",
      "name_en": "Furnacebat",
      "tier": "S",
-     "layers": 32,
-     "voxels": 2082
+     "layers": 96,
+     "voxels": 54194,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c095_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c096",
      "name_zh": "散热蝾螈",
      "name_en": "Radigill",
      "tier": "M",
-     "layers": 40,
-     "voxels": 5246
+     "layers": 96,
+     "voxels": 56743,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c096_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c097",
      "name_zh": "窑炉鱼",
      "name_en": "Kilnfish",
      "tier": "M",
-     "layers": 40,
-     "voxels": 5240
+     "layers": 96,
+     "voxels": 56933,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c097_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c098",
      "name_zh": "汽笛魔人",
      "name_en": "Whistlefiend",
      "tier": "M",
-     "layers": 40,
-     "voxels": 11328
+     "layers": 96,
+     "voxels": 128746,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c098_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c099",
      "name_zh": "煤烟云",
      "name_en": "Sootcloud",
      "tier": "M",
-     "layers": 40,
-     "voxels": 16238
+     "layers": 96,
+     "voxels": 182423,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c099_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     }
    ],
    "source_sha256": "7249a7021a0517ac",
-   "source_sheet_sha256": "e20b25285e12daee"
+   "source_sheet_sha256": "e20b25285e12daee",
+   "version": "hd_v2_96_all139"
   },
   {
    "id": "11",
@@ -1264,10 +1674,10 @@
     "XL": 1,
     "S": 1
    },
-   "voxels": 111248,
+   "voxels": 1055328,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_11/viewer.html",
-   "viewer_bytes": 228450,
+   "viewer_bytes": 68759,
    "contact_sheet": "./batches/batch_11/contact_sheet.webp",
    "contact_thumb": "./batches/batch_11/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -1285,84 +1695,125 @@
      "name_zh": "吊爪火手",
      "name_en": "Clawflare",
      "tier": "M",
-     "layers": 40,
-     "voxels": 6273
+     "layers": 96,
+     "voxels": 71260,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c100_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c101",
      "name_zh": "炉背龙",
      "name_en": "Flueback",
      "tier": "L",
-     "layers": 48,
-     "voxels": 7090
+     "layers": 96,
+     "voxels": 44798,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.52,
+     "strip": "./batches/v2/c101_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c102",
      "name_zh": "熔坑墩",
      "name_en": "Cratermound",
      "tier": "L",
-     "layers": 48,
-     "voxels": 19546
+     "layers": 96,
+     "voxels": 129534,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.52,
+     "strip": "./batches/v2/c102_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c103",
      "name_zh": "炭火车龙",
      "name_en": "Cinderloco",
      "tier": "XL",
-     "layers": 56,
-     "voxels": 26626
+     "layers": 96,
+     "voxels": 108955,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.63,
+     "strip": "./batches/v2/c103_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c104",
      "name_zh": "锚链鬼",
      "name_en": "Chainshroud",
      "tier": "S",
-     "layers": 32,
-     "voxels": 5928
+     "layers": 96,
+     "voxels": 131291,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c104_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c105",
      "name_zh": "活塞拳兔",
      "name_en": "Pistonbunn",
      "tier": "M",
-     "layers": 40,
-     "voxels": 9435
+     "layers": 96,
+     "voxels": 120359,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c105_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c106",
      "name_zh": "泥沼王",
      "name_en": "Mudmonarch",
      "tier": "M",
-     "layers": 40,
-     "voxels": 7252
+     "layers": 96,
+     "voxels": 107516,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c106_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c107",
      "name_zh": "软管章",
      "name_en": "Hosepus",
      "tier": "M",
-     "layers": 40,
-     "voxels": 12788
+     "layers": 96,
+     "voxels": 144842,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c107_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c108",
      "name_zh": "啃管熊",
      "name_en": "Pipechew",
      "tier": "M",
-     "layers": 40,
-     "voxels": 10576
+     "layers": 96,
+     "voxels": 119515,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c108_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c109",
      "name_zh": "叉夜鬼",
      "name_en": "Nightfork",
      "tier": "M",
-     "layers": 40,
-     "voxels": 5734
+     "layers": 96,
+     "voxels": 77258,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c109_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     }
    ],
    "source_sha256": "617c3b96eeee87c0",
-   "source_sheet_sha256": "bc9bbd4e44d6514d"
+   "source_sheet_sha256": "bc9bbd4e44d6514d",
+   "version": "hd_v2_96_all139"
   },
   {
    "id": "12",
@@ -1384,10 +1835,10 @@
    "tiers": {
     "M": 10
    },
-   "voxels": 91904,
+   "voxels": 1034520,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_12/viewer.html",
-   "viewer_bytes": 197429,
+   "viewer_bytes": 62564,
    "contact_sheet": "./batches/batch_12/contact_sheet.webp",
    "contact_thumb": "./batches/batch_12/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -1405,84 +1856,125 @@
      "name_zh": "纽扣布偶",
      "name_en": "Buttonrag",
      "tier": "M",
-     "layers": 40,
-     "voxels": 11606
+     "layers": 96,
+     "voxels": 133160,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c110_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c111",
      "name_zh": "尖项圈犬",
      "name_en": "Collarbark",
      "tier": "M",
-     "layers": 40,
-     "voxels": 6726
+     "layers": 96,
+     "voxels": 81210,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c111_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c112",
      "name_zh": "压扁蜥",
      "name_en": "Pressgecko",
      "tier": "M",
-     "layers": 40,
-     "voxels": 6381
+     "layers": 96,
+     "voxels": 64398,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c112_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c113",
      "name_zh": "插座猪",
      "name_en": "Plugpig",
      "tier": "M",
-     "layers": 40,
-     "voxels": 12680
+     "layers": 96,
+     "voxels": 146692,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c113_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c114",
      "name_zh": "扳尾猴",
      "name_en": "Wrenchtail",
      "tier": "M",
-     "layers": 40,
-     "voxels": 9422
+     "layers": 96,
+     "voxels": 108030,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c114_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c115",
      "name_zh": "捕兽夹熊",
      "name_en": "Trapmaw",
      "tier": "M",
-     "layers": 40,
-     "voxels": 10106
+     "layers": 96,
+     "voxels": 115054,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c115_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c116",
      "name_zh": "滚筒怪",
      "name_en": "Tumblebin",
      "tier": "M",
-     "layers": 40,
-     "voxels": 8788
+     "layers": 96,
+     "voxels": 91526,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c116_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c117",
      "name_zh": "喇叭嘴鸭",
      "name_en": "Honkbill",
      "tier": "M",
-     "layers": 40,
-     "voxels": 8790
+     "layers": 96,
+     "voxels": 96510,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c117_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c118",
      "name_zh": "钟裙偶",
      "name_en": "Bellmaiden",
      "tier": "M",
-     "layers": 40,
-     "voxels": 11576
+     "layers": 96,
+     "voxels": 132372,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c118_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c119",
      "name_zh": "独轮灯卫",
      "name_en": "Wheelamp",
      "tier": "M",
-     "layers": 40,
-     "voxels": 5829
+     "layers": 96,
+     "voxels": 65568,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c119_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     }
    ],
    "source_sha256": "37b73ed19ecce87a",
-   "source_sheet_sha256": "5cfb6ed0e205c539"
+   "source_sheet_sha256": "5cfb6ed0e205c539",
+   "version": "hd_v2_96_all139"
   },
   {
    "id": "13",
@@ -1506,10 +1998,10 @@
     "S": 3,
     "L": 3
    },
-   "voxels": 91576,
+   "voxels": 1061971,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_13/viewer.html",
-   "viewer_bytes": 194060,
+   "viewer_bytes": 65622,
    "contact_sheet": "./batches/batch_13/contact_sheet.webp",
    "contact_thumb": "./batches/batch_13/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -1527,84 +2019,125 @@
      "name_zh": "铁砧拳手",
      "name_en": "Anvilfist",
      "tier": "M",
-     "layers": 40,
-     "voxels": 9666
+     "layers": 96,
+     "voxels": 122591,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c120_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c121",
      "name_zh": "灯鳍鹅",
      "name_en": "Lampfin",
      "tier": "M",
-     "layers": 40,
-     "voxels": 8025
+     "layers": 96,
+     "voxels": 105662,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c121_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c122",
      "name_zh": "订书钳虾",
      "name_en": "Staplecraw",
      "tier": "M",
-     "layers": 40,
-     "voxels": 8508
+     "layers": 96,
+     "voxels": 94015,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c122_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c123",
      "name_zh": "面罩摔角手",
      "name_en": "Visorslam",
      "tier": "M",
-     "layers": 40,
-     "voxels": 5860
+     "layers": 96,
+     "voxels": 66259,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.44,
+     "strip": "./batches/v2/c123_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c124",
      "name_zh": "惊灯鱼",
      "name_en": "Flashfin",
      "tier": "S",
-     "layers": 32,
-     "voxels": 7544
+     "layers": 96,
+     "voxels": 158108,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c124_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c125",
      "name_zh": "风向鱼",
      "name_en": "Vanefish",
      "tier": "S",
-     "layers": 32,
-     "voxels": 4942
+     "layers": 96,
+     "voxels": 108467,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c125_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c126",
      "name_zh": "铁甲蛞蝓",
      "name_en": "Platyslug",
      "tier": "S",
-     "layers": 32,
-     "voxels": 4942
+     "layers": 96,
+     "voxels": 110557,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c126_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c127",
      "name_zh": "拾荒袋",
      "name_en": "Scavsack",
      "tier": "L",
-     "layers": 48,
-     "voxels": 22438
+     "layers": 96,
+     "voxels": 148345,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.52,
+     "strip": "./batches/v2/c127_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c128",
      "name_zh": "车门骑士",
      "name_en": "Doorknight",
      "tier": "L",
-     "layers": 48,
-     "voxels": 6886
+     "layers": 96,
+     "voxels": 60358,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.52,
+     "strip": "./batches/v2/c128_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c129",
      "name_zh": "齿轮术士",
      "name_en": "Cogwizard",
      "tier": "L",
-     "layers": 48,
-     "voxels": 12765
+     "layers": 96,
+     "voxels": 87609,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.52,
+     "strip": "./batches/v2/c129_cogwizard_hd_v2_strip.png",
+     "source_type": "handcrafted_sdf"
     }
    ],
    "source_sha256": "6c1140ef729be84d",
-   "source_sheet_sha256": "8da46a053ebb5098"
+   "source_sheet_sha256": "8da46a053ebb5098",
+   "version": "hd_v2_96_all139"
   },
   {
    "id": "14",
@@ -1627,10 +2160,10 @@
     "XL": 2,
     "S": 1
    },
-   "voxels": 151820,
+   "voxels": 1077039,
    "palette": "palette_D (20 colours)",
    "viewer": "./batches/batch_14/viewer.html",
-   "viewer_bytes": 242706,
+   "viewer_bytes": 74049,
    "contact_sheet": "./batches/batch_14/contact_sheet.webp",
    "contact_thumb": "./batches/batch_14/contact_sheet_thumb.webp",
    "thumb_size": [
@@ -1648,76 +2181,121 @@
      "name_zh": "泳圈懒汉",
      "name_en": "Tubeloafer",
      "tier": "L",
-     "layers": 48,
-     "voxels": 19034
+     "layers": 96,
+     "voxels": 117319,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.52,
+     "strip": "./batches/v2/c130_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c131",
      "name_zh": "瓶盖元帅",
      "name_en": "Capmarshal",
      "tier": "L",
-     "layers": 48,
-     "voxels": 11448
+     "layers": 96,
+     "voxels": 74045,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.52,
+     "strip": "./batches/v2/c131_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c132",
      "name_zh": "调频巫",
      "name_en": "Dialseer",
      "tier": "L",
-     "layers": 48,
-     "voxels": 14830
+     "layers": 96,
+     "voxels": 97432,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.52,
+     "strip": "./batches/v2/c132_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c133",
      "name_zh": "路牌角斗士",
      "name_en": "Signclad",
      "tier": "L",
-     "layers": 48,
-     "voxels": 13151
+     "layers": 96,
+     "voxels": 81515,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.52,
+     "strip": "./batches/v2/c133_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c134",
      "name_zh": "伞骨恶魔",
      "name_en": "Ribfiend",
      "tier": "L",
-     "layers": 48,
-     "voxels": 6684
+     "layers": 96,
+     "voxels": 52867,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.52,
+     "strip": "./batches/v2/c134_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c135",
      "name_zh": "履带甲虫炮",
      "name_en": "Treadbeetle",
      "tier": "L",
-     "layers": 48,
-     "voxels": 27557
+     "layers": 96,
+     "voxels": 167475,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.52,
+     "strip": "./batches/v2/c135_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c136",
      "name_zh": "铁座魔王",
      "name_en": "Rustthrone",
      "tier": "XL",
-     "layers": 56,
-     "voxels": 29241
+     "layers": 96,
+     "voxels": 215444,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.63,
+     "strip": "./batches/v2/c136_rustthrone_hd_v2_strip.png",
+     "source_type": "handcrafted_sdf"
     },
     {
      "id": "c137",
      "name_zh": "锈壳巨鲸",
      "name_en": "Hulkwhale",
      "tier": "XL",
-     "layers": 56,
-     "voxels": 21523
+     "layers": 96,
+     "voxels": 87853,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.63,
+     "strip": "./batches/v2/c137_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     },
     {
      "id": "c138",
      "name_zh": "发条礼盒",
      "name_en": "Wrapspring",
      "tier": "S",
-     "layers": 32,
-     "voxels": 8352
+     "layers": 96,
+     "voxels": 183089,
+     "slice": "96x96x96",
+     "mode_b_scale": 0.333,
+     "strip": "./batches/v2/c138_hd_v2_strip.png",
+     "source_type": "sdf_remaster_v2"
     }
    ],
    "source_sha256": "74cf62b80c2bf780",
-   "source_sheet_sha256": "7cd971aeac96811f"
+   "source_sheet_sha256": "7cd971aeac96811f",
+   "version": "hd_v2_96_all139"
   }
- ]
+ ],
+ "version": "hd_v2_96_all139",
+ "slice_spec": "96x96x96 (9216x96 PNG)",
+ "recommended_mode_b_scales": {
+  "S": 0.333,
+  "M": 0.44,
+  "L": 0.52,
+  "XL": 0.63
+ }
 }
