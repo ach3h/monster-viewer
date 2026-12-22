@@ -234,9 +234,22 @@
     g.fillStyle = "rgba(10,6,4,.42)"; g.beginPath(); g.ellipse(Math.round(p[0]), Math.round(p[1]) + 1, rx * p[2], ry * p[2] * Math.max(.35, Math.sin(D.elev * Math.PI / 180)), 0, 0, TAU); g.fill();
   }
 
-  function humanPos() { return D.mon ? [-26, 0] : [0, 0]; }
-  function monPos() { return [24, 0]; }
-  function targetPos() { var m = monPos(); return D.mon ? [m[0] - 12, m[1]] : [0, 42]; }
+  function hasComp() { return !!(D.h && D.h.companion && D.comp); }
+  function humanPos() { if (hasComp()) return D.mon ? [-36, -2] : [-14, -4]; return D.mon ? [-26, 0] : [0, 0]; }
+  function compPos() { return D.mon ? [-17, 7] : [12, 6]; }
+  function monPos() { return D.mon && hasComp() ? [30, 0] : [24, 0]; }
+  function targetPos() {
+    if (D.mon) { var m = monPos(); return [m[0] - 12, m[1]]; }
+    if (hasComp()) { var c = compPos(); return [c[0] + 3, c[1] + 34]; }
+    return [0, 42];
+  }
+  // 仆从动作：跟随主人动作；攻击时仆从比主人稍晚半拍挥砍
+  function compPose() {
+    var p = curPose();
+    if (D.act === "attack" && D.attacking) { var iv = D.h.attack_interval_sec || 1; var ph = ((D.atkT + iv * 0.15) % iv) / iv; return ph < 0.5 ? "atk_0" : "atk_1"; }
+    return p;
+  }
+  function compSrc(p) { var s = D.h.companion.strips || {}; return s[p] || (p === "idle" ? s.walk_0 : null) || s.walk_0 || s.idle; }
 
   function drawDetail() {
     var g = ctx, W = D.W, H = D.H;
@@ -256,6 +269,11 @@
     }
     shadow(g, hp[0], hp[1], 11, 8);
     items.push({ y: proj(hp[0], hp[1], 0)[1], kind: "human" });
+    if (hasComp()) {
+      var cp0 = compPos();
+      shadow(g, cp0[0], cp0[1], 10, 8);
+      items.push({ y: proj(cp0[0], cp0[1], 0)[1], kind: "comp" });
+    }
     items.sort(function (a, b) { return a.y - b.y; });
     var eb = Math.round(D.elev);
     var S = D.S * D.zoom;
@@ -268,6 +286,12 @@
         var e = getBaked(src, L, eb, S, dirOf(D.yaw), h.mode_b_scale || HB.SCALE, HB.K);
         var q = proj(hp[0], hp[1], 0);
         g.drawImage(e.c, Math.round(q[0] - e.oxc), Math.round(q[1] - e.oyc));
+      } else if (it.kind === "comp") {
+        var cpp = compPos(), cpose = compPose(), csrc = compSrc(cpose), CL = D.comp[cpose] || D.comp.walk_0 || D.comp.idle;
+        if (!CL) return;
+        var e3 = getBaked(csrc, CL, eb, S, dirOf(D.yaw), D.h.companion.mode_b_scale || HB.SCALE, HB.K);
+        var q3 = proj(cpp[0], cpp[1], 0);
+        g.drawImage(e3.c, Math.round(q3[0] - e3.oxc), Math.round(q3[1] - e3.oyc));
       } else {
         var mp = monPos(), mref = DATA.scale_ref_monster;
         var e2 = getBaked(mref.strip, D.monLayers, eb, S, dirOf(D.yaw + Math.PI), mref.mode_b_scale, 1);
@@ -313,12 +337,62 @@
       var dist = Math.hypot(T.x - sx, T.y - sy);
       D.projs.push({ kind: kind, x0: sx, y0: sy, z0: mz, x1: T.x + (Math.random() - .5) * 5, y1: T.y + (Math.random() - .5) * 5, z1: T.z + (Math.random() - .5) * 4, u: 0, T: Math.max(0.08, dist / (kind === "gold_gatling_tracer_stream" ? 520 : 420) * 3.2), v: v, n: D.shotN });
       D.fx.push({ kind: kind === "gold_gatling_tracer_stream" ? "gatling_muzzle" : "twin_muzzle", x: sx, y: sy, z: mz, fx: fx[0], fy: fx[1], t: 0, life: 0.08, v: v });
+    } else if (NEW_FX[kind]) {
+      fireNew(kind, hp, fx, mx, my, mz, T, v, life);
     } else {
-      // 未实装的特效类型（新小人后续扩展）：通用主色闪光
+      // 规范之外的未知类型：记录警告，并用该兵种主色画一个区别于其他类型的标记，便于发现缺画法
+      if (!D.unknownWarned) D.unknownWarned = {};
+      if (!D.unknownWarned[kind]) { D.unknownWarned[kind] = 1; console.warn("未实装的特效类型：" + kind); }
+      D.unknownFx = (D.unknownFx || 0) + 1;
       D.fx.push({ kind: "generic", x: T.x, y: T.y, z: T.z, t: 0, life: life, v: v });
     }
     D.fireCount = (D.fireCount || 0) + 1;
   }
+  // ---- human_vfx_spec v2.0 新增的 16 种特效 ----
+  var NEW_FX = {
+    jump_impact_chainaxe_arc: 1, crimson_dual_saw_cross: 1, golden_command_ripple: 1, cone_flamethrower_stream: 1,
+    cold_white_sniper_tracer: 1, parabolic_rocket_blast: 1, healing_emerald_crosses: 1, electric_arc_hex_shield: 1,
+    heavy_maul_earthshatter: 1, dark_crimson_flail_whip: 1, silver_twin_backstab_x: 1, mortar_high_arc_shell: 1,
+    white_hot_melta_beam: 1, plasma_orb_ring_burst: 1, sacred_rune_ring_debuff: 1, servitor_sparks_signal: 1
+  };
+  function fireNew(kind, hp, fx, mx, my, mz, T, v, life) {
+    var seed = Math.random() * 100, n = D.shotN;
+    var base = { kind: kind, fx: fx[0], fy: fx[1], t: 0, v: v, seed: seed, n: n, tx: T.x, ty: T.y, tz: T.z };
+    var add = function (o) { for (var k in base) if (!(k in o)) o[k] = base[k]; D.fx.push(o); };
+    var dist = Math.hypot(T.x - mx, T.y - my);
+    if (kind === "jump_impact_chainaxe_arc") {
+      add({ x: hp[0], y: hp[1], life: Math.max(life, 0.3) });
+    } else if (kind === "crimson_dual_saw_cross" || kind === "silver_twin_backstab_x") {
+      add({ x: hp[0] + fx[0] * 12, y: hp[1] + fx[1] * 12, life: Math.max(life, 0.2), flip: n % 2 });
+    } else if (kind === "dark_crimson_flail_whip") {
+      add({ x: hp[0], y: hp[1], life: Math.max(life, 0.2), flip: n % 2 });
+    } else if (kind === "golden_command_ripple" || kind === "sacred_rune_ring_debuff") {
+      add({ x: hp[0], y: hp[1], life: Math.max(life, 0.45) });
+    } else if (kind === "healing_emerald_crosses") {
+      add({ x: hp[0], y: hp[1], life: Math.max(life, 0.6) });
+    } else if (kind === "heavy_maul_earthshatter") {
+      add({ x: hp[0] + fx[0] * 11, y: hp[1] + fx[1] * 11, life: Math.max(life, 0.4) });
+    } else if (kind === "cone_flamethrower_stream") {
+      add({ x: mx, y: my, z: 11, life: Math.max(life, 0.25) });
+    } else if (kind === "cold_white_sniper_tracer") {
+      add({ x: mx, y: my, z: 13, life: Math.max(life, 0.25) });
+    } else if (kind === "white_hot_melta_beam") {
+      add({ x: mx, y: my, z: 12, life: Math.max(life, 0.25) });
+    } else if (kind === "electric_arc_hex_shield") {
+      add({ x: mx, y: my, z: 12, life: Math.max(life, 0.3) });
+    } else if (kind === "servitor_sparks_signal") {
+      var cp = hasComp() ? compPos() : [hp[0] + 14, hp[1] + 6];
+      add({ x: hp[0], y: hp[1], life: Math.max(life, 0.3), cx: cp[0], cy: cp[1] });
+    } else if (kind === "parabolic_rocket_blast" || kind === "mortar_high_arc_shell" || kind === "plasma_orb_ring_burst") {
+      var tt = kind === "mortar_high_arc_shell" ? 0.7 : kind === "parabolic_rocket_blast" ? 0.5 : 0.38;
+      var z0 = kind === "mortar_high_arc_shell" ? 16 : 13;
+      D.projs.push({ kind: kind, x0: mx, y0: my, z0: z0, x1: T.x, y1: T.y, z1: 2, u: 0, T: tt, v: v, n: n,
+        arc: kind === "mortar_high_arc_shell" ? 34 : kind === "parabolic_rocket_blast" ? 12 : 0, seed: seed });
+      if (kind !== "mortar_high_arc_shell") D.fx.push({ kind: "new_muzzle", sub: kind, x: mx, y: my, z: z0, t: 0, life: 0.1, v: v });
+    }
+  }
+  function projZ(p, u) { return lerp(p.z0, p.z1, u) + (p.arc ? Math.sin(Math.PI * u) * p.arc : 0); }
+
   function updCombat(dt) {
     var h = D.h; if (!h || !ready(h)) return;
     if (D.act === "attack" && D.attacking) {
@@ -335,7 +409,13 @@
     j = 0;
     for (var k = 0; k < D.projs.length; k++) {
       var p = D.projs[k]; p.u += dt / p.T;
-      if (p.u >= 1) { D.fx.push({ kind: "impact", sub: p.kind, x: p.x1, y: p.y1, z: p.z1, t: 0, life: p.kind === "neon_purple_twin_pulse" ? 0.15 : 0.14, v: p.v }); continue; }
+      if (p.u >= 1) {
+        if (p.kind === "parabolic_rocket_blast") D.fx.push({ kind: "blast", sub: p.kind, x: p.x1, y: p.y1, z: 2, t: 0, life: 0.42, v: p.v, seed: p.seed });
+        else if (p.kind === "mortar_high_arc_shell") D.fx.push({ kind: "blast", sub: p.kind, x: p.x1, y: p.y1, z: 2, t: 0, life: 0.5, v: p.v, seed: p.seed });
+        else if (p.kind === "plasma_orb_ring_burst") D.fx.push({ kind: "plasma_ring", x: p.x1, y: p.y1, z: 8, t: 0, life: 0.3, v: p.v });
+        else D.fx.push({ kind: "impact", sub: p.kind, x: p.x1, y: p.y1, z: p.z1, t: 0, life: p.kind === "neon_purple_twin_pulse" ? 0.15 : 0.14, v: p.v });
+        continue;
+      }
       D.projs[j++] = p;
     }
     D.projs.length = j;
@@ -355,9 +435,28 @@
     };
     for (var pi = 0; pi < D.projs.length; pi++) {
       var p = D.projs[pi], v = p.v;
-      var x = lerp(p.x0, p.x1, p.u), y = lerp(p.y0, p.y1, p.u), z = lerp(p.z0, p.z1, p.u);
+      var x = lerp(p.x0, p.x1, p.u), y = lerp(p.y0, p.y1, p.u), z = projZ(p, p.u);
       var head = P(x, y, z), S = head[2];
-      if (p.kind === "gold_gatling_tracer_stream") {
+      var trail = function (back, n) { var pts = []; for (var q = 0; q <= n; q++) { var uu = back + (p.u - back) * q / n; pts.push(P(lerp(p.x0, p.x1, uu), lerp(p.y0, p.y1, uu), projZ(p, uu))); } return pts; };
+      if (p.kind === "parabolic_rocket_blast") {
+        var tp1 = trail(Math.max(0, p.u - 0.45), 8);
+        for (var q1 = 0; q1 < tp1.length - 1; q1++) { var fq = q1 / tp1.length; g.globalAlpha = 0.25 + 0.6 * fq; dot(tp1[q1], q1 % 2 ? "#8a8078" : "#b8ada2", (1.2 + fq * 1.2) * S); }
+        g.globalAlpha = 1;
+        var bk1 = Math.max(0, p.u - 0.08); var tl1 = P(lerp(p.x0, p.x1, bk1), lerp(p.y0, p.y1, bk1), projZ(p, bk1));
+        line(tl1, head, v.secondary, 2.2 * S); dot(head, v.main, 3 * S); dot(head, v.core, 1.4 * S);
+      } else if (p.kind === "mortar_high_arc_shell") {
+        var tp2 = trail(Math.max(0, p.u - 0.3), 6);
+        for (var q2 = 0; q2 < tp2.length - 1; q2++) { g.globalAlpha = 0.35; dot(tp2[q2], v.secondary, 1.3 * S); }
+        g.globalAlpha = 1; dot(head, "#3a3430", 3.2 * S); dot(head, v.main, 1.8 * S);
+      } else if (p.kind === "plasma_orb_ring_burst") {
+        var bk3 = Math.max(0, p.u - 0.28);
+        var tl3 = P(lerp(p.x0, p.x1, bk3), lerp(p.y0, p.y1, bk3), projZ(p, bk3));
+        var md3 = P(lerp(p.x0, p.x1, (bk3 + p.u) / 2), lerp(p.y0, p.y1, (bk3 + p.u) / 2), projZ(p, (bk3 + p.u) / 2));
+        g.globalAlpha = 0.6; line(tl3, md3, v.main, 1.4 * S); g.globalAlpha = 0.9; line(md3, head, v.secondary, 2.2 * S); g.globalAlpha = 1;
+        g.fillStyle = v.main; g.beginPath(); g.arc(head[0], head[1], Math.max(2, 3 * S), 0, TAU); g.fill();
+        g.fillStyle = v.secondary; g.beginPath(); g.arc(head[0], head[1], Math.max(1.4, 2 * S), 0, TAU); g.fill();
+        dot(head, v.core, 1.6 * S);
+      } else if (p.kind === "gold_gatling_tracer_stream") {
         var back = Math.max(0, p.u - 0.16);
         var tail = P(lerp(p.x0, p.x1, back), lerp(p.y0, p.y1, back), lerp(p.z0, p.z1, back));
         var mid = P(lerp(p.x0, p.x1, (back + p.u) / 2), lerp(p.y0, p.y1, (back + p.u) / 2), lerp(p.z0, p.z1, (back + p.u) / 2));
@@ -440,6 +539,283 @@
           for (var k8 = 0; k8 < 4; k8++) { var a8 = k8 * 1.9 + f.x; dot([B8[0] + Math.cos(a8) * (2 + pr * 4) * S8, B8[1] + Math.sin(a8) * (2 + pr * 4) * S8], k8 % 2 ? v.main : v.secondary, 1.1 * S8); }
           line([B8[0] - 2.5 * S8, B8[1]], [B8[0] + 2.5 * S8, B8[1]], v.main, 1.1 * S8); dot(B8, v.core, 1.4 * S8); g.globalAlpha = 1;
         }
+      } else if (f.kind === "jump_impact_chainaxe_arc") {
+        // hd08：落地冲击环 + 链锯斧劈砍弧
+        var S10 = P(f.x, f.y, 0)[2], ang10 = Math.atan2(f.fy, f.fx);
+        var rr10 = 4 + pr * 12, pts10 = [];
+        for (var i10 = 0; i10 <= 28; i10++) { var a10 = i10 / 28 * TAU; pts10.push(P(f.x + Math.cos(a10) * rr10, f.y + Math.sin(a10) * rr10, 0.5)); }
+        g.globalAlpha = Math.max(0, 1 - pr * 1.1); poly(pts10, v.main, 1.6 * S10); poly(pts10, v.secondary, 0.8 * S10); g.globalAlpha = 1;
+        if (pr < 0.35) { var c10 = P(f.x, f.y, 0.5); g.fillStyle = v.core; g.beginPath(); g.ellipse(c10[0], c10[1], 3 * S10, 1.5 * S10, 0, 0, TAU); g.fill(); }
+        var cx10 = f.x + f.fx * 7, cy10 = f.y + f.fy * 7;
+        g.globalAlpha = Math.max(0, 1 - pr * 0.9);
+        poly(arcPts(cx10, cy10, 10, ang10 + 0.5, 1.1, 9, 13, 1.2), v.main, 2.2 * S10);
+        poly(arcPts(cx10, cy10, 10, ang10 + 0.5, 0.9, 8, 11, 0), v.secondary, 1.1 * S10);
+        poly(arcPts(cx10, cy10, 10, ang10 + 0.5, 0.45, 8.2, 5, 0), v.core, 1 * S10);
+        for (var k10 = 0; k10 < 5; k10++) { var aa = ang10 + (rnd2(f.seed, k10) - .5) * 2, rrr = 10 + rnd2(k10, f.seed) * 5 + pr * 4; dot(P(cx10 + Math.cos(aa) * rrr, cy10 + Math.sin(aa) * rrr, 6 + pr * 6), k10 % 2 ? v.secondary : v.main, 1.1 * S10); }
+        g.globalAlpha = 1;
+      } else if (f.kind === "crimson_dual_saw_cross") {
+        // hd09：左右交替的双道锯齿斩（交叉）
+        var S11 = P(f.x, f.y, 9)[2], ang11 = Math.atan2(f.fy, f.fx);
+        var order = f.flip ? [1, 0] : [0, 1];
+        for (var s11 = 0; s11 < 2; s11++) {
+          var idx = order[s11], t0 = s11 * 0.25, lp = (pr - t0) / 0.75;
+          if (lp < 0) continue;
+          var dir = idx ? -1 : 1;
+          var a0 = ang11 + dir * 0.9, a1 = ang11 - dir * 0.9;
+          var prog = Math.min(1, lp * 1.8);
+          var pts11 = [], N11 = 14;
+          for (var k11 = 0; k11 <= N11 * prog; k11++) {
+            var t = k11 / N11; var px = -9 + 18 * t, py = dir * (7 - 14 * t);
+            var serr = (k11 % 2 ? 1 : -1) * 0.9;
+            var wx = f.x + Math.cos(ang11) * (py + 4) - Math.sin(ang11) * (px + serr * 0.6);
+            var wy = f.y + Math.sin(ang11) * (py + 4) + Math.cos(ang11) * (px + serr * 0.6);
+            pts11.push(P(wx, wy, 10 + dir * 0));
+          }
+          g.globalAlpha = Math.max(0, 1 - Math.max(0, lp - 0.4) / 0.6);
+          poly(pts11, v.main, 2.2 * S11); poly(pts11, v.secondary, 1.1 * S11);
+          if (pts11.length > 2) poly(pts11.slice(Math.floor(pts11.length * 0.3), Math.ceil(pts11.length * 0.7)), v.core, 0.8 * S11);
+          g.globalAlpha = 1;
+        }
+      } else if (f.kind === "silver_twin_backstab_x") {
+        // hd18：两道交错的银白细刃光
+        var S12 = P(f.x, f.y, 9)[2], ang12 = Math.atan2(f.fy, f.fx);
+        for (var s12 = 0; s12 < 2; s12++) {
+          var dir2 = s12 ? -1 : 1, t02 = s12 * 0.2, lp2 = (pr - t02) / 0.8;
+          if (lp2 < 0) continue;
+          var prog2 = Math.min(1, lp2 * 2), pts12 = [];
+          for (var k12 = 0; k12 <= 10 * prog2; k12++) {
+            var t2 = k12 / 10, px2 = -8 + 16 * t2, py2 = dir2 * (7 - 14 * t2);
+            pts12.push(P(f.x + Math.cos(ang12) * (py2 + 3) - Math.sin(ang12) * px2, f.y + Math.sin(ang12) * (py2 + 3) + Math.cos(ang12) * px2, 10));
+          }
+          g.globalAlpha = Math.max(0, 1 - Math.max(0, lp2 - 0.35) / 0.65);
+          g.globalAlpha *= 0.5; poly(pts12, v.secondary, 3 * S12); g.globalAlpha *= 2;
+          poly(pts12, v.main, 1.3 * S12);
+          if (prog2 >= 1 && pts12.length) dot(pts12[pts12.length - 1], v.core, 1.6 * S12);
+          g.globalAlpha = 1;
+        }
+        if (pr > 0.3 && pr < 0.7) { var cc = P(f.x + f.fx * 3, f.y + f.fy * 3, 10); dot(cc, v.core, 2.2 * S12); }
+      } else if (f.kind === "dark_crimson_flail_whip") {
+        // hd17：短促的暗红抽打轨迹
+        var S13 = P(f.x, f.y, 8)[2], ang13 = Math.atan2(f.fy, f.fx) + (f.flip ? -0.4 : 0.4);
+        var pts13 = [], prog13 = Math.min(1, pr * 2.2);
+        for (var k13 = 0; k13 <= 16 * prog13; k13++) {
+          var t3 = k13 / 16, a3 = ang13 - 1.3 + 2.2 * t3, r3 = 8 + 6 * Math.sin(Math.PI * t3) - 2 * t3;
+          pts13.push(P(f.x + Math.cos(a3) * r3, f.y + Math.sin(a3) * r3, 7 + 4 * Math.sin(Math.PI * t3)));
+        }
+        g.globalAlpha = Math.max(0, 1 - Math.max(0, pr - 0.45) / 0.55);
+        poly(pts13, v.main, 2.4 * S13); poly(pts13, v.secondary, 1.1 * S13);
+        if (pts13.length) { var tip = pts13[pts13.length - 1]; dot(tip, v.core, 1.8 * S13); for (var k13b = 0; k13b < 3; k13b++) dot([tip[0] + (rnd2(f.seed, k13b) - .5) * 6 * S13, tip[1] + (rnd2(k13b, f.seed) - .5) * 6 * S13], v.secondary, 1 * S13); }
+        g.globalAlpha = 1;
+      } else if (f.kind === "golden_command_ripple") {
+        // hd10：金色号令波纹 + 光环范围内脚下金色小标记
+        var S14 = P(f.x, f.y, 0)[2];
+        for (var w14 = 0; w14 < 2; w14++) {
+          var pp = pr - w14 * 0.25; if (pp < 0) continue;
+          var rr14 = 3 + pp * 22, pts14 = [];
+          for (var i14 = 0; i14 <= 32; i14++) { var a14 = i14 / 32 * TAU; pts14.push(P(f.x + Math.cos(a14) * rr14, f.y + Math.sin(a14) * rr14, 0.5)); }
+          g.globalAlpha = Math.max(0, 1 - pp * 1.2); poly(pts14, w14 ? v.secondary : v.main, 1.4 * S14); g.globalAlpha = 1;
+        }
+        for (var m14 = 0; m14 < 5; m14++) {
+          var am = m14 / 5 * TAU + 0.4, rm = 17, mx14 = f.x + Math.cos(am) * rm, my14 = f.y + Math.sin(am) * rm;
+          var blink = (Math.floor(f.t * 12) + m14) % 2 ? 1 : 0.6;
+          g.globalAlpha = Math.max(0, 1 - pr) * blink;
+          var mk = [];
+          for (var j14 = 0; j14 <= 10; j14++) { var aj = j14 / 10 * TAU; mk.push(P(mx14 + Math.cos(aj) * 2.2, my14 + Math.sin(aj) * 2.2, 0.4)); }
+          poly(mk, v.main, 1 * S14); dot(P(mx14, my14, 0.4), v.core, 1 * S14);
+          g.globalAlpha = 1;
+        }
+      } else if (f.kind === "sacred_rune_ring_debuff") {
+        // hd22：圣金符文圆环从脚下扩散 + 目标身上灰色减速标记（沙漏）
+        var S15 = P(f.x, f.y, 0)[2];
+        for (var w15 = 0; w15 < 2; w15++) {
+          var pq = pr - w15 * 0.2; if (pq < 0) continue;
+          var rr15 = 4 + pq * 16, pts15 = [];
+          for (var i15 = 0; i15 <= 36; i15++) { var a15 = i15 / 36 * TAU; pts15.push(P(f.x + Math.cos(a15) * rr15, f.y + Math.sin(a15) * rr15, 0.5)); }
+          g.globalAlpha = Math.max(0, 1 - pq); poly(pts15, v.main, 1.3 * S15); g.globalAlpha = 1;
+        }
+        var rg = 4 + pr * 16;
+        g.globalAlpha = Math.max(0, 1 - pr);
+        for (var r15 = 0; r15 < 8; r15++) {
+          var ar = r15 / 8 * TAU + pr * 1.5, rx = f.x + Math.cos(ar) * rg, ry = f.y + Math.sin(ar) * rg, q15 = P(rx, ry, 0.6);
+          var sz = 1.3 * S15;
+          line([q15[0] - sz, q15[1]], [q15[0] + sz, q15[1]], v.core, 1); line([q15[0], q15[1] - sz], [q15[0], q15[1] + sz], v.core, 1);
+          if (r15 % 2) dot([q15[0] + sz, q15[1] - sz], v.main, 1);
+        }
+        g.globalAlpha = 1;
+        if (pr > 0.25) {
+          var hz = P(f.tx, f.ty, f.tz + 12 + (pr - 0.25) * 4), hs = 3 * S15;
+          g.globalAlpha = Math.min(1, (pr - 0.25) * 5) * Math.max(0, 1 - Math.max(0, pr - 0.75) / 0.25);
+          line([hz[0] - hs, hz[1] - hs], [hz[0] + hs, hz[1] - hs], v.secondary, 1.2 * S15);
+          line([hz[0] - hs, hz[1] + hs], [hz[0] + hs, hz[1] + hs], v.secondary, 1.2 * S15);
+          line([hz[0] - hs, hz[1] - hs], [hz[0] + hs, hz[1] + hs], v.secondary, 1.1 * S15);
+          line([hz[0] + hs, hz[1] - hs], [hz[0] - hs, hz[1] + hs], v.secondary, 1.1 * S15);
+          g.globalAlpha = 1;
+        }
+      } else if (f.kind === "healing_emerald_crosses") {
+        // hd14：脚下绿色圆环 + 上升的绿色十字光点
+        var S16 = P(f.x, f.y, 0)[2];
+        var pts16 = [];
+        for (var i16 = 0; i16 <= 28; i16++) { var a16 = i16 / 28 * TAU; pts16.push(P(f.x + Math.cos(a16) * 10, f.y + Math.sin(a16) * 10, 0.5)); }
+        g.globalAlpha = Math.max(0.2, 1 - pr * 0.8) * (0.75 + 0.25 * Math.sin(f.t * 20)); poly(pts16, v.main, 1.3 * S16); g.globalAlpha = 1;
+        for (var k16 = 0; k16 < 6; k16++) {
+          var ph = pr * 1.3 - k16 * 0.08; if (ph < 0 || ph > 1) continue;
+          var a17 = k16 * 2.4 + f.seed, r17 = 4 + (k16 % 3) * 3;
+          var q16 = P(f.x + Math.cos(a17) * r17, f.y + Math.sin(a17) * r17, 3 + ph * 22);
+          var cs = (1.6 + (k16 % 2) * 0.6) * S16;
+          g.globalAlpha = Math.max(0, 1 - ph * 0.9);
+          g.fillStyle = k16 % 2 ? v.secondary : v.main;
+          g.fillRect(Math.round(q16[0] - cs * 1.5), Math.round(q16[1] - cs / 2), Math.round(cs * 3), Math.max(1, Math.round(cs)));
+          g.fillRect(Math.round(q16[0] - cs / 2), Math.round(q16[1] - cs * 1.5), Math.max(1, Math.round(cs)), Math.round(cs * 3));
+          g.globalAlpha = 1;
+        }
+      } else if (f.kind === "heavy_maul_earthshatter") {
+        // hd16：落点厚重土黄冲击波 + 碎石块
+        var S17 = P(f.x, f.y, 0)[2];
+        var rr17 = 3 + pr * 15, pts17 = [];
+        for (var i17 = 0; i17 <= 30; i17++) { var a17b = i17 / 30 * TAU; var wob = 1 + ((i17 % 3) - 1) * 0.06; pts17.push(P(f.x + Math.cos(a17b) * rr17 * wob, f.y + Math.sin(a17b) * rr17 * wob, 0.5)); }
+        g.globalAlpha = Math.max(0, 1 - pr * 0.9);
+        poly(pts17, v.secondary, 3.2 * S17); poly(pts17, v.main, 1.8 * S17); g.globalAlpha = 1;
+        if (pr < 0.3) { var c17 = P(f.x, f.y, 0.5); g.fillStyle = v.core; g.beginPath(); g.ellipse(c17[0], c17[1], 4 * S17, 2 * S17, 0, 0, TAU); g.fill(); }
+        for (var k17 = 0; k17 < 9; k17++) {
+          var a18 = k17 / 9 * TAU + rnd2(f.seed, k17), sp = 6 + rnd2(k17, f.seed) * 10;
+          var dxr = Math.cos(a18) * (4 + sp * pr), dyr = Math.sin(a18) * (4 + sp * pr);
+          var zr = Math.max(0, 14 * pr * (1.2 - pr * 1.1) * (0.6 + rnd2(f.seed, k17 + 9)));
+          var q17 = P(f.x + dxr, f.y + dyr, zr + 1);
+          g.globalAlpha = Math.max(0, 1 - pr * 0.8);
+          var bs = (1.4 + rnd2(k17, f.seed + 3) * 1.4) * S17;
+          g.fillStyle = k17 % 3 === 0 ? v.secondary : k17 % 3 === 1 ? v.main : "#6e5a3a";
+          g.fillRect(Math.round(q17[0] - bs / 2), Math.round(q17[1] - bs / 2), Math.max(1, Math.round(bs)), Math.max(1, Math.round(bs * 0.8)));
+          g.globalAlpha = 1;
+        }
+      } else if (f.kind === "cone_flamethrower_stream") {
+        // hd11：扇形火焰，末端转黑烟
+        var S18 = P(f.x, f.y, f.z)[2], ang18 = Math.atan2(f.fy, f.fx);
+        var len = 24, flick = 0.85 + 0.15 * Math.sin(f.t * 40);
+        g.globalAlpha = Math.min(1, pr * 6) * Math.max(0, 1 - Math.max(0, pr - 0.7) / 0.3);
+        for (var k18 = 0; k18 < 46; k18++) {
+          var t4 = rnd2(f.seed + Math.floor(f.t * 24), k18), u4 = rnd2(k18, f.seed);
+          var d4 = 2 + t4 * len * flick, spread = (rnd2(k18 + 7, f.seed) - .5) * (1.5 + t4 * 11);
+          var px4 = f.x + Math.cos(ang18) * d4 - Math.sin(ang18) * spread, py4 = f.y + Math.sin(ang18) * d4 + Math.cos(ang18) * spread;
+          var q18 = P(px4, py4, f.z - 2 + t4 * 2 + u4 * 2);
+          var col;
+          if (t4 > 0.82) col = (Math.floor(f.t * 20) + k18) % 2 ? "#3a3430" : "#524e4a";
+          else if (t4 > 0.55) col = v.secondary;
+          else if (t4 < 0.2) col = v.core;
+          else col = v.main;
+          dot(q18, col, (1.1 + t4 * 1.7) * S18);
+        }
+        g.globalAlpha = 1;
+      } else if (f.kind === "cold_white_sniper_tracer") {
+        // hd12：细长亮白弹道线，命中处大爆点
+        var A19 = P(f.x, f.y, f.z), B19 = P(f.tx, f.ty, f.tz), S19 = A19[2];
+        if (pr < 0.55) {
+          g.globalAlpha = 1 - pr / 0.55 * 0.5;
+          g.globalAlpha *= 0.5; line(A19, B19, v.secondary, 2.6 * S19); g.globalAlpha *= 2;
+          line(A19, B19, v.main, 1 * S19); line(A19, B19, v.core, 0.6 * S19);
+          dot(A19, v.secondary, 2 * S19); g.globalAlpha = 1;
+        }
+        var bp = pr / 1.0, rb = (2 + bp * 6) * S19;
+        g.globalAlpha = Math.max(0, 1 - bp * 0.9);
+        for (var k19 = 0; k19 < 4; k19++) { var a19 = k19 * Math.PI / 2 + Math.PI / 4 * (k19 % 2); }
+        line([B19[0] - rb, B19[1]], [B19[0] + rb, B19[1]], v.main, 1.2 * S19); line([B19[0], B19[1] - rb], [B19[0], B19[1] + rb], v.main, 1.2 * S19);
+        var rd = rb * 0.6;
+        line([B19[0] - rd, B19[1] - rd], [B19[0] + rd, B19[1] + rd], v.secondary, 1 * S19); line([B19[0] + rd, B19[1] - rd], [B19[0] - rd, B19[1] + rd], v.secondary, 1 * S19);
+        dot(B19, v.core, (3 - bp * 1.5) * S19);
+        for (var k19b = 0; k19b < 6; k19b++) { var a19b = k19b * 1.05 + f.seed; dot([B19[0] + Math.cos(a19b) * rb * 1.2, B19[1] + Math.sin(a19b) * rb * 0.9], v.secondary, 1 * S19); }
+        g.globalAlpha = 1;
+      } else if (f.kind === "white_hot_melta_beam") {
+        // hd20：短而粗的白热光束，末端融化成亮黄滴落
+        var A20 = P(f.x, f.y, f.z), bx = f.x + f.fx * 24, by = f.y + f.fy * 24;
+        var B20 = P(bx, by, f.z - 1), S20 = A20[2];
+        g.globalAlpha = Math.min(1, pr * 8) * Math.max(0, 1 - Math.max(0, pr - 0.6) / 0.4);
+        g.globalAlpha *= 0.45; line(A20, B20, v.secondary, 6 * S20); g.globalAlpha /= 0.45;
+        line(A20, B20, v.main, 3.6 * S20); line(A20, B20, v.core, 1.6 * S20);
+        dot(A20, v.core, 2.4 * S20);
+        g.globalAlpha = 1;
+        for (var k20 = 0; k20 < 5; k20++) {
+          var dph = pr * 1.2 - k20 * 0.06; if (dph < 0) continue;
+          var off = (rnd2(f.seed, k20) - .5) * 6;
+          var q20 = P(bx + f.fx * dph * 3 - f.fy * off, by + f.fy * dph * 3 + f.fx * off, Math.max(0.5, f.z - 1 - dph * 12));
+          g.globalAlpha = Math.max(0, 1 - dph * 0.8);
+          dot(q20, k20 % 2 ? v.secondary : v.main, 1.4 * S20);
+          g.globalAlpha = 1;
+        }
+        if (pr < 0.6) { var rr20 = (3 + pr * 5) * S20; g.globalAlpha = 1 - pr; line([B20[0] - rr20, B20[1]], [B20[0] + rr20, B20[1]], v.main, 1 * S20); line([B20[0], B20[1] - rr20 * .7], [B20[0], B20[1] + rr20 * .7], v.core, 1 * S20); g.globalAlpha = 1; }
+      } else if (f.kind === "electric_arc_hex_shield") {
+        // hd15：蓝白电弧 + 半透明蓝色六边形护盾
+        var S21 = P(f.x, f.y, f.z)[2];
+        var hexX = f.tx, hexY = f.ty;
+        if (pr < 0.7) {
+          var pts21 = [P(f.x, f.y, f.z)], segs = 7;
+          for (var k21 = 1; k21 < segs; k21++) {
+            var t5 = k21 / segs, jit = (k21 % 2 ? 1 : -1) * (1.5 + 2 * rnd2(f.seed + Math.floor(f.t * 30), k21));
+            pts21.push(P(lerp(f.x, hexX, t5) - f.fy * jit, lerp(f.y, hexY, t5) + f.fx * jit, lerp(f.z, 9, t5) + jit * 0.5));
+          }
+          pts21.push(P(hexX, hexY, 9));
+          g.globalAlpha = 0.5; poly(pts21, v.main, 3 * S21); g.globalAlpha = 1;
+          poly(pts21, v.secondary, 1.5 * S21); poly(pts21, v.core, 0.7 * S21);
+        }
+        var hp2 = Math.max(0, (pr - 0.15) / 0.85);
+        var rh = 7 + hp2 * 1.5, hx = [];
+        for (var i21 = 0; i21 <= 6; i21++) { var a21 = i21 / 6 * TAU + Math.PI / 6; hx.push(P(hexX + Math.cos(a21) * rh, hexY + Math.sin(a21) * rh, 9 + Math.sin(a21) * rh * 0.9)); }
+        g.globalAlpha = 0.22 * (1 - hp2 * 0.6);
+        g.fillStyle = v.main; g.beginPath(); hx.forEach(function (q, i) { if (i) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); }); g.closePath(); g.fill();
+        g.globalAlpha = Math.max(0.2, 1 - hp2 * 0.7);
+        poly(hx, v.secondary, 1.2 * S21); g.globalAlpha = 1;
+      } else if (f.kind === "servitor_sparks_signal") {
+        // hd23：主人头顶信号波纹 + 仆从武器的锈橙火花
+        var S22 = P(f.x, f.y, 0)[2];
+        for (var w22 = 0; w22 < 3; w22++) {
+          var pw = pr * 1.4 - w22 * 0.22; if (pw < 0 || pw > 1) continue;
+          var cz = 27 + w22 * 0, rw = 2 + pw * 7, arc22 = [];
+          var top = P(f.x, f.y, cz);
+          g.globalAlpha = Math.max(0, 1 - pw);
+          g.strokeStyle = w22 % 2 ? v.secondary : v.main; g.lineWidth = Math.max(1, 1.1 * S22);
+          g.beginPath(); g.ellipse(top[0], top[1] - pw * 3 * S22, rw * S22, rw * 0.45 * S22, 0, Math.PI * 1.15, Math.PI * 1.85); g.stroke();
+          g.globalAlpha = 1;
+        }
+        var sx22 = f.cx + f.fx * 6, sy22 = f.cy + f.fy * 6;
+        for (var k22 = 0; k22 < 10; k22++) {
+          var dph2 = pr * 1.3 - (k22 % 3) * 0.05; if (dph2 < 0) continue;
+          var a22 = Math.atan2(f.fy, f.fx) + (rnd2(f.seed, k22) - .5) * 1.8, sp22 = 4 + rnd2(k22, f.seed) * 10;
+          var q22 = P(sx22 + Math.cos(a22) * sp22 * dph2, sy22 + Math.sin(a22) * sp22 * dph2, Math.max(0.5, 9 + (rnd2(f.seed, k22 + 5) - .3) * 10 * dph2 - 8 * dph2 * dph2));
+          g.globalAlpha = Math.max(0, 1 - dph2 * 0.8);
+          dot(q22, k22 % 3 === 0 ? v.core : k22 % 3 === 1 ? v.main : v.secondary, (k22 % 2 ? 1.1 : 1.6) * S22);
+          g.globalAlpha = 1;
+        }
+        if (pr < 0.35) { var sw = P(sx22, sy22, 9); dot(sw, v.core, 2.2 * S22); }
+      } else if (f.kind === "blast") {
+        // hd13 / hd19 落点爆炸
+        var B23 = P(f.x, f.y, 1), S23 = B23[2], mortar = f.sub === "mortar_high_arc_shell";
+        var rb2 = (mortar ? 4 : 5) + pr * (mortar ? 8 : 11);
+        if (pr < 0.45) {
+          var fb = P(f.x, f.y, 4 + pr * 8);
+          g.fillStyle = v.main; g.beginPath(); g.arc(fb[0], fb[1], (mortar ? 4 : 6) * S23 * (1 - pr), 0, TAU); g.fill();
+          g.fillStyle = v.secondary; g.beginPath(); g.arc(fb[0], fb[1], (mortar ? 2.6 : 4) * S23 * (1 - pr), 0, TAU); g.fill();
+          dot(fb, v.core, 3 * S23 * (1 - pr * 1.5));
+        }
+        var ring23 = [];
+        for (var i23 = 0; i23 <= 26; i23++) { var a23 = i23 / 26 * TAU; ring23.push(P(f.x + Math.cos(a23) * rb2, f.y + Math.sin(a23) * rb2, 0.5)); }
+        g.globalAlpha = Math.max(0, 1 - pr * 1.1); poly(ring23, mortar ? v.main : v.secondary, 1.4 * S23); g.globalAlpha = 1;
+        for (var k23 = 0; k23 < 12; k23++) {
+          var a24 = k23 / 12 * TAU + rnd2(f.seed, k23), rr = rb2 * (0.4 + 0.6 * rnd2(k23, f.seed));
+          var zz = 2 + pr * (mortar ? 16 : 12) * (0.5 + rnd2(f.seed, k23 + 2));
+          var q23 = P(f.x + Math.cos(a24) * rr * (mortar ? 0.7 : 1), f.y + Math.sin(a24) * rr * (mortar ? 0.7 : 1), zz);
+          g.globalAlpha = Math.max(0, 1 - pr);
+          var smoke = mortar ? (k23 % 3 !== 0) : (k23 % 4 === 0);
+          dot(q23, smoke ? (k23 % 2 ? "#3a3430" : "#524e4a") : (k23 % 2 ? v.main : v.secondary), (smoke ? 2.6 : 1.4) * S23);
+          g.globalAlpha = 1;
+        }
+      } else if (f.kind === "plasma_ring") {
+        // hd21：命中炸成蓝色圆环
+        var B24 = P(f.x, f.y, f.z), S24 = B24[2], rp = (2 + pr * 9) * S24;
+        g.globalAlpha = Math.max(0, 1 - pr * 0.9);
+        g.strokeStyle = v.main; g.lineWidth = Math.max(1, 1.8 * S24); g.beginPath(); g.arc(B24[0], B24[1], rp, 0, TAU); g.stroke();
+        g.strokeStyle = v.secondary; g.lineWidth = Math.max(1, 0.8 * S24); g.beginPath(); g.arc(B24[0], B24[1], rp * 0.6, 0, TAU); g.stroke();
+        if (pr < 0.4) dot(B24, v.core, 3 * S24 * (1 - pr * 2));
+        g.globalAlpha = 1;
+      } else if (f.kind === "new_muzzle") {
+        var A25 = P(f.x, f.y, f.z); dot(A25, f.v.core, 2.4 * A25[2]); dot(A25, f.v.secondary, 1.4 * A25[2]);
       } else if (f.kind === "generic") {
         var B9 = P(f.x, f.y, f.z), S9 = B9[2]; g.globalAlpha = 1 - pr; dot(B9, v.main, (3 + pr * 4) * S9); g.globalAlpha = 1;
       }
@@ -477,6 +853,7 @@
       ["数值来源", '<span class="desc">' + esc(h.vfx_source || "") + "</span>", true],
       ["渲染", "方式 B · " + (h.mode_b_scale || 0.38) + "× · 32 朝向预烘焙 · 1px 描边"]
     ];
+    if (h.companion) rows.splice(2, 0, ["伴随单位", esc(h.companion.name_zh) + "（" + esc(h.companion.name_en) + "）· 独立切片，随主人动作"]);
     $("info").innerHTML = rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd" + (r[2] ? ' class="desc"' : "") + ">" + r[1] + "</dd>"; }).join("");
     $("ctrlReady").hidden = !ready(h);
     $("ctrlWip").hidden = ready(h);
@@ -493,7 +870,7 @@
   function openDetail(h) {
     D.idx = LIST.indexOf(h); D.h = h;
     D.act = "idle"; D.attacking = false; D.fx = []; D.projs = []; D.shotN = 0; D.t = 0;
-    D.layers = {}; D.loaded = false;
+    D.layers = {}; D.loaded = false; D.comp = null;
     $("hub").hidden = true; $("detail").hidden = false; document.body.classList.add("in-detail");
     fillInfo(h); syncActSeg(); syncViewCtrls();
     resizeStage();
@@ -508,8 +885,17 @@
       })).then(function (res) {
         if (tok !== D.loadTok) return;
         res.forEach(function (r) { if (r) D.layers[r[0]] = r[1]; });
-        D.loaded = true; $("stageLoading").hidden = true;
-        prewarm();
+        D.loaded = true;
+        if (!h.companion) { $("stageLoading").hidden = true; prewarm(); return; }
+        Promise.all(poses.map(function (p) {
+          var src = h.companion.strips && h.companion.strips[p];
+          if (!src) return Promise.resolve(null);
+          return loadStrip(src).then(function (L) { return [p, L]; }).catch(function () { return null; });
+        })).then(function (res2) {
+          if (tok !== D.loadTok) return;
+          var c = {}; res2.forEach(function (r) { if (r) c[r[0]] = r[1]; });
+          D.comp = c; $("stageLoading").hidden = true; prewarm();
+        });
       });
     } else $("stageLoading").hidden = true;
     window.scrollTo(0, 0);

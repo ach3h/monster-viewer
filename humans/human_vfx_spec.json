@@ -1,6 +1,6 @@
 {
-  "title": "6 兵种差异化攻速与炫彩攻击特效规范",
-  "version": "1.0",
+  "title": "22 兵种差异化攻速与炫彩攻击特效规范（hd02–hd23）",
+  "version": "2.0",
   "date": "2026-12-22",
   "body_palette": "人物与怪物本体严格 palette_D（20 色）；攻击特效完全放开色调限制",
   "render_mode": "方式 B：64×64×64 高精体素切片，人物 0.38×，怪物 1.0×，统一 480×270 1× 像素网格，统一 1px 黑描边",
@@ -106,6 +106,262 @@
       },
       "vfx_duration_frames": 3,
       "description": "霓虹秘术紫交替双枪脉冲弹：左右枪口交替射出带尾迹的高饱和霓虹紫/品紫能量弹，命中炸出紫色菱形/十字星芒"
+    },
+    {
+      "id": "hd08_jump_assault",
+      "name_zh": "喷气背包突击兵",
+      "role": "melee",
+      "attack_interval_sec": 0.5,
+      "cycles_per_3s": 6,
+      "tempo_label": "跳跃突袭",
+      "vfx_type": "jump_impact_chainaxe_arc",
+      "colors": {
+        "main": "#FF7A1A",
+        "secondary": "#FFB347",
+        "core": "#FFF6E0"
+      },
+      "vfx_duration_frames": 2,
+      "description": "落地冲击环加链锯斧劈砍弧：脚下炸开亮橙冲击波环，伴随高热橙黄锯齿劈砍弧光"
+    },
+    {
+      "id": "hd09_berserker_axes",
+      "name_zh": "狂怒链锯斧斗士",
+      "role": "melee",
+      "attack_interval_sec": 0.4,
+      "cycles_per_3s": 7.5,
+      "tempo_label": "高频双斧连劈",
+      "vfx_type": "crimson_dual_saw_cross",
+      "colors": {
+        "main": "#E0202A",
+        "secondary": "#FF5C66",
+        "core": "#FFE8EA"
+      },
+      "vfx_duration_frames": 2,
+      "description": "左右交替的双道血红锯齿斩：狂暴交叉的高频鲜红锯齿刀光与飞溅血红火星"
+    },
+    {
+      "id": "hd10_banner_marshal",
+      "name_zh": "战旗督军",
+      "role": "command",
+      "attack_interval_sec": 1.2,
+      "cycles_per_3s": 2.5,
+      "tempo_label": "中速剑击",
+      "vfx_type": "golden_command_ripple",
+      "colors": {
+        "main": "#FFD24A",
+        "secondary": "#FFEA8A",
+        "core": "#FFFFFF"
+      },
+      "vfx_duration_frames": 3,
+      "description": "金色号令波纹：佩剑挥斩伴随耀金扩散指挥圆环，光环范围内友军脚下浮现金色小标记"
+    },
+    {
+      "id": "hd11_flamer_trooper",
+      "name_zh": "喷火兵",
+      "role": "ranged",
+      "attack_interval_sec": 0.25,
+      "cycles_per_3s": 12,
+      "tempo_label": "持续扇形",
+      "vfx_type": "cone_flamethrower_stream",
+      "colors": {
+        "main": "#FFA020",
+        "secondary": "#FF4D00",
+        "core": "#FFF3B0"
+      },
+      "vfx_duration_frames": 3,
+      "description": "持续喷射扇形火焰：高热橙黄与明黄芯扇形烈焰喷涌，末端翻卷转成暗灰黑烟"
+    },
+    {
+      "id": "hd12_sniper_marksman",
+      "name_zh": "狙击观测手",
+      "role": "ranged",
+      "attack_interval_sec": 2.2,
+      "cycles_per_3s": 1.4,
+      "tempo_label": "低频点杀",
+      "vfx_type": "cold_white_sniper_tracer",
+      "colors": {
+        "main": "#EAF6FF",
+        "secondary": "#8FD3FF",
+        "core": "#FFFFFF"
+      },
+      "vfx_duration_frames": 3,
+      "description": "超远程冷白弹道线：极细高穿透冷白/冰蓝直线弹道瞬发贯通，命中处炸开醒目十字星爆点"
+    },
+    {
+      "id": "hd13_rocket_gunner",
+      "name_zh": "反装甲火箭手",
+      "role": "ranged",
+      "attack_interval_sec": 2.5,
+      "cycles_per_3s": 1.2,
+      "tempo_label": "慢速重击",
+      "vfx_type": "parabolic_rocket_blast",
+      "colors": {
+        "main": "#FF4A1A",
+        "secondary": "#FFA630",
+        "core": "#FFF8D6"
+      },
+      "vfx_duration_frames": 4,
+      "description": "抛物线尾烟加落地爆炸：拖着白灰尾烟的火红火箭弹，命中炸开火红橙黄溅射爆团"
+    },
+    {
+      "id": "hd14_field_medic",
+      "name_zh": "战地医疗兵",
+      "role": "support",
+      "attack_interval_sec": 3,
+      "cycles_per_3s": 1,
+      "tempo_label": "周期治疗",
+      "vfx_type": "healing_emerald_crosses",
+      "colors": {
+        "main": "#4CFF7A",
+        "secondary": "#A6FFBE",
+        "core": "#FFFFFF"
+      },
+      "vfx_duration_frames": 4,
+      "description": "周期群体治疗：治愈绿柔和光圈扩散，范围内友军身上飘起上升的绿色发光十字光点"
+    },
+    {
+      "id": "hd15_enginemancer",
+      "name_zh": "机械神甫技师",
+      "role": "support",
+      "attack_interval_sec": 1.4,
+      "cycles_per_3s": 2.1,
+      "tempo_label": "中速电弧",
+      "vfx_type": "electric_arc_hex_shield",
+      "colors": {
+        "main": "#3EA8FF",
+        "secondary": "#90D5FF",
+        "core": "#FFFFFF"
+      },
+      "vfx_duration_frames": 3,
+      "description": "蓝白电弧加六边形护盾：焊枪射出锯齿状电蓝/纯白电弧，并为友军重甲套上半透明蓝色六边形护盾"
+    },
+    {
+      "id": "hd16_terminator_maul",
+      "name_zh": "终结者重锤卫",
+      "role": "melee",
+      "attack_interval_sec": 1.8,
+      "cycles_per_3s": 1.7,
+      "tempo_label": "慢速重砸",
+      "vfx_type": "heavy_maul_earthshatter",
+      "colors": {
+        "main": "#D9A441",
+        "secondary": "#8C6226",
+        "core": "#FFF2C2"
+      },
+      "vfx_duration_frames": 4,
+      "description": "重锤撼地冲击波：落点炸开厚重土黄冲击圆环与飞溅碎石块，震感沉重"
+    },
+    {
+      "id": "hd17_penitent_flagellant",
+      "name_zh": "忏悔苦修者",
+      "role": "melee",
+      "attack_interval_sec": 0.45,
+      "cycles_per_3s": 6.7,
+      "tempo_label": "高频连枷",
+      "vfx_type": "dark_crimson_flail_whip",
+      "colors": {
+        "main": "#B0182A",
+        "secondary": "#FF334B",
+        "core": "#FFD6DC"
+      },
+      "vfx_duration_frames": 2,
+      "description": "高频暗红连枷抽打：短促凌厉的暗红弧形甩鞭轨迹，血量越低轨迹越亮越密集"
+    },
+    {
+      "id": "hd18_infiltrator_assassin",
+      "name_zh": "潜行刺客",
+      "role": "melee",
+      "attack_interval_sec": 0.7,
+      "cycles_per_3s": 4.3,
+      "tempo_label": "背刺",
+      "vfx_type": "silver_twin_backstab_x",
+      "colors": {
+        "main": "#F2F4F8",
+        "secondary": "#A8C0D8",
+        "core": "#FFFFFF"
+      },
+      "vfx_duration_frames": 2,
+      "description": "双刃交错背刺：两道锐利交错的银白细刃光瞬闪成 X 形，干净利落"
+    },
+    {
+      "id": "hd19_mortar_crew",
+      "name_zh": "迫击炮组",
+      "role": "ranged",
+      "attack_interval_sec": 3,
+      "cycles_per_3s": 1,
+      "tempo_label": "曲射",
+      "vfx_type": "mortar_high_arc_shell",
+      "colors": {
+        "main": "#FF8C2A",
+        "secondary": "#524E4A",
+        "core": "#FFF0C8"
+      },
+      "vfx_duration_frames": 4,
+      "description": "高抛曲射炮击：高弧度炮弹越过前排，落点炸出烟橙火球并翻腾浓重黑烟环"
+    },
+    {
+      "id": "hd20_melta_gunner",
+      "name_zh": "熔毁枪手",
+      "role": "ranged",
+      "attack_interval_sec": 1.6,
+      "cycles_per_3s": 1.9,
+      "tempo_label": "近距射线",
+      "vfx_type": "white_hot_melta_beam",
+      "colors": {
+        "main": "#FFF3C4",
+        "secondary": "#FFBE3B",
+        "core": "#FFFFFF"
+      },
+      "vfx_duration_frames": 3,
+      "description": "短粗白热熔毁射线：近距离极高能量白热粗光束，末端融化成亮黄熔滴飞溅滴落"
+    },
+    {
+      "id": "hd21_plasma_cannonier",
+      "name_zh": "等离子炮手",
+      "role": "ranged",
+      "attack_interval_sec": 1.3,
+      "cycles_per_3s": 2.3,
+      "tempo_label": "慢速能量弹",
+      "vfx_type": "plasma_orb_ring_burst",
+      "colors": {
+        "main": "#2F8CFF",
+        "secondary": "#7CC4FF",
+        "core": "#F0FAFF"
+      },
+      "vfx_duration_frames": 3,
+      "description": "蓝色等离子能量弹：拖曳亮蓝尾焰的高能等离子球，命中炸成扩散蓝色能量圆环"
+    },
+    {
+      "id": "hd22_litany_preacher",
+      "name_zh": "祷言牧师",
+      "role": "support",
+      "attack_interval_sec": 2.8,
+      "cycles_per_3s": 1.1,
+      "tempo_label": "周期施法",
+      "vfx_type": "sacred_rune_ring_debuff",
+      "colors": {
+        "main": "#FFE08A",
+        "secondary": "#B8B0A0",
+        "core": "#FFFFFF"
+      },
+      "vfx_duration_frames": 4,
+      "description": "圣金符文祈祷：圣金符文圆环从脚下扩散强化友军防御，同时在怪物身上挂起灰色减速标记"
+    },
+    {
+      "id": "hd23_servitor_handler",
+      "name_zh": "机械奴仆操控者",
+      "role": "support",
+      "attack_interval_sec": 0.9,
+      "cycles_per_3s": 3.3,
+      "tempo_label": "仆从自动攻击",
+      "vfx_type": "servitor_sparks_signal",
+      "colors": {
+        "main": "#FF6A2A",
+        "secondary": "#FFB048",
+        "core": "#FFF4D0"
+      },
+      "vfx_duration_frames": 2,
+      "description": "仆从联动火花：操控者头顶发射信号波纹，机械奴仆圆锯/武器劈砍爆出高频锈橙火花"
     }
   ]
 }
