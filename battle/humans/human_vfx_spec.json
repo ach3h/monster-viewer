@@ -1,0 +1,111 @@
+{
+  "title": "6 兵种差异化攻速与炫彩攻击特效规范",
+  "version": "1.0",
+  "date": "2026-12-22",
+  "body_palette": "人物与怪物本体严格 palette_D（20 色）；攻击特效完全放开色调限制",
+  "render_mode": "方式 B：64×64×64 高精体素切片，人物 0.38×，怪物 1.0×，统一 480×270 1× 像素网格，统一 1px 黑描边",
+  "preview_loop": {
+    "frames": 36,
+    "fps": 12,
+    "duration_sec": 3
+  },
+  "phase_offset": "每个小人使用独立随机初始相位（0 ~ attack_interval_sec），避免同步",
+  "classes": [
+    {
+      "id": "hd02_warhammer_knight",
+      "name_zh": "动力甲链锯剑士",
+      "role": "melee",
+      "attack_interval_sec": 0.6,
+      "cycles_per_3s": 5,
+      "tempo_label": "中高频连斩",
+      "vfx_type": "blazing_chainsword_slash",
+      "colors": {
+        "main": "#FF5500",
+        "secondary": "#FFCC00",
+        "core": "#FFF8E0"
+      },
+      "vfx_duration_frames": 2,
+      "description": "炽橙烈焰链锯撕裂斩：双层弯曲锯齿状炽橙+金黄+亮白芯斜向劈砍弧光，附飞溅橙白火星碎屑"
+    },
+    {
+      "id": "hd03_bulwark_shield",
+      "name_zh": "重盾战锤铁卫",
+      "role": "melee",
+      "attack_interval_sec": 1.5,
+      "cycles_per_3s": 2,
+      "tempo_label": "低频重击",
+      "vfx_type": "ice_thunder_hammer_shockwave",
+      "colors": {
+        "main": "#00E5FF",
+        "secondary": "#38BDF8",
+        "core": "#FFFFFF"
+      },
+      "vfx_duration_frames": 3,
+      "description": "冰蓝雷霆重锤冲击波：落点地面扩散的椭圆冰蓝/电光青环形震荡波，2–3 条锯齿状亮青蓝闪电链向上劈向怪物"
+    },
+    {
+      "id": "hd04_cog_halberdier",
+      "name_zh": "机械神甫长柄斧",
+      "role": "melee",
+      "attack_interval_sec": 1,
+      "cycles_per_3s": 3,
+      "tempo_label": "中低频大横扫",
+      "vfx_type": "emerald_plasma_sweep",
+      "colors": {
+        "main": "#00FF66",
+        "secondary": "#6BFFB8",
+        "core": "#E8FFF0"
+      },
+      "vfx_duration_frames": 2,
+      "description": "荧光翠绿等离子横扫：宽幅新月形荧光绿等离子能量弧，附绿色光点残影"
+    },
+    {
+      "id": "hd05_trench_rifleman",
+      "name_zh": "堑壕步枪兵",
+      "role": "ranged",
+      "attack_interval_sec": 0.75,
+      "cycles_per_3s": 4,
+      "tempo_label": "中频精准点射",
+      "vfx_type": "red_lasgun_beam",
+      "colors": {
+        "main": "#FF1744",
+        "secondary": "#FF6B8B",
+        "core": "#FFFFFF"
+      },
+      "vfx_duration_frames": 2,
+      "description": "经典亮红激光束（Lasgun）：瞬间闪现的笔直高饱和亮红/品红激光线从枪口直连怪物，命中处红白十字爆点"
+    },
+    {
+      "id": "hd06_heavy_gunner",
+      "name_zh": "重装加特林炮手",
+      "role": "ranged",
+      "attack_interval_sec": 0.17,
+      "cycles_per_3s": 18,
+      "tempo_label": "极高频连续倾泻",
+      "vfx_type": "gold_gatling_tracer_stream",
+      "colors": {
+        "main": "#FFE600",
+        "secondary": "#FF9900",
+        "core": "#FFFFFF"
+      },
+      "vfx_duration_frames": 2,
+      "description": "极高频金黄机炮弹幕链：密集连续的高速金黄/亮白曳光弹连珠扫射，大团火红金黄枪口焰，怪物身上密集金橙火花连爆"
+    },
+    {
+      "id": "hd07_witch_marksman",
+      "name_zh": "双枪猎魔审判官",
+      "role": "ranged",
+      "attack_interval_sec": 0.33,
+      "cycles_per_3s": 9,
+      "tempo_label": "高频左右交替双发",
+      "vfx_type": "neon_purple_twin_pulse",
+      "colors": {
+        "main": "#D500F9",
+        "secondary": "#FF40FF",
+        "core": "#FFFFFF"
+      },
+      "vfx_duration_frames": 3,
+      "description": "霓虹秘术紫交替双枪脉冲弹：左右枪口交替射出带尾迹的高饱和霓虹紫/品紫能量弹，命中炸出紫色菱形/十字星芒"
+    }
+  ]
+}
