@@ -1,8 +1,8 @@
 {
  "title": "战锤废土风人类小人 · 展示页数据",
- "version": "1.1",
- "date": "2026-12-22",
- "note": "status=ready 时 strips 指向 humans/ 下的相对路径（64×64×64 水平切片条，第 0 层最左，正面朝 +Y）；status=wip 显示“制作中”。hd23 的 companion 为伴随仆从，单独切片，不计入 22 人。",
+ "version": "1.2",
+ "date": "2026-12-24",
+ "note": "status=ready 时 strips 指向 humans/ 下的相对路径（64×64×64 水平切片条，第 0 层最左，正面朝 +Y）；status=wip 显示“制作中”。hd23 的 companion 为伴随仆从，单独切片，不计入人数。第四批 hd24–hd27 为飞行兵种，制作中；flight_plan_zh 为策划的飞行表现建议，仅作记录。",
  "render": {
   "mode": "B",
   "human_scale": 0.38,
@@ -23,6 +23,10 @@
   {
    "id": "batch3",
    "name_zh": "第三批"
+  },
+  {
+   "id": "batch4",
+   "name_zh": "第四批"
   }
  ],
  "roles": [
@@ -45,6 +49,10 @@
   {
    "id": "command",
    "name_zh": "指挥"
+  },
+  {
+   "id": "flying",
+   "name_zh": "飞行"
   }
  ],
  "scale_ref_monster": {
@@ -818,6 +826,146 @@
      "atk_1": "strips/hd23_servitor_atk_1_strip.png"
     }
    }
+  },
+  {
+   "id": "hd24_rotor_hover_gunner",
+   "short_id": "hd24",
+   "name_zh": "旋翼悬停枪手",
+   "name_en": "Rotor Hover Gunner",
+   "batch": "batch4",
+   "role": "flying",
+   "role_zh": "飞行",
+   "weapon_zh": "短卡宾枪",
+   "desc_zh": "头顶上方一个横向双叶旋翼（比肩宽），身体竖直悬停，双腿自然下垂分开，双手端短卡宾枪向下瞄准；腰侧两个小稳定喷口。空中机动远程：悬停在怪群上方持续点射，能越过前排，优先打落单的怪。",
+   "status": "wip",
+   "strips": {
+    "idle": null,
+    "walk_0": null,
+    "walk_1": null,
+    "atk_0": null,
+    "atk_1": null
+   },
+   "strip_size": 64,
+   "attack_interval_sec": 0.6,
+   "tempo_label": "空中点射",
+   "vfx_type": "air_downward_tracer_rotor_wash",
+   "vfx_name_zh": "空中斜向下短促曳光点射",
+   "colors": {
+    "main": "#35D0FF",
+    "secondary": "#9AE8FF",
+    "core": "#FFFFFF"
+   },
+   "vfx_duration_frames": 3,
+   "vfx_desc": "空中斜向下短促曳光点射：从空中斜向下的短促青蓝曳光线，命中小火花；旋翼下方有淡淡的气流圈",
+   "vfx_source": "human_flying_squad_40k.md 第 2/3 节（策划建议初版）",
+   "color_name_zh": "青蓝",
+   "mode_b_scale": 0.38,
+   "flight_plan_zh": "飞行表现（策划建议）：脚底离地约 10–14 个模型层，脚下地面画深色椭圆阴影；待机悬停上下轻浮，“走路”改为空中平移、身体略前倾。待美术资产到位后接入。"
+  },
+  {
+   "id": "hd25_grav_platform_gunner",
+   "short_id": "hd25",
+   "name_zh": "浮空炮台兵",
+   "name_en": "Grav-Platform Gunner",
+   "batch": "batch4",
+   "role": "flying",
+   "role_zh": "飞行",
+   "weapon_zh": "架装长管重机炮",
+   "desc_zh": "站在一块扁平的反重力圆盘上，圆盘下方有蓝白悬浮光；上身穿厚甲，双手扶一门架在圆盘前沿的长管重机炮，背后弹药箱。空中重火力：移动慢，悬停在后排上空，向下倾泻长点射，对大型怪稳定输出。",
+   "status": "wip",
+   "strips": {
+    "idle": null,
+    "walk_0": null,
+    "walk_1": null,
+    "atk_0": null,
+    "atk_1": null
+   },
+   "strip_size": 64,
+   "attack_interval_sec": 0.2,
+   "tempo_label": "空中弹幕",
+   "vfx_type": "grav_platform_barrage_tracers",
+   "vfx_name_zh": "黄白曳光空中弹幕",
+   "colors": {
+    "main": "#FFE66A",
+    "secondary": "#A8E4FF",
+    "core": "#FFFFFF"
+   },
+   "vfx_duration_frames": 3,
+   "vfx_desc": "黄白曳光空中弹幕：密集的黄白曳光从平台向下扫过；平台底部常驻蓝白悬浮光",
+   "vfx_source": "human_flying_squad_40k.md 第 2/3 节（策划建议初版）",
+   "color_name_zh": "黄白",
+   "mode_b_scale": 0.38,
+   "flight_plan_zh": "飞行表现（策划建议）：平台底部离地约 8–10 个模型层，脚下地面画深色椭圆阴影；待机悬停上下轻浮，“走路”改为空中平移、身体略前倾。待美术资产到位后接入。"
+  },
+  {
+   "id": "hd26_winged_dive_striker",
+   "short_id": "hd26",
+   "name_zh": "扑翼俯冲突击兵",
+   "name_en": "Winged Dive Striker",
+   "batch": "batch4",
+   "role": "flying",
+   "role_zh": "飞行",
+   "weapon_zh": "双持短动力刃",
+   "desc_zh": "背后一对张开的机械折叠翼，翼展明显宽于身体；身体前倾俯冲姿态，双手各持一把短动力刃，头盔带尖长护目镜。空中近战：在空中盘旋，周期性俯冲穿过怪物，造成一次高伤斩击后拉起，不落地缠斗。",
+   "status": "wip",
+   "strips": {
+    "idle": null,
+    "walk_0": null,
+    "walk_1": null,
+    "atk_0": null,
+    "atk_1": null
+   },
+   "strip_size": 64,
+   "attack_interval_sec": 1.6,
+   "tempo_label": "周期俯冲",
+   "vfx_type": "winged_dive_x_slash",
+   "vfx_name_zh": "紫色俯冲残影加 X 形斩光",
+   "colors": {
+    "main": "#D64CFF",
+    "secondary": "#ECABFF",
+    "core": "#FFFFFF"
+   },
+   "vfx_duration_frames": 3,
+   "vfx_desc": "紫色俯冲残影加 X 形斩光：俯冲路径拖出两道紫色残影，穿过怪物时交叉成 X 形斩光",
+   "vfx_source": "human_flying_squad_40k.md 第 2/3 节（策划建议初版）",
+   "color_name_zh": "紫红",
+   "mode_b_scale": 0.38,
+   "flight_plan_zh": "飞行表现（策划建议）：脚底离地约 10–14 个模型层，脚下地面画深色椭圆阴影；待机悬停上下轻浮，“走路”改为空中平移、身体略前倾。待美术资产到位后接入。hd26 另需一段俯冲动作（俯冲、穿过、拉起），呈周期性俯冲。"
+  },
+  {
+   "id": "hd27_cruise_spotter",
+   "short_id": "hd27",
+   "name_zh": "巡航侦察标记手",
+   "name_en": "Cruise Spotter",
+   "batch": "batch4",
+   "role": "flying",
+   "role_zh": "飞行",
+   "weapon_zh": "望远镜式激光指示器",
+   "desc_zh": "背后一个横向喷气背包加两片短翼，身体水平前倾飞行；一手持望远镜式激光指示器，身边环绕一只小型飞行伺服颅骨（或观测无人机）。空中辅助：用激光标记一只怪物，被标记的怪物受到的伤害提高；自身攻击弱。和 hd12 狙击观测手区分：hd12 在地面、自己打高伤，hd27 在空中、给队友增伤。",
+   "status": "wip",
+   "strips": {
+    "idle": null,
+    "walk_0": null,
+    "walk_1": null,
+    "atk_0": null,
+    "atk_1": null
+   },
+   "strip_size": 64,
+   "attack_interval_sec": 2.5,
+   "tempo_label": "周期标记",
+   "vfx_type": "cruise_laser_mark_diamond",
+   "vfx_name_zh": "红色激光锁定加菱形标记",
+   "colors": {
+    "main": "#FF3355",
+    "secondary": "#FF8A9C",
+    "core": "#FFFFFF"
+   },
+   "vfx_duration_frames": 3,
+   "vfx_desc": "红色激光锁定加菱形标记：细红色激光线锁定怪物，怪物头顶出现红色菱形标记；标记期间偶尔射出弱光束",
+   "vfx_source": "human_flying_squad_40k.md 第 2/3 节（策划建议初版）",
+   "color_name_zh": "激光红",
+   "mode_b_scale": 0.38,
+   "flight_plan_zh": "飞行表现（策划建议）：脚底离地约 10–14 个模型层，脚下地面画深色椭圆阴影；待机悬停上下轻浮，“走路”改为空中平移、身体略前倾。待美术资产到位后接入。"
   }
  ]
 }
