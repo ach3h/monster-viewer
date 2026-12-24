@@ -1,7 +1,7 @@
 {
-  "title": "22 兵种差异化攻速与炫彩攻击特效规范（hd02–hd23）",
-  "version": "2.0",
-  "date": "2026-12-22",
+  "title": "26 兵种差异化攻速与炫彩攻击特效规范（hd02–hd27，含第四批飞行兵种）",
+  "version": "3.0",
+  "date": "2026-12-24",
   "body_palette": "人物与怪物本体严格 palette_D（20 色）；攻击特效完全放开色调限制",
   "render_mode": "方式 B：64×64×64 高精体素切片，人物 0.38×，怪物 1.0×，统一 480×270 1× 像素网格，统一 1px 黑描边",
   "preview_loop": {
@@ -362,6 +362,79 @@
       },
       "vfx_duration_frames": 2,
       "description": "仆从联动火花：操控者头顶发射信号波纹，机械奴仆圆锯/武器劈砍爆出高频锈橙火花"
+    },
+    {
+      "id": "hd24_rotor_gunner",
+      "name_zh": "旋翼悬停枪手",
+      "role": "ranged",
+      "flying": true,
+      "hover_layers": 13,
+      "attack_interval_sec": 0.6,
+      "cycles_per_3s": 5,
+      "tempo_label": "空中点射",
+      "vfx_type": "aerial_cyan_carbine_tracers",
+      "colors": {
+        "main": "#35D0FF",
+        "secondary": "#9AE8FF",
+        "core": "#FFFFFF"
+      },
+      "vfx_duration_frames": 2,
+      "description": "空中青蓝点射：从空中斜向下射出短促青蓝曳光线，命中怪物爆出小火花；旋翼下方常驻淡淡青白气流圈"
+    },
+    {
+      "id": "hd25_grav_platform",
+      "name_zh": "浮空炮台兵",
+      "role": "ranged",
+      "flying": true,
+      "hover_layers": 10,
+      "attack_interval_sec": 0.2,
+      "cycles_per_3s": 15,
+      "tempo_label": "空中弹幕",
+      "vfx_type": "grav_autocannon_barrage",
+      "colors": {
+        "main": "#FFE66A",
+        "secondary": "#66D9FF",
+        "core": "#FFFFFF"
+      },
+      "vfx_duration_frames": 2,
+      "description": "空中重机炮弹幕：密集黄白曳光从反重力平台前沿长管向下倾泻扫射；平台底部常驻蓝白悬浮光晕（secondary）"
+    },
+    {
+      "id": "hd26_winged_striker",
+      "name_zh": "扑翼俯冲突击兵",
+      "role": "melee",
+      "flying": true,
+      "hover_layers": 14,
+      "attack_interval_sec": 1.6,
+      "cycles_per_3s": 1.9,
+      "tempo_label": "周期俯冲",
+      "vfx_type": "winged_dive_x_slash",
+      "colors": {
+        "main": "#D64CFF",
+        "secondary": "#FF66CC",
+        "core": "#FFF0FF"
+      },
+      "vfx_duration_frames": 4,
+      "description": "俯冲紫红双刃交叉斩：俯冲路径拖出两道紫红残影，高速穿过怪物时爆出醒目 X 形亮白芯紫红斩光后振翼拉起"
+    },
+    {
+      "id": "hd27_cruise_spotter",
+      "name_zh": "巡航侦察标记手",
+      "role": "support",
+      "flying": true,
+      "hover_layers": 14,
+      "companion_id": "hd27_servo_skull",
+      "attack_interval_sec": 2.5,
+      "cycles_per_3s": 1.2,
+      "tempo_label": "周期标记",
+      "vfx_type": "laser_target_designation",
+      "colors": {
+        "main": "#FF3355",
+        "secondary": "#FF8899",
+        "core": "#FFFFFF"
+      },
+      "vfx_duration_frames": 5,
+      "description": "空中激光标记：细锐激光红光束从空中望远镜指示器（及身侧伺服颅骨）锁定目标，怪物头顶浮现红色菱形易伤标记，标记期间偶尔射出弱激光脉冲"
     }
   ]
 }

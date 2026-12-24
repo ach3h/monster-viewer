@@ -100,6 +100,33 @@
   var cards = []; // {h, canvas, ctx, layers, t}
   function ready(h) { return h.status === "ready"; }
 
+  // ---------- 第四批飞行兵种（hd24–hd27）：离地切片 + 独立地面阴影 + idle_0/1 悬停浮动 ----------
+  var FLY_IDLE_T = 0.45;   // 悬停每帧时长（idle_0 / idle_1 交替）
+  var DIVE_T = 0.3;        // hd26 俯冲每帧时长（dive_0 下压 / dive_1 穿过 / dive_2 拉起）
+  var SHIMGS = {};
+  function isFlying(h) { return !!(h && h.flying); }
+  function idleBob(t) { return (Math.floor(t / FLY_IDLE_T) % 2) ? "idle_1" : "idle_0"; }
+  function divePose(t) { return "dive_" + (Math.floor(t / DIVE_T) % 3); }
+  function shadowImg(src) {
+    if (!src) return null;
+    if (!SHIMGS[src]) { var im = new Image(); im.src = src; SHIMGS[src] = im; im.onload = function () { drawCards(); }; }
+    var im2 = SHIMGS[src];
+    return im2.complete && im2.naturalWidth ? im2 : null;
+  }
+  // 飞行单位地面阴影：美术独立阴影图（1× 像素，按 S 放大、最近邻），画在地面 z=0 锚点；图未就绪时退回按 rx/ry 画椭圆
+  function drawFlyShadow(g, gs, gx, gy, S) {
+    if (!gs) return;
+    var im = shadowImg(gs.src);
+    if (im) {
+      var w = Math.max(1, Math.round(im.naturalWidth * S)), hh = Math.max(1, Math.round(im.naturalHeight * S));
+      g.imageSmoothingEnabled = false;
+      g.drawImage(im, Math.round(gx - w / 2), Math.round(gy - hh / 2), w, hh);
+    } else {
+      g.fillStyle = "rgba(20,13,10," + ((gs.alpha || 140) / 255).toFixed(3) + ")";
+      g.beginPath(); g.ellipse(Math.round(gx), Math.round(gy), Math.max(1, (gs.rx_1x || 10) * S), Math.max(1, (gs.ry_1x || 4) * S), 0, 0, TAU); g.fill();
+    }
+  }
+
   function buildFilters() {
     var bc = $("batchChips"), rc = $("roleChips");
     var mk = function (kind, id, label, n) {
@@ -132,7 +159,7 @@
     var g = $("grid");
     g.innerHTML = LIST.map(function (h) {
       var st = ready(h) ? '<span class="hst ready">已完成</span>' : '<span class="hst wip">制作中</span>';
-      var thumb = ready(h) ? '<span class="floor"></span><canvas></canvas>' : '<div class="wip-ph"><div class="sil">?</div><b>制作中</b></div>';
+      var thumb = ready(h) ? (isFlying(h) ? '' : '<span class="floor"></span>') + '<canvas></canvas>' : '<div class="wip-ph"><div class="sil">?</div><b>制作中</b></div>';
       var col = h.colors && h.colors.main;
       return '<a class="hcard' + (ready(h) ? "" : " wip") + '" href="#/' + esc(h.short_id) + '" data-id="' + esc(h.id) + '">' +
         '<div class="hthumb"><span class="hid">' + esc(h.short_id) + "</span>" + st + thumb + "</div>" +
@@ -143,19 +170,24 @@
     }).join("");
     cards = LIST.map(function (h) {
       var el = g.querySelector('[data-id="' + h.id + '"]');
-      return { h: h, el: el, canvas: el.querySelector("canvas"), layers: null, src: null };
+      return { h: h, el: el, canvas: el.querySelector("canvas"), layers: null, src: null, fl: {} };
     });
     // 卡片缩略图：加载待机切片，按方式 B 烘焙
     cards.forEach(function (c) {
       if (!ready(c.h) || !c.canvas) return;
-      var src = (c.h.strips && (c.h.strips.idle || c.h.strips.walk_0));
+      var src = (c.h.strips && (c.h.strips.idle || c.h.strips.idle_0 || c.h.strips.walk_0));
       if (!src) return;
       c.src = src;
       loadStrip(src).then(function (L) { c.layers = L; drawCard(c); }).catch(function (e) { console.warn(e); });
+      // 飞行单位：卡片待机也做悬停浮动，加载 idle_0 / idle_1
+      if (isFlying(c.h)) ["idle_0", "idle_1"].forEach(function (p) {
+        var s2 = c.h.strips[p]; if (!s2) return;
+        loadStrip(s2).then(function (L) { c.fl[p] = { src: s2, L: L }; drawCard(c); }).catch(function (e) { console.warn(e); });
+      });
     });
   }
 
-  var CARD_ELEV = 22;
+  var CARD_ELEV = 22, CARD_T = 0, cardBob = -1;
   function drawCard(c) {
     if (!c.layers || !c.canvas) return;
     var box = c.canvas.getBoundingClientRect();
@@ -166,8 +198,15 @@
     var g = c.canvas.getContext("2d"); g.imageSmoothingEnabled = false; g.clearRect(0, 0, w, h);
     var S = clamp(Math.min(w, h) / 50, 0.8, 3.2);
     var yaw = c.yaw == null ? -0.55 : c.yaw;
-    var e = getBaked(c.src, c.layers, CARD_ELEV, S, dirOf(yaw), c.h.mode_b_scale || HB.SCALE, HB.K);
+    var src = c.src, L = c.layers;
+    if (isFlying(c.h)) {
+      var fp = c.fl[idleBob(CARD_T)];
+      if (fp) { src = fp.src; L = fp.L; }
+    }
+    var e = getBaked(src, L, CARD_ELEV, S, dirOf(yaw), c.h.mode_b_scale || HB.SCALE, HB.K);
     var X = Math.round(w / 2 - e.oxc), Y = Math.round(h * 0.8 - e.oyc);
+    // 飞行单位：地面阴影画在 z=0 锚点（oyc），单位本身保持切片里的离地高度
+    if (isFlying(c.h)) drawFlyShadow(g, c.h.ground_shadow, w / 2, h * 0.8, S);
     g.drawImage(e.c, X, Y);
   }
   function drawCards() { cards.forEach(function (c) { if (!c.el.hidden) drawCard(c); }); }
@@ -184,16 +223,25 @@
   function curPose() {
     var h = D.h;
     if (D.act === "walk") return (Math.floor(D.t / 0.2) % 2) ? "walk_1" : "walk_0";
+    if (D.act === "dive") return divePose(D.diveT || 0);
     if (D.act === "attack") {
+      if (isFlying(h) && h.strips && h.strips.dive_0) {
+        // hd26：攻击即俯冲，按 dive_0 下压 → dive_1 穿过 → dive_2 拉起 → 回到悬停
+        if (!D.attacking) return idleBob(D.t);
+        var ivd = h.attack_interval_sec || 1, ph0 = (D.atkT % ivd) / ivd;
+        return ph0 < 0.75 ? "dive_" + Math.min(2, Math.floor(ph0 / 0.25)) : idleBob(D.t);
+      }
       if (D.attacking) { var iv = h.attack_interval_sec || 1; var ph = (D.atkT % iv) / iv; return ph < 0.5 ? "atk_0" : "atk_1"; }
       return "atk_0";
     }
+    if (isFlying(h) && D.layers.idle_0) return idleBob(D.t);
     return D.layers.idle ? "idle" : "walk_0";
   }
   function poseSrc(h, p) {
     var s = h.strips || {};
-    return s[p] || (p === "idle" ? s.walk_0 : null) || s.walk_0 || s.idle;
+    return s[p] || (p === "idle" ? s.walk_0 : null) || s.walk_0 || s.idle || s.idle_0;
   }
+  function layerOf(map, p) { return map[p] || map.walk_0 || map.idle || map.idle_0; }
 
   function resizeStage() {
     var r = $("stage").getBoundingClientRect();
@@ -246,10 +294,16 @@
   // 仆从动作：跟随主人动作；攻击时仆从比主人稍晚半拍挥砍
   function compPose() {
     var p = curPose();
+    if (D.h.companion && D.h.companion.flying) {
+      // 飞行伴随颅骨：跟随主人动作；主人俯冲/攻击时用自身攻击帧，待机悬停浮动
+      if (p.indexOf("dive_") === 0 || p.indexOf("atk_") === 0) return p.indexOf("atk_") === 0 ? p : (Math.floor((D.diveT || D.atkT || 0) / 0.2) % 2 ? "atk_1" : "atk_0");
+      if (p.indexOf("idle") === 0) return D.comp && D.comp.idle_0 ? idleBob(D.t + FLY_IDLE_T * 0.5) : p;
+      return p;
+    }
     if (D.act === "attack" && D.attacking) { var iv = D.h.attack_interval_sec || 1; var ph = ((D.atkT + iv * 0.15) % iv) / iv; return ph < 0.5 ? "atk_0" : "atk_1"; }
     return p;
   }
-  function compSrc(p) { var s = D.h.companion.strips || {}; return s[p] || (p === "idle" ? s.walk_0 : null) || s.walk_0 || s.idle; }
+  function compSrc(p) { var s = D.h.companion.strips || {}; return s[p] || (p === "idle" ? s.walk_0 : null) || s.walk_0 || s.idle || s.idle_0; }
 
   function drawDetail() {
     var g = ctx, W = D.W, H = D.H;
@@ -260,6 +314,7 @@
     if (!ready(h)) { drawGround(g); return; }
     drawGround(g);
     var hp = humanPos();
+    var S0 = D.S * D.zoom;
     var items = [];
     // 怪物参照
     if (D.mon && D.monLayers) {
@@ -267,27 +322,31 @@
       shadow(g, mp[0], mp[1], 30 * mref.mode_b_scale, 26 * mref.mode_b_scale);
       items.push({ y: proj(mp[0], mp[1], 0)[1], kind: "mon" });
     }
-    shadow(g, hp[0], hp[1], 11, 8);
+    if (isFlying(h)) { var gq = proj(hp[0], hp[1], 0); drawFlyShadow(g, h.ground_shadow, gq[0], gq[1], S0); }
+    else shadow(g, hp[0], hp[1], 11, 8);
     items.push({ y: proj(hp[0], hp[1], 0)[1], kind: "human" });
     if (hasComp()) {
       var cp0 = compPos();
-      shadow(g, cp0[0], cp0[1], 10, 8);
+      if (h.companion.flying) { var cq0 = proj(cp0[0], cp0[1], 0); drawFlyShadow(g, h.companion.ground_shadow, cq0[0], cq0[1], S0); }
+      else shadow(g, cp0[0], cp0[1], 10, 8);
       items.push({ y: proj(cp0[0], cp0[1], 0)[1], kind: "comp" });
     }
     items.sort(function (a, b) { return a.y - b.y; });
     var eb = Math.round(D.elev);
     var S = D.S * D.zoom;
+    // 飞行常驻特效层（画在单位之下）：hd24 旋翼下淡气流圈、hd25 平台底蓝白悬浮光
+    if (isFlying(h)) drawFlyAmbient(g, h, hp, curPose(), S);
     items.forEach(function (it) {
       g.imageSmoothingEnabled = false;
       if (it.kind === "human") {
-        var p = curPose(), src = poseSrc(h, p), L = D.layers[p] || D.layers.walk_0 || D.layers.idle;
+        var p = curPose(), L = layerOf(D.layers, p), src = D.layers[p] ? poseSrc(h, p) : poseSrc(h, D.layers.walk_0 ? "walk_0" : D.layers.idle ? "idle" : "idle_0");
         if (!L) return;
         // 人物朝向：模型正面 +Y；屏幕上的朝向 = 人物自身朝向 + 视角
         var e = getBaked(src, L, eb, S, dirOf(D.yaw), h.mode_b_scale || HB.SCALE, HB.K);
         var q = proj(hp[0], hp[1], 0);
         g.drawImage(e.c, Math.round(q[0] - e.oxc), Math.round(q[1] - e.oyc));
       } else if (it.kind === "comp") {
-        var cpp = compPos(), cpose = compPose(), csrc = compSrc(cpose), CL = D.comp[cpose] || D.comp.walk_0 || D.comp.idle;
+        var cpp = compPos(), cpose = compPose(), CL = layerOf(D.comp, cpose), csrc = D.comp[cpose] ? compSrc(cpose) : compSrc(D.comp.walk_0 ? "walk_0" : D.comp.idle ? "idle" : "idle_0");
         if (!CL) return;
         var e3 = getBaked(csrc, CL, eb, S, dirOf(D.yaw), D.h.companion.mode_b_scale || HB.SCALE, HB.K);
         var q3 = proj(cpp[0], cpp[1], 0);
@@ -299,20 +358,98 @@
         g.drawImage(e2.c, Math.round(q2[0] - e2.oxc), Math.round(q2[1] - e2.oyc));
       }
     });
+    if (isFlying(h)) drawHoverRef(g, h, hp);
     if (D.mon && D.monLayers) {
       var mref2 = DATA.scale_ref_monster, mp2 = monPos();
       g.font = "7px monospace"; g.textAlign = "center";
       var a1 = proj(hp[0], hp[1], 0), a2 = proj(mp2[0], mp2[1], 0);
-      g.fillStyle = "rgba(255,176,32,.85)"; g.fillText(h.short_id + " · 0.38×", a1[0], a1[1] + 12);
+      g.fillStyle = "rgba(255,176,32,.85)"; g.fillText(h.short_id + " · 0.38×", a1[0], a1[1] + (isFlying(h) ? 20 : 12));
       g.fillText(mref2.id + " " + mref2.name_zh + " · " + mref2.mode_b_scale + "×", a2[0], a2[1] + 12);
     }
     drawFx(g);
+  }
+
+  // 当前姿态的离地层数（animations/manifest.json 的逐帧 hover_layers）
+  function hoverOf(h, p) {
+    var m = h.pose_hover_layers || {};
+    return m[p] != null ? m[p] : (h.hover_layers || 0);
+  }
+  // 模型层 -> 世界 z（proj 的 z 单位为 1× 体素；层高像素 = S·cos(elev)·K·hs）
+  function layerZ(layers, hs) { return layers * HB.K * hs * Math.cos(D.elev * Math.PI / 180) / Math.cos(D.elev * Math.PI / 180); }
+  function groundEllipse(g, x, y, rx, ry, col, alpha, fill) {
+    var p = proj(x, y, 0), sE = Math.max(.35, Math.sin(D.elev * Math.PI / 180));
+    g.save(); g.globalAlpha = alpha;
+    g.beginPath(); g.ellipse(p[0], p[1], Math.max(1, rx * p[2]), Math.max(1, ry * p[2] * sE / 0.375 * 0.375), 0, 0, TAU);
+    if (fill) { g.fillStyle = col; g.fill(); } else { g.strokeStyle = col; g.lineWidth = Math.max(1, 1 * p[2]); g.stroke(); }
+    g.restore();
+  }
+  // 飞行常驻特效（单位之下）
+  function drawFlyAmbient(g, h, hp, pose, S) {
+    var v = h.colors || {}, hs = h.mode_b_scale || HB.SCALE;
+    var hv = hoverOf(h, pose);
+    if (h.vfx_type === "aerial_cyan_carbine_tracers") {
+      // hd24：旋翼下方淡淡青白气流圈（随悬停高度略变）
+      var z = Math.max(2, hv - 3) * HB.K * hs;
+      var c = proj(hp[0], hp[1], z), t = D.t;
+      g.save(); g.globalCompositeOperation = "lighter";
+      for (var i = 0; i < 2; i++) {
+        var rr = 11 + i * 4 + Math.sin(t * 3 + i) * 1.2;
+        g.globalAlpha = 0.22 - i * 0.08; g.strokeStyle = i ? v.secondary : v.main; g.lineWidth = Math.max(1, 1.1 * c[2]);
+        g.beginPath(); g.ellipse(c[0], c[1], rr * c[2], rr * c[2] * 0.38, 0, 0, TAU); g.stroke();
+      }
+      g.restore(); g.globalAlpha = 1;
+    } else if (h.vfx_type === "grav_autocannon_barrage") {
+      // hd25：平台底部常驻蓝白悬浮光（secondary #66D9FF）
+      var zb = Math.max(1, hv - 2) * HB.K * hs;
+      var c2 = proj(hp[0], hp[1], zb), pulse = 0.8 + 0.2 * Math.sin(D.t * 4);
+      g.save(); g.globalCompositeOperation = "lighter";
+      g.globalAlpha = 0.28 * pulse; g.fillStyle = v.secondary; g.beginPath(); g.ellipse(c2[0], c2[1], 13 * c2[2], 5.2 * c2[2], 0, 0, TAU); g.fill();
+      g.globalAlpha = 0.5 * pulse; g.fillStyle = v.secondary; g.beginPath(); g.ellipse(c2[0], c2[1], 8.5 * c2[2], 3.4 * c2[2], 0, 0, TAU); g.fill();
+      g.globalAlpha = 0.55 * pulse; g.fillStyle = v.core; g.beginPath(); g.ellipse(c2[0], c2[1], 4 * c2[2], 1.6 * c2[2], 0, 0, TAU); g.fill();
+      // 向下的淡光柱
+      var gb = proj(hp[0], hp[1], 0.5);
+      g.globalAlpha = 0.12 * pulse; g.fillStyle = v.secondary;
+      g.beginPath(); g.moveTo(c2[0] - 7 * c2[2], c2[1]); g.lineTo(c2[0] + 7 * c2[2], c2[1]); g.lineTo(gb[0] + 10 * gb[2], gb[1]); g.lineTo(gb[0] - 10 * gb[2], gb[1]); g.closePath(); g.fill();
+      g.restore(); g.globalAlpha = 1;
+    }
+  }
+  // 离地高度参照：地面锚点到机身底部的竖向虚线 + 离地层数标注
+  function drawHoverRef(g, h, hp) {
+    var hs = h.mode_b_scale || HB.SCALE, pose = curPose();
+    var hv = hoverOf(h, pose);
+    var ox = -17;
+    var a = proj(hp[0] + ox, hp[1], 0), b = proj(hp[0] + ox, hp[1], hv * HB.K * hs);
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+    g.strokeStyle = "rgba(120,210,255,.75)"; g.lineWidth = 1; g.setLineDash([2, 2]);
+    g.beginPath(); g.moveTo(Math.round(a[0]) + .5, Math.round(a[1])); g.lineTo(Math.round(b[0]) + .5, Math.round(b[1])); g.stroke();
+    g.setLineDash([]);
+    g.beginPath(); g.moveTo(a[0] - 3, Math.round(a[1]) + .5); g.lineTo(a[0] + 3, Math.round(a[1]) + .5); g.stroke();
+    g.beginPath(); g.moveTo(b[0] - 3, Math.round(b[1]) + .5); g.lineTo(b[0] + 3, Math.round(b[1]) + .5); g.stroke();
+    // 地面锚点小十字
+    var g0 = proj(hp[0], hp[1], 0);
+    g.strokeStyle = "rgba(120,210,255,.45)";
+    g.beginPath(); g.moveTo(g0[0] - 2, Math.round(g0[1]) + .5); g.lineTo(g0[0] + 2, Math.round(g0[1]) + .5); g.stroke();
+    g.font = "7px monospace"; g.textAlign = "right"; g.fillStyle = "rgba(150,225,255,.92)";
+    var lbl = "离地 " + hv + " 层";
+    if (pose.indexOf("dive_") === 0) lbl += "（" + ["下压", "穿过", "拉起"][+pose.slice(5)] + "）";
+    var lw = g.measureText(lbl).width;
+    if (a[0] - 5 - lw < 3) { g.textAlign = "left"; g.fillText(lbl, a[0] + 6, b[1] - 4); }
+    else g.fillText(lbl, a[0] - 5, (a[1] + b[1]) / 2 + 3);
+    if (hasComp() && h.companion.flying) {
+      var cp = compPos(), ch = hoverOf(h.companion, compPose());
+      var q = proj(cp[0] + 9, cp[1], ch * HB.K * hs * 0.5);
+      var cl = "颅骨离地 " + ch + " 层", cw = g.measureText(cl).width;
+      if (q[0] + 2 + cw > D.W - 3) { g.textAlign = "center"; g.fillText(cl, proj(cp[0], cp[1], 0)[0], proj(cp[0], cp[1], 0)[1] + 12); }
+      else { g.textAlign = "left"; g.fillText(cl, q[0] + 2, q[1]); }
+    }
+    g.restore();
   }
 
   // ---------- 攻击与特效 ----------
   function startAttack(auto) {
     var h = D.h; if (!h || !ready(h)) return;
     D.act = "attack"; D.attacking = true; D.atkT = 0; D.nextAtk = 0; D.autoLoop = auto !== false && $("autoAtk").checked;
+    if (h.vfx_type === "winged_dive_x_slash") { D.yaw = Math.atan2(targetPos()[0] - humanPos()[0], targetPos()[1] - humanPos()[1]); }
     syncActSeg();
   }
   function fire() {
@@ -337,6 +474,8 @@
       var dist = Math.hypot(T.x - sx, T.y - sy);
       D.projs.push({ kind: kind, x0: sx, y0: sy, z0: mz, x1: T.x + (Math.random() - .5) * 5, y1: T.y + (Math.random() - .5) * 5, z1: T.z + (Math.random() - .5) * 4, u: 0, T: Math.max(0.08, dist / (kind === "gold_gatling_tracer_stream" ? 520 : 420) * 3.2), v: v, n: D.shotN });
       D.fx.push({ kind: kind === "gold_gatling_tracer_stream" ? "gatling_muzzle" : "twin_muzzle", x: sx, y: sy, z: mz, fx: fx[0], fy: fx[1], t: 0, life: 0.08, v: v });
+    } else if (FLY_FX[kind]) {
+      fireFly(kind, hp, fx, T, v, life);
     } else if (NEW_FX[kind]) {
       fireNew(kind, hp, fx, mx, my, mz, T, v, life);
     } else {
@@ -391,10 +530,43 @@
       if (kind !== "mortar_high_arc_shell") D.fx.push({ kind: "new_muzzle", sub: kind, x: mx, y: my, z: z0, t: 0, life: 0.1, v: v });
     }
   }
+
+  // ---- human_vfx_spec v3.0 新增的第四批飞行兵种特效 ----
+  var FLY_FX = { aerial_cyan_carbine_tracers: 1, grav_autocannon_barrage: 1, winged_dive_x_slash: 1, laser_target_designation: 1 };
+  function fireFly(kind, hp, fx, T, v, life) {
+    var h = D.h, hs = h.mode_b_scale || HB.SCALE, n = D.shotN, seed = Math.random() * 100;
+    var hv = hoverOf(h, curPose());
+    var base = { kind: kind, fx: fx[0], fy: fx[1], t: 0, v: v, seed: seed, n: n, tx: T.x, ty: T.y, tz: T.z, hx: hp[0], hy: hp[1] };
+    var add = function (o) { for (var k in base) if (!(k in o)) o[k] = base[k]; D.fx.push(o); };
+    if (kind === "aerial_cyan_carbine_tracers") {
+      // 从空中斜向下的短促青蓝曳光
+      add({ x: hp[0] + fx[0] * 6, y: hp[1] + fx[1] * 6, z: (hv + 26) * HB.K * hs, tz: 13, life: Math.max(life, 0.24) });
+    } else if (kind === "grav_autocannon_barrage") {
+      // 密集黄白曳光向下扫：每发 3 条曳光，落点随发数左右扫动
+      var sweep = Math.sin(n * 0.9) * 6;
+      add({ x: hp[0] + fx[0] * 12, y: hp[1] + fx[1] * 12, z: (hv + 16) * HB.K * hs, life: Math.max(life, 0.16), sweep: sweep });
+    } else if (kind === "winged_dive_x_slash") {
+      add({ x: hp[0], y: hp[1], z: (h.hover_layers || 14) * HB.K * hs, life: Math.max(life, 0.6) });
+    } else if (kind === "laser_target_designation") {
+      var cp = hasComp() ? compPos() : null;
+      add({ x: hp[0] + fx[0] * 7, y: hp[1] + fx[1] * 7, z: (hv + 8) * HB.K * hs, life: Math.max(life, 1.2), cx: cp ? cp[0] : null, cy: cp ? cp[1] : null,
+        cz: cp ? (hoverOf(h.companion, "idle_0") + 6) * HB.K * hs : 0 });
+    }
+  }
   function projZ(p, u) { return lerp(p.z0, p.z1, u) + (p.arc ? Math.sin(Math.PI * u) * p.arc : 0); }
 
   function updCombat(dt) {
     var h = D.h; if (!h || !ready(h)) return;
+    if (D.act === "dive") {
+      var prevC = Math.floor((D.diveT || 0) / (DIVE_T * 3));
+      D.diveT = (D.diveT || 0) + dt;
+      var cyc2 = Math.floor(D.diveT / (DIVE_T * 3));
+      // 每次俯冲穿过（进入 dive_1）时放出俯冲特效
+      var f0 = (D.diveT % (DIVE_T * 3)) / DIVE_T;
+      if (h.vfx_type === "winged_dive_x_slash" && ((cyc2 !== prevC) || (D.diveFxCyc !== cyc2 && f0 >= 1))) {
+        if (f0 >= 1 || cyc2 !== prevC) { fire(); D.diveFxCyc = cyc2; }
+      }
+    }
     if (D.act === "attack" && D.attacking) {
       D.atkT += dt;
       var iv = h.attack_interval_sec || 1;
@@ -816,6 +988,116 @@
         g.globalAlpha = 1;
       } else if (f.kind === "new_muzzle") {
         var A25 = P(f.x, f.y, f.z); dot(A25, f.v.core, 2.4 * A25[2]); dot(A25, f.v.secondary, 1.4 * A25[2]);
+      } else if (f.kind === "aerial_cyan_carbine_tracers") {
+        // hd24：青蓝斜向下短曳光（短线段沿斜线飞向目标）+ 命中小火花
+        var A30 = P(f.x, f.y, f.z), B30 = P(f.tx, f.ty, f.tz), S30 = A30[2];
+        var nx30 = -f.fy, ny30 = f.fx;
+        if (pr < 0.62) {
+          for (var k30 = -1; k30 <= 1; k30++) {
+            var dly = (k30 + 1) * 0.08;
+            var hd = clamp((pr - dly) / 0.34, 0, 1), tl = clamp(hd - 0.22, 0, 1);
+            if (hd <= 0 || hd - tl < 0.03) continue;
+            var ox30 = nx30 * k30 * 1.6, oy30 = ny30 * k30 * 1.6;
+            var p0 = P(lerp(f.x, f.tx, tl) + ox30, lerp(f.y, f.ty, tl) + oy30, lerp(f.z, f.tz, tl));
+            var p1 = P(lerp(f.x, f.tx, hd) + ox30, lerp(f.y, f.ty, hd) + oy30, lerp(f.z, f.tz, hd));
+            g.globalAlpha = 0.5; line(p0, p1, v.secondary, 3 * S30); g.globalAlpha = 1;
+            line(p0, p1, v.main, 1.8 * S30);
+            line([lerp(p0[0], p1[0], .4), lerp(p0[1], p1[1], .4)], p1, v.core, 0.9 * S30);
+          }
+        }
+        if (pr > 0.3) {
+          var ip = (pr - 0.3) / 0.7;
+          g.globalAlpha = Math.max(0, 1 - ip);
+          for (var s30 = 0; s30 < 7; s30++) {
+            var a30 = rnd2(f.seed, s30) * TAU, d30 = (2 + rnd2(s30, f.seed) * 6) * ip;
+            var q30 = [B30[0] + Math.cos(a30) * d30 * S30, B30[1] + Math.sin(a30) * d30 * S30];
+            dot(q30, s30 % 3 === 0 ? v.core : s30 % 3 === 1 ? v.main : v.secondary, (s30 % 2 ? 1.1 : 1.7) * S30);
+          }
+          if (ip < 0.45) { dot(B30, v.core, 3 * S30); }
+          g.globalAlpha = 1;
+        }
+      } else if (f.kind === "grav_autocannon_barrage") {
+        // hd25：黄白密集曳光向下扫
+        var A31 = P(f.x, f.y, f.z), S31 = A31[2];
+        var px31 = -f.fy, py31 = f.fx;
+        for (var k31 = -1; k31 <= 1; k31++) {
+          var txx = f.tx + px31 * (f.sweep + k31 * 3.2) + (rnd2(f.seed, k31 + 2) - .5) * 2, tyy = f.ty + py31 * (f.sweep + k31 * 3.2) + (rnd2(k31 + 3, f.seed) - .5) * 2;
+          var B31 = P(txx, tyy, 6 + k31 * 3);
+          var ddx = B31[0] - A31[0], ddy = B31[1] - A31[1];
+          var ph31 = clamp(pr * 1.6 - (k31 + 1) * 0.08, 0, 1), tl31 = Math.max(0, ph31 - 0.38);
+          if (ph31 <= 0) continue;
+          var q0 = [A31[0] + ddx * tl31, A31[1] + ddy * tl31], q1 = [A31[0] + ddx * ph31, A31[1] + ddy * ph31];
+          g.globalAlpha = Math.max(0.2, 1 - pr * 0.6);
+          line(q0, q1, v.main, 1.7 * S31); line([lerp(q0[0], q1[0], .45), lerp(q0[1], q1[1], .45)], q1, v.core, 0.8 * S31);
+          if (ph31 >= 1) { dot(B31, v.core, 2.2 * S31); dot(B31, v.main, 3.4 * S31 * 0.6); }
+        }
+        g.globalAlpha = 1;
+      } else if (f.kind === "winged_dive_x_slash") {
+        // hd26：俯冲路径两道紫红残影 + 穿过怪物时 X 形斩光
+        var hs32 = (D.h && D.h.mode_b_scale) || HB.SCALE;
+        var zTop = (17 + 22) * HB.K * hs32, zMid = 12, zUp = (17 + 18) * HB.K * hs32;
+        var sx0 = f.hx - f.fx * 4, sy0 = f.hy - f.fy * 4;
+        var ex = f.tx + f.fx * 16, ey = f.ty + f.fy * 16;
+        var path = function (u, side) {
+          var x = lerp(sx0, ex, u) - f.fy * side, y = lerp(sy0, ey, u) + f.fx * side;
+          var z = u < 0.55 ? lerp(zTop, zMid, u / 0.55) : lerp(zMid, zUp, (u - 0.55) / 0.45);
+          return P(x, y, z);
+        };
+        var S32 = P(f.tx, f.ty, 0)[2];
+        var reach = clamp(pr / 0.45, 0, 1);
+        var fade = pr < 0.7 ? 1 : Math.max(0, 1 - (pr - 0.7) / 0.3);
+        [[-3.5, v.main, 2.4], [3.5, v.secondary, 1.8]].forEach(function (tr) {
+          var pts = [], n32 = 14;
+          for (var i = 0; i <= n32; i++) pts.push(path(reach * i / n32, tr[0]));
+          g.globalAlpha = 0.75 * fade; poly(pts, tr[1], tr[2] * S32);
+          g.globalAlpha = 0.5 * fade; if (pts.length > 4) poly(pts.slice(Math.floor(pts.length * 0.6)), v.core, 0.7 * S32);
+        });
+        g.globalAlpha = 1;
+        if (pr > 0.38) {
+          var xp = (pr - 0.38) / 0.62, C = P(f.tx, f.ty, zMid + 2);
+          var grow = Math.min(1, xp * 4), rx = (5 + 9 * grow) * S32, ry = (6 + 10 * grow) * S32;
+          g.globalAlpha = Math.max(0, 1 - xp * 0.9);
+          line([C[0] - rx, C[1] - ry], [C[0] + rx, C[1] + ry], v.main, 3.2 * S32);
+          line([C[0] - rx, C[1] - ry], [C[0] + rx, C[1] + ry], v.core, 1.1 * S32);
+          line([C[0] - rx, C[1] + ry], [C[0] + rx, C[1] - ry], v.secondary, 3.2 * S32);
+          line([C[0] - rx, C[1] + ry], [C[0] + rx, C[1] - ry], v.core, 1.1 * S32);
+          if (xp < 0.3) dot(C, v.core, 4 * S32);
+          g.globalAlpha = 1;
+        }
+      } else if (f.kind === "laser_target_designation") {
+        // hd27：细红色激光线锁定怪物 + 怪物头顶红色菱形标记 + 标记期间弱激光脉冲
+        var A33 = P(f.x, f.y, f.z), B33 = P(f.tx, f.ty, f.tz), S33 = A33[2];
+        var on = Math.min(1, pr * 8), fade33 = pr < 0.85 ? 1 : Math.max(0, 1 - (pr - 0.85) / 0.15);
+        g.globalAlpha = 0.35 * fade33; line(A33, B33, v.secondary, 2.4 * S33);
+        g.globalAlpha = 0.95 * fade33 * on; line(A33, B33, v.main, 1 * S33);
+        g.globalAlpha = 0.9 * fade33 * on; line(A33, B33, v.core, 0.5 * S33);
+        if (f.cx != null) {
+          var C33 = P(f.cx, f.cy, f.cz);
+          g.globalAlpha = 0.55 * fade33 * on; line(C33, B33, v.secondary, 0.8 * S33);
+        }
+        dot(B33, v.core, 1.8 * S33);
+        // 标记期间偶尔射出弱激光脉冲
+        var cyc = (f.t % 0.5) / 0.5;
+        if (pr > 0.15 && pr < 0.85 && cyc < 0.25) {
+          g.globalAlpha = 0.8 * (1 - cyc / 0.25); line(A33, B33, v.secondary, 2 * S33); line(A33, B33, v.core, 1 * S33);
+        }
+        g.globalAlpha = 1;
+        if (pr > 0.1) {
+          var mp33 = pr < 0.85 ? 1 : fade33;
+          var bob = Math.sin(f.t * 6) * 1.2;
+          var tzTop = D.mon && D.monLayers ? 50 : 40;
+          var Dm = P(f.tx, f.ty, tzTop + bob), rw = 5.5 * S33, rh = 7.5 * S33;
+          var dia = [[Dm[0], Dm[1] - rh], [Dm[0] + rw, Dm[1]], [Dm[0], Dm[1] + rh], [Dm[0] - rw, Dm[1]], [Dm[0], Dm[1] - rh]];
+          g.globalAlpha = 0.28 * mp33; g.fillStyle = v.main; g.beginPath(); dia.forEach(function (q, i) { if (i) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); }); g.closePath(); g.fill();
+          g.globalAlpha = 0.95 * mp33; poly(dia, v.main, 1.3 * S33);
+          g.globalAlpha = 0.9 * mp33;
+          line([Dm[0], Dm[1] - rh - 3 * S33], [Dm[0], Dm[1] - rh - 1 * S33], v.core, 1 * S33);
+          line([Dm[0], Dm[1] + rh + 1 * S33], [Dm[0], Dm[1] + rh + 3 * S33], v.core, 1 * S33);
+          line([Dm[0] - rw - 3 * S33, Dm[1]], [Dm[0] - rw - 1 * S33, Dm[1]], v.core, 1 * S33);
+          line([Dm[0] + rw + 1 * S33, Dm[1]], [Dm[0] + rw + 3 * S33, Dm[1]], v.core, 1 * S33);
+          dot(Dm, v.core, 1.6 * S33);
+          g.globalAlpha = 1;
+        }
       } else if (f.kind === "generic") {
         var B9 = P(f.x, f.y, f.z), S9 = B9[2]; g.globalAlpha = 1 - pr; dot(B9, v.main, (3 + pr * 4) * S9); g.globalAlpha = 1;
       }
@@ -825,7 +1107,12 @@
 
   // ---------- 详情 UI ----------
   function syncActSeg() {
-    document.querySelectorAll("#actSeg button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.act === D.act)); });
+    var h = D.h, fly = isFlying(h);
+    document.querySelectorAll("#actSeg button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.act === D.act));
+      if (b.dataset.act === "walk") b.textContent = fly ? "空中平移" : "走路";
+      if (b.dataset.act === "dive") b.hidden = !(h && h.strips && h.strips.dive_0);
+    });
   }
   function syncViewCtrls() {
     $("elev").value = String(Math.round(D.elev)); $("elevVal").textContent = Math.round(D.elev) + "°";
@@ -853,7 +1140,8 @@
       ["数值来源", '<span class="desc">' + esc(h.vfx_source || "") + "</span>", true],
       ["渲染", "方式 B · " + (h.mode_b_scale || 0.38) + "× · 32 朝向预烘焙 · 1px 描边"]
     ];
-    if (h.companion) rows.splice(2, 0, ["伴随单位", esc(h.companion.name_zh) + "（" + esc(h.companion.name_en) + "）· 独立切片，随主人动作"]);
+    if (h.companion) rows.splice(2, 0, ["伴随单位", esc(h.companion.name_zh) + "（" + esc(h.companion.name_en) + "）· 独立切片，随主人动作" + (h.companion.flying ? "，离地 " + h.companion.hover_layers + " 层" : "")]);
+    if (isFlying(h) && h.hover_layers != null) rows.splice(h.companion ? 3 : 2, 0, ["离地高度", "离地 " + h.hover_layers + " 层（模型底部以下为空层）· 脚下地面独立阴影" + (h.strips && h.strips.dive_0 ? " · 俯冲时最低 8 层" : "")]);
     $("info").innerHTML = rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd" + (r[2] ? ' class="desc"' : "") + ">" + r[1] + "</dd>"; }).join("");
     $("ctrlReady").hidden = !ready(h);
     $("ctrlWip").hidden = ready(h);
@@ -877,7 +1165,7 @@
     var tok = ++D.loadTok;
     if (ready(h)) {
       $("stageLoading").hidden = false;
-      var poses = ["idle", "walk_0", "walk_1", "atk_0", "atk_1"];
+      var poses = ["idle", "idle_0", "idle_1", "walk_0", "walk_1", "atk_0", "atk_1", "dive_0", "dive_1", "dive_2"];
       Promise.all(poses.map(function (p) {
         var src = h.strips && h.strips[p];
         if (!src) return Promise.resolve(null);
@@ -887,7 +1175,7 @@
         res.forEach(function (r) { if (r) D.layers[r[0]] = r[1]; });
         D.loaded = true;
         if (!h.companion) { $("stageLoading").hidden = true; prewarm(); return; }
-        Promise.all(poses.map(function (p) {
+        Promise.all(["idle", "idle_0", "idle_1", "walk_0", "walk_1", "atk_0", "atk_1"].map(function (p) {
           var src = h.companion.strips && h.companion.strips[p];
           if (!src) return Promise.resolve(null);
           return loadStrip(src).then(function (L) { return [p, L]; }).catch(function () { return null; });
@@ -904,7 +1192,7 @@
   function prewarm() {
     var h = D.h; if (!h || !ready(h)) return;
     var eb = Math.round(D.elev), S = D.S * D.zoom, list = [];
-    ["idle", "walk_0", "walk_1", "atk_0", "atk_1"].forEach(function (p) { if (D.layers[p]) for (var d = 0; d < HB.NDIR; d++) list.push([p, d]); });
+    ["idle", "idle_0", "idle_1", "walk_0", "walk_1", "atk_0", "atk_1", "dive_0", "dive_1", "dive_2"].forEach(function (p) { if (D.layers[p]) for (var d = 0; d < HB.NDIR; d++) list.push([p, d]); });
     var i = 0, tok = D.loadTok;
     (function step() {
       if (tok !== D.loadTok || eb !== Math.round(D.elev)) return;
@@ -942,6 +1230,10 @@
     $("actSeg").addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
       D.act = b.dataset.act; D.attacking = false;
+      if (D.act === "dive") {
+        D.diveT = 0;
+        var tp = targetPos(), hp = humanPos(); D.yaw = Math.atan2(tp[0] - hp[0], tp[1] - hp[1]);
+      }
       if (D.act !== "attack") { /* 保留残影自然消散 */ }
       syncActSeg();
     });
@@ -992,7 +1284,13 @@
       if (D.auto) D.yaw += dt * 0.6;
       updCombat(dt);
       drawDetail();
-      $("stageTag").textContent = "MODE B · " + (D.h.mode_b_scale || 0.38) + "× · ELEV " + Math.round(D.elev) + "° · " + ({ idle: "待机", walk: "走路", attack: "攻击" }[D.act]);
+      var fly = isFlying(D.h);
+    $("stageTag").textContent = "MODE B · " + (D.h.mode_b_scale || 0.38) + "× · ELEV " + Math.round(D.elev) + "° · " + ({ idle: fly ? "待机·悬停浮动" : "待机", walk: fly ? "空中平移" : "走路", attack: "攻击", dive: "俯冲" }[D.act] || D.act) + (fly && D.h.hover_layers != null ? " · 离地 " + hoverOf(D.h, curPose()) + " 层" : "");
+    }
+    if ($("hub") && !$("hub").hidden) {
+      CARD_T += dt;
+      var b = Math.floor(CARD_T / FLY_IDLE_T) % 2;
+      if (b !== cardBob) { cardBob = b; cards.forEach(function (c) { if (isFlying(c.h) && !c.el.hidden) drawCard(c); }); }
     }
     requestAnimationFrame(loop);
   }
@@ -1015,7 +1313,7 @@
       requestAnimationFrame(function () { drawCards(); });
       requestAnimationFrame(loop);
       // 调试钩子（供本地验证）
-      window.__humans = { D: D, LIST: LIST, filter: filter, cards: cards, bakeSize: function () { return BAKE.size; }, fire: function () { startAttack(true); } };
+      window.__humans = { D: D, LIST: LIST, filter: filter, cards: cards, bakeSize: function () { return BAKE.size; }, fire: function () { startAttack(true); }, curPose: curPose, setAct: function (a) { D.act = a; D.attacking = false; if (a === "dive") D.diveT = 0; syncActSeg(); } };
     })
     .catch(function (e) { var p = $("loadErr"); p.hidden = false; p.textContent = "数据加载失败：" + e.message; });
 })();
